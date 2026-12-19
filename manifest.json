@@ -1,0 +1,16 @@
+{
+  "name": "Ratio Legis",
+  "short_name": "Ratio Legis",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F4F3EC",
+  "theme_color": "#4F6E57",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='36' fill='%234F6E57'/%3E%3Ctext x='96' y='128' font-family='Georgia,serif' font-size='112' fill='%23FCFBF8' text-anchor='middle'%3E%C2%A7%3C/text%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    }
+  ]
+}
