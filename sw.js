@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ratio-legis-v2';
+const CACHE_NAME = 'ratio-legis-v3';
 ```[span_4](start_span)[span_4](end_span)
 const ASSETS = [
   './',
