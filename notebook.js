@@ -34,7 +34,7 @@ window.RLNotebook = (function () {
   let pageIndex = 0;
 
   let viewport, stage, mainCanvas, liveCanvas, textLayer, mainCtx, liveCtx;
-  let tool = 'pen'; // pen | highlighter | eraser | shape | lasso | text | laser | crop
+  let tool = 'pen'; // pen | ballpoint | highlighter | eraser | shape | lasso | text | laser | crop
   let penColor = '#232A24';
   let hlColor = '#E7D36C';
   let eraserMode = 'stroke'; // stroke | precision
@@ -114,9 +114,12 @@ window.RLNotebook = (function () {
     if (zEl) zEl.textContent = `${Math.round(zoom * 100)}%`;
   }
 
-  function scheduleCommit(delay = 85) {
+  function scheduleCommit(delay = 140) {
     clearTimeout(commitTimer);
-    commitTimer = setTimeout(commitCameraNow, delay);
+    commitTimer = setTimeout(() => {
+      if (pointers.size > 0) return; // Nie mitten in einer Geste neu rastern -> absolut sprungfrei
+      commitCameraNow();
+    }, delay);
   }
 
   function commitCameraNow() {
@@ -436,8 +439,9 @@ window.RLNotebook = (function () {
       return false;
     }
     if (e.pointerType === 'touch') {
-      if (e.width > 28 || e.height > 28) return true;
-      if (activePenId !== null || performance.now() - lastPenTime < 380) return true;
+      // Nur echte Handballen (sehr große Fläche) blockieren, damit Finger-Zoom immer funktioniert
+      if (e.width > 95 || e.height > 95) return true;
+      if (activePenId !== null && performance.now() - lastPenTime < 350) return true;
     }
     return false;
   }
@@ -540,9 +544,34 @@ window.RLNotebook = (function () {
    * Pointer-, Pinch- & 1-Finger-Scroll-Events
    * --------------------------------------------------------------------- */
   function bindViewportEvents() {
-    viewport.addEventListener('gesturestart', (e) => e.preventDefault(), { passive: false });
-    viewport.addEventListener('gesturechange', (e) => e.preventDefault(), { passive: false });
-    viewport.addEventListener('gestureend', (e) => e.preventDefault(), { passive: false });
+    let gestureBaseZoom = null;
+    let gestureBasePanX = 0, gestureBasePanY = 0, gestureMidX = 0, gestureMidY = 0;
+    viewport.addEventListener('gesturestart', (e) => {
+      e.preventDefault();
+      stopMomentum();
+      const rect = viewport.getBoundingClientRect();
+      gestureBaseZoom = zoom;
+      gestureMidX = (e.clientX || rect.left + rect.width / 2) - rect.left;
+      gestureMidY = (e.clientY || rect.top + rect.height / 2) - rect.top;
+      gestureBasePanX = panX;
+      gestureBasePanY = panY;
+    }, { passive: false });
+    viewport.addEventListener('gesturechange', (e) => {
+      e.preventDefault();
+      if (gestureBaseZoom === null || pointers.size >= 2) return;
+      const wx = (gestureMidX - gestureBasePanX) / gestureBaseZoom;
+      const wy = (gestureMidY - gestureBasePanY) / gestureBaseZoom;
+      zoom = clamp(gestureBaseZoom * (e.scale || 1), 0.5, 7.0);
+      panX = gestureMidX - wx * zoom;
+      panY = gestureMidY - wy * zoom;
+      applyStagePreviewTransform();
+      scheduleCommit(80);
+    }, { passive: false });
+    viewport.addEventListener('gestureend', (e) => {
+      e.preventDefault();
+      gestureBaseZoom = null;
+      scheduleCommit(90);
+    }, { passive: false });
 
     viewport.addEventListener('wheel', (e) => {
       e.preventDefault();
@@ -561,6 +590,7 @@ window.RLNotebook = (function () {
       if (isPalm(e)) return;
       if (e.pointerType === 'touch') {
         pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        try { viewport.setPointerCapture(e.pointerId); } catch {}
         if (pointers.size === 2) {
           const [a, b] = [...pointers.values()];
           const dist = Math.hypot(b.x - a.x, b.y - a.y) || 1;
@@ -603,7 +633,7 @@ window.RLNotebook = (function () {
       try { viewport.setPointerCapture(e.pointerId); } catch {}
       isDrawing = true;
 
-      if (tool === 'pen' || tool === 'highlighter' || tool === 'laser') {
+      if (tool === 'pen' || tool === 'ballpoint' || tool === 'highlighter' || tool === 'laser') {
         if (tool !== 'laser') pushUndo();
         activeStroke = {
           id: 's_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
@@ -611,6 +641,7 @@ window.RLNotebook = (function () {
           kind: 'free',
           color: tool === 'highlighter' ? hlColor : (tool === 'laser' ? '#D9534F' : penColor),
           width: tool === 'highlighter' ? Math.max(10, currentWidth * 3.5) : currentWidth,
+          isBallpoint: tool === 'ballpoint',
           pts: [pt]
         };
       } else if (tool === 'shape') {
@@ -664,7 +695,7 @@ window.RLNotebook = (function () {
       const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
       for (const ce of evs) {
         const pt = screenToWorld(ce.clientX, ce.clientY);
-        if (activeStroke && (tool === 'pen' || tool === 'highlighter' || tool === 'laser')) {
+        if (activeStroke && (tool === 'pen' || tool === 'ballpoint' || tool === 'highlighter' || tool === 'laser')) {
           activeStroke.pts.push(pt);
         } else if (activeStroke && tool === 'shape') {
           activeStroke.pts = [shapeStart, pt];
@@ -696,7 +727,10 @@ window.RLNotebook = (function () {
       }
       if (e.pointerType === 'touch') {
         pointers.delete(e.pointerId);
-        if (pointers.size < 2) pinchStart = null;
+        if (pointers.size < 2 && pinchStart) {
+          pinchStart = null;
+          scheduleCommit(90);
+        }
         if (oneFingerPan && pencilOnly && pointers.size === 0) {
           oneFingerPan = null;
           startMomentum();
@@ -892,6 +926,8 @@ window.RLNotebook = (function () {
     if (hueSl) hueSl.value = Math.round(hsv.h);
     if (rN) rN.value = rgb.r; if (gN) gN.value = rgb.g; if (bN) bN.value = rgb.b;
     if (pv) pv.style.background = hex;
+    const nat = document.getElementById('nbNativeColorInput');
+    if (nat && /^#[0-9a-fA-F]{6}$/.test(hex)) nat.value = hex;
   }
 
   /* ---------------------------------------------------------------------
@@ -943,8 +979,8 @@ window.RLNotebook = (function () {
     document.querySelectorAll('[data-nb-tool]').forEach((b) => {
       b.onclick = () => {
         const next = b.dataset.nbTool;
-        if (tool === next && (next === 'pen' || next === 'eraser' || next === 'shape' || next === 'text')) {
-          togglePopover(next === 'pen' ? 'nbPenPop' : next === 'eraser' ? 'nbEraserPop' : next === 'shape' ? 'nbShapePop' : 'nbFontPop');
+        if (tool === next && (next === 'pen' || next === 'ballpoint' || next === 'eraser' || next === 'shape' || next === 'text')) {
+          togglePopover((next === 'pen' || next === 'ballpoint') ? 'nbPenPop' : next === 'eraser' ? 'nbEraserPop' : next === 'shape' ? 'nbShapePop' : 'nbFontPop');
         } else {
           tool = next;
           selectedIds.clear();

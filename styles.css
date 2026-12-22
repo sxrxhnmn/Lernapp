@@ -691,3 +691,56 @@ button, input, select, textarea { font-family: inherit; }
 }
 .nb-thumb.active { border-color: var(--accent); background: var(--surface-soft); }
 .hidden { display: none !important; }
+
+/* === Fixierte, zoom-unabhängige Notizbuch-Leiste & Farbkreis === */
+.nb-overlay {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100dvh !important;
+  overflow: hidden !important;
+  touch-action: none;
+}
+.nb-topbar, .nb-toolbar, .nb-page-strip {
+  position: relative;
+  z-index: 600;
+  touch-action: pan-x;
+  -webkit-touch-callout: none;
+}
+.nb-toolbar {
+  height: auto;
+  min-height: 48px;
+  padding: 6px 10px;
+  gap: 8px;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.nb-quick-colors, .nb-width-slots {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.nb-zoom-label {
+  font-size: 12px;
+  min-width: 44px;
+  text-align: center;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.nb-color-wheel-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid #FCFBF8;
+  box-shadow: 0 0 0 1px #9AA69C;
+  background: conic-gradient(#FF3B30, #FF9500, #FFCC00, #34C759, #007AFF, #AF52DE, #FF3B30);
+  cursor: pointer;
+  padding: 0;
+  flex-shrink: 0;
+}
+.nb-color-wheel-btn:hover { transform: scale(1.1); }
+.nb-textbox, .nb-textbox.selected, .nb-textbox.editing {
+  background: transparent !important;
+  background-color: transparent !important;
+}

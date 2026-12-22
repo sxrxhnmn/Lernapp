@@ -1,5 +1,4 @@
-const CACHE_NAME = 'ratio-legis-v3';
-```[span_4](start_span)[span_4](end_span)
+const CACHE_NAME = 'ratio-legis-v5';
 const ASSETS = [
   './',
   './index.html',
@@ -29,17 +28,16 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
-  const url = event.request.url;
-  if (url.includes('supabase.co')) return;
+  if (event.request.url.includes('supabase.co')) return;
   event.respondWith(
-    caches.match(event.request).then((cached) =>
-      cached || fetch(event.request).then((res) => {
-        if (res && res.status === 200 && url.startsWith(self.location.origin)) {
+    fetch(event.request)
+      .then((res) => {
+        if (res && res.status === 200 && event.request.url.startsWith(self.location.origin)) {
           const copy = res.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
         }
         return res;
-      }).catch(() => cached)
-    )
+      })
+      .catch(() => caches.match(event.request))
   );
 });
