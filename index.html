@@ -38,137 +38,267 @@
 
   <div class="modal-backdrop hidden" id="genericModal"></div>
 
-  <!-- GoodNotes-5 Vollbild-Notizbuch -->
+  <!-- ===================================================================
+       Ratio Legis — GoodNotes-5 Vollbild-Notizbuch (iPadOS Editorial UI)
+       =================================================================== -->
   <div class="nb-overlay hidden" id="nbOverlay">
-    <!-- Obere Leiste (immer fixiert) -->
+    <!-- Obere Navigationsleiste (Tannengrün, fixiert) -->
     <div class="nb-topbar">
       <div class="nb-top-group">
-        <button class="nb-top-btn" id="nbCloseBtn">← Schließen</button>
+        <button class="nb-icon-top" id="nbCloseBtn" title="Notizbuch schließen" aria-label="Schließen">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <button class="nb-icon-top" id="nbThumbsBtn" title="Seitenübersicht" aria-label="Seitenübersicht">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        </button>
         <span class="nb-doc-title" id="nbDocTitle">Notizbuch</span>
       </div>
+
       <div class="nb-top-group">
-        <button class="nb-top-btn" id="nbTemplateBtn">Vorlage</button>
-        <button class="nb-top-btn" id="nbPageToCardBtn">Seite → Karte</button>
-        <button class="nb-top-btn" id="nbExportPngBtn">PNG</button>
-        <button class="nb-top-btn active" id="nbPencilBtn" title="Apple-Pencil-Modus (1 Finger scrollt)">Apple Pencil</button>
+        <button class="nb-top-chip" id="nbTemplateBtn" title="Papiervorlage & Blattgröße">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg>
+          <span>Vorlage</span>
+        </button>
+        <button class="nb-top-chip" id="nbPageToCardBtn" title="Aktuelle Seite als Karteikarte speichern">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+          <span>Karte</span>
+        </button>
+        <button class="nb-top-chip" id="nbExportPngBtn" title="Seite als PNG herunterladen">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>PNG</span>
+        </button>
+        <button class="nb-top-chip active" id="nbPencilBtn" title="Apple-Pencil-Modus: Stift schreibt, 1 Finger scrollt">
+          <span class="nb-pencil-dot"></span>
+          <span>Pencil</span>
+        </button>
       </div>
     </div>
 
-    <!-- Werkzeugleiste im GoodNotes-5-Aufbau (immer fixiert im Sichtfeld) -->
+    <!-- Werkzeugleiste (GoodNotes-5-Struktur, feine Linien-SVGs, fixiert) -->
     <div class="nb-toolbar" id="nbToolbar">
-      <div class="nb-tools nb-tools-main">
-        <button class="nb-tool-btn active" data-nb-tool="pen" title="Füller">🖋</button>
-        <button class="nb-tool-btn" data-nb-tool="ballpoint" title="Kugelschreiber">🖊</button>
-        <button class="nb-tool-btn" data-nb-tool="eraser" title="Radierer">⌫</button>
-        <button class="nb-tool-btn" data-nb-tool="highlighter" title="Textmarker">🖍</button>
-        <button class="nb-tool-btn" data-nb-tool="shape" title="Formen">◇</button>
-        <button class="nb-tool-btn" data-nb-tool="lasso" title="Lasso">◯</button>
-        <button class="nb-tool-btn" data-nb-tool="crop" title="Zuschneiden → Karteikarte">✂</button>
-        <button class="nb-tool-btn" data-nb-tool="text" title="Textfeld">T</button>
-        <button class="nb-tool-btn" data-nb-tool="laser" title="Laserpointer">•</button>
-        <div class="nb-sep"></div>
-        <button class="nb-tool-btn" id="nbUndoBtn" title="Rückgängig">↶</button>
-        <button class="nb-tool-btn" id="nbRedoBtn" title="Wiederholen">↷</button>
-        <button class="nb-tool-btn" id="nbDeleteLassoBtn" title="Auswahl löschen">🗑</button>
+      <!-- Links: Undo / Redo -->
+      <div class="nb-tool-cluster">
+        <button class="nb-tool-btn" id="nbUndoBtn" title="Rückgängig" aria-label="Rückgängig">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg>
+        </button>
+        <button class="nb-tool-btn" id="nbRedoBtn" title="Wiederholen" aria-label="Wiederholen">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14l5-5-5-5"/><path d="M4 20v-7a4 4 0 0 1 4-4h12"/></svg>
+        </button>
       </div>
 
-      <div class="nb-tools nb-tools-style">
+      <div class="nb-sep"></div>
+
+      <!-- Mitte: Hauptwerkzeuge -->
+      <div class="nb-tool-cluster nb-tools-center">
+        <button class="nb-tool-btn active" data-nb-tool="pen" id="nbPenToolBtn" title="Stift (erneut tippen: Kugelschreiber / Füller)">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg>
+          <span class="nb-tool-accent" id="nbPenAccent"></span>
+        </button>
+
+        <button class="nb-tool-btn" data-nb-tool="eraser" title="Radiergummi (erneut tippen für Modus)" aria-label="Radiergummi">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/></svg>
+        </button>
+
+        <button class="nb-tool-btn" data-nb-tool="highlighter" title="Textmarker" aria-label="Textmarker">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9 11-6 6v3h9l3-3"/><path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/></svg>
+          <span class="nb-tool-accent" id="nbHlAccent"></span>
+        </button>
+
+        <button class="nb-tool-btn" data-nb-tool="shape" title="Formen (erneut tippen für Auswahl)" aria-label="Formen">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="1.5"/><circle cx="17" cy="17" r="4"/><path d="M14 4l7 7"/></svg>
+        </button>
+
+        <button class="nb-tool-btn" data-nb-tool="lasso" title="Lasso-Auswahl" aria-label="Lasso">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 2.5"><ellipse cx="12" cy="11" rx="8" ry="6"/><path d="M9 17c-1 2-2 3-4 3" stroke-dasharray="none"/></svg>
+        </button>
+
+        <button class="nb-tool-btn" data-nb-tool="text" title="Textfeld (erneut tippen für Schriftart)" aria-label="Textfeld">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 9h8"/><path d="M12 9v8"/></svg>
+        </button>
+
+        <button class="nb-tool-btn" data-nb-tool="crop" title="Bereich zuschneiden → Karteikarte" aria-label="Zuschneiden">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg>
+        </button>
+
+        <button class="nb-tool-btn" data-nb-tool="laser" title="Laserpointer" aria-label="Laserpointer">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3" fill="currentColor"/><path d="M12 2v3"/><path d="M12 19v3"/><path d="M2 12h3"/><path d="M19 12h3"/><path d="m4.9 4.9 2.1 2.1"/><path d="m17 17 2.1 2.1"/><path d="m19.1 4.9-2.1 2.1"/><path d="m7 17-2.1 2.1"/></svg>
+        </button>
+      </div>
+
+      <div class="nb-sep"></div>
+
+      <!-- Rechts: 3 editierbare Farbslots + Farbkreis + 3 visuelle Strichstärken + Schriftart -->
+      <div class="nb-tool-cluster nb-tools-style">
         <div id="nbQuickColors" class="nb-quick-colors"></div>
-        <button class="nb-color-wheel-btn" id="nbOpenColorBtn" title="Freie Farbauswahl" aria-label="Freie Farbauswahl"></button>
-        <div class="nb-sep"></div>
+        <button class="nb-color-wheel-btn" id="nbOpenColorBtn" title="Farbauswahl öffnen" aria-label="Farbauswahl"></button>
+        <div class="nb-sep-thin"></div>
         <div id="nbWidthSlots" class="nb-width-slots"></div>
-        <div class="nb-sep"></div>
-        <button class="nb-tool-btn" id="nbFontBtn" title="Schriftart">Aa</button>
-        <div class="nb-sep"></div>
-        <button class="nb-tool-btn" id="nbZoomOutBtn" title="Herauszoomen">−</button>
-        <span id="nbZoomLabel" class="nb-zoom-label">100%</span>
-        <button class="nb-tool-btn" id="nbZoomInBtn" title="Hineinzoomen">+</button>
-        <button class="nb-tool-btn" id="nbFitBtn" title="Seite einpassen">⊡</button>
+        <div class="nb-sep-thin"></div>
+        <button class="nb-tool-btn nb-font-trigger" id="nbFontBtn" title="Schriftart & Import" aria-label="Schriftart">Aa</button>
+        <button class="nb-tool-btn hidden" id="nbDeleteLassoBtn" title="Lasso-Auswahl löschen" aria-label="Auswahl löschen" style="color:#B03A2E">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+        </button>
       </div>
     </div>
 
+    <!-- Zeichenfläche -->
     <div class="nb-viewport" id="nbViewport">
       <div id="nbStage">
         <canvas id="nbMainCanvas"></canvas>
         <canvas id="nbLiveCanvas"></canvas>
+        <div id="nbTextLayer"></div>
       </div>
-      <div id="nbTextLayer"></div>
-    </div>
 
-    <div class="nb-page-strip">
-      <button class="ghost-btn" id="nbPrevPage">‹</button>
-      <span id="nbPageLabel">Seite 1 / 1</span>
-      <button class="ghost-btn" id="nbNextPage">›</button>
-      <button class="primary-btn" id="nbAddPageBtn">+ Seite</button>
+      <!-- Schwebende Seiten- & Zoom-Kapsel (iPadOS Glas-Optik) -->
+      <div class="nb-floating-bar" id="nbFloatingBar">
+        <button class="nb-float-btn" id="nbPrevPage" title="Vorherige Seite" aria-label="Vorherige Seite">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <span class="nb-float-label" id="nbPageLabel">1 / 1</span>
+        <button class="nb-float-btn" id="nbNextPage" title="Nächste Seite" aria-label="Nächste Seite">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+        <button class="nb-float-btn nb-float-add" id="nbAddPageBtn" title="Neue Seite hinzufügen" aria-label="Neue Seite">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+        <span class="nb-float-sep"></span>
+        <button class="nb-float-btn" id="nbZoomOutBtn" title="Herauszoomen" aria-label="Herauszoomen">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+        <button class="nb-float-zoom" id="nbFitBtn" title="Auf Blattgröße einpassen">
+          <span id="nbZoomLabel">100%</span>
+        </button>
+        <button class="nb-float-btn" id="nbZoomInBtn" title="Hineinzoomen" aria-label="Hineinzoomen">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+      </div>
     </div>
   </div>
 
-  <!-- Notizbuch Popovers -->
+  <!-- ===================================================================
+       Notizbuch-Popovers (Apple / GoodNotes-5 Stil)
+       =================================================================== -->
   <div class="nb-popover hidden" id="nbPenPop">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-      <strong>Stiftdicke (0,5 – 10,0 pt)</strong><span id="nbWidthLabel">1,5 pt</span>
+    <div class="nb-pop-title">Stifteinstellungen</div>
+    <div class="gn-seg" style="margin-bottom:12px">
+      <button class="gn-seg-btn active" id="nbKindBallpoint" data-pen-kind="ballpoint">Kugelschreiber</button>
+      <button class="gn-seg-btn" id="nbKindFountain" data-pen-kind="fountain">Füller</button>
     </div>
-    <div style="display:flex;gap:6px;align-items:center;margin-bottom:10px">
-      <button class="ghost-btn" id="nbWidthMinus">− 0,1</button>
-      <input type="range" id="nbWidthSlider" min="0.5" max="10" step="0.1" value="1.5" style="flex:1">
-      <button class="ghost-btn" id="nbWidthPlus">+ 0,1</button>
-      <input type="number" id="nbWidthNum" min="0.5" max="10" step="0.1" value="1.5" style="width:62px">
+    <div class="nb-pop-row">
+      <span class="nb-pop-label">Strichstärke (0,5 – 10,0 pt)</span>
+      <strong id="nbWidthLabel" class="nb-pop-val">1,5 pt</strong>
     </div>
-    <button class="primary-btn" id="nbPenColorBtn" style="width:100%">Freie Farbe wählen</button>
+    <div class="nb-width-controls">
+      <button class="nb-step-btn" id="nbWidthMinus">−0,1</button>
+      <input type="range" id="nbWidthSlider" min="0.5" max="10" step="0.1" value="1.5" class="nb-range">
+      <button class="nb-step-btn" id="nbWidthPlus">+0,1</button>
+      <input type="number" id="nbWidthNum" min="0.5" max="10" step="0.1" value="1.5" class="nb-num-input">
+    </div>
+    <div class="nb-pop-preview-wrap">
+      <canvas id="nbStrokePreview" width="240" height="36"></canvas>
+    </div>
   </div>
 
   <div class="nb-popover hidden" id="nbEraserPop">
-    <label style="font-size:13px">Radiergummi-Modus</label>
-    <select id="nbEraserMode" style="width:100%;margin-top:6px;padding:6px">
-      <option value="stroke">Strichradierer</option>
-      <option value="precision">Präzisionsradierer</option>
-    </select>
+    <div class="nb-pop-title">Radiergummi</div>
+    <div class="gn-seg" style="margin-bottom:10px">
+      <button class="gn-seg-btn active" id="nbEraserStrokeBtn" data-eraser-mode="stroke">Strichradierer</button>
+      <button class="gn-seg-btn" id="nbEraserPrecBtn" data-eraser-mode="precision">Präzision</button>
+    </div>
+    <button class="ghost-btn" id="nbClearPageBtn" style="width:100%;color:#A83B32;border-color:#E5C6C3">Aktuelle Seite leeren</button>
   </div>
 
   <div class="nb-popover hidden" id="nbShapePop">
-    <label style="font-size:13px">Form</label>
-    <select id="nbShapeType" style="width:100%;margin-top:6px;padding:6px">
-      <option value="rect">Rechteck</option>
-      <option value="ellipse">Kreis / Ellipse</option>
-      <option value="line">Gerade Linie</option>
-    </select>
+    <div class="nb-pop-title">Form wählen</div>
+    <div class="nb-shape-grid">
+      <button class="nb-shape-opt active" data-shape-opt="rect">Rechteck</button>
+      <button class="nb-shape-opt" data-shape-opt="ellipse">Kreis / Ellipse</button>
+      <button class="nb-shape-opt" data-shape-opt="line">Gerade Linie</button>
+      <button class="nb-shape-opt" data-shape-opt="arrow">Pfeil</button>
+    </div>
   </div>
 
   <div class="nb-popover hidden" id="nbTemplatePop">
+    <div class="nb-pop-title">Papier & Format</div>
     <div class="field"><label>Papiervorlage</label><select id="nbTemplateSel"></select></div>
-    <div class="field"><label>Blattgröße</label><select id="nbSizeSel"></select></div>
+    <div class="field" style="margin-bottom:0"><label>Blattgröße</label><select id="nbSizeSel"></select></div>
   </div>
 
   <div class="nb-popover hidden" id="nbFontPop">
+    <div class="nb-pop-title">Typografie & Text</div>
     <div class="field"><label>Schriftart (Standard: Bubblegum Sans)</label><select id="nbFontSel"></select></div>
+    <div class="nb-pop-row" style="margin-bottom:10px">
+      <span class="nb-pop-label">Standard-Schriftgröße</span>
+      <div style="display:flex;align-items:center;gap:6px">
+        <button class="nb-step-btn" id="nbFontSizeMinus">−</button>
+        <strong id="nbFontSizeLabel" class="nb-pop-val">22 px</strong>
+        <button class="nb-step-btn" id="nbFontSizePlus">+</button>
+      </div>
+    </div>
     <div class="field">
       <label>iFont-Name hinzufügen</label>
       <div style="display:flex;gap:6px"><input id="nbIfonInput" placeholder="z. B. Caveat"><button class="pill-btn" id="nbAddIfonBtn">+</button></div>
     </div>
-    <div class="field"><label>Font-Datei importieren (.ttf/.otf/.woff2)</label><input type="file" id="nbFontFile" accept=".ttf,.otf,.woff,.woff2"></div>
+    <div class="field" style="margin-bottom:0">
+      <label>Schriftdatei vom Gerät (.ttf, .otf, .woff2)</label>
+      <input type="file" id="nbFontFile" accept=".ttf,.otf,.woff,.woff2">
+    </div>
   </div>
 
-  <!-- Freier 2D-HSV/RGB/HEX Farbwähler -->
+  <!-- Seitenübersicht Modal -->
+  <div class="nb-color-modal hidden" id="nbThumbsModal">
+    <div class="nb-color-card" style="width:520px;max-width:94vw">
+      <div class="gn-color-head">
+        <strong>Seitenübersicht</strong>
+        <button class="nb-tool-btn" id="nbThumbsCloseBtn" aria-label="Schließen">✕</button>
+      </div>
+      <div class="nb-thumb-grid" id="nbThumbsGrid" style="max-height:58vh;overflow-y:auto;margin-bottom:12px"></div>
+      <div style="display:flex;justify-content:flex-end;gap:8px">
+        <button class="primary-btn" id="nbThumbsAddBtn">+ Neue Seite</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GoodNotes-5 Farbauswahl (Voreinstellungen & Eigene / Farbkreis) -->
   <div class="nb-color-modal hidden" id="nbColorModal">
-    <div class="nb-color-card">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-        <strong>Freie Farbauswahl</strong>
+    <div class="nb-color-card gn-color-card">
+      <div class="gn-color-head">
+        <div>
+          <strong id="nbColorSlotTitle">Farbe bearbeiten</strong>
+          <div class="gn-color-sub">Ändert direkt den aktiven Farbslot in der Leiste</div>
+        </div>
         <div style="display:flex;align-items:center;gap:8px">
-          <input type="color" id="nbNativeColorInput" title="System-Farbwähler" style="width:30px;height:30px;border:none;padding:0;background:none;cursor:pointer">
-          <span id="nbColorPreview" style="width:28px;height:28px;border-radius:50%;border:1px solid #ccc;display:inline-block"></span>
+          <span id="nbColorPreview" class="gn-color-preview"></span>
+          <button class="nb-tool-btn" id="nbColorCloseBtn" title="Schließen" aria-label="Schließen">✕</button>
         </div>
       </div>
-      <canvas id="nbSvCanvas" width="300" height="170"></canvas>
-      <input type="range" id="nbHueSlider" min="0" max="360" value="135" style="width:100%;margin-bottom:10px">
-      <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1.4fr;gap:6px;margin-bottom:12px">
-        <input type="number" id="nbRNum" min="0" max="255" placeholder="R">
-        <input type="number" id="nbGNum" min="0" max="255" placeholder="G">
-        <input type="number" id="nbBNum" min="0" max="255" placeholder="B">
-        <input type="text" id="nbHexInput" placeholder="#232A24">
+
+      <div class="gn-seg" role="tablist">
+        <button class="gn-seg-btn active" id="gnTabPresets" data-gn-tab="presets">Voreinstellungen</button>
+        <button class="gn-seg-btn" id="gnTabCustom" data-gn-tab="custom">Eigene</button>
       </div>
-      <div style="display:flex;justify-content:flex-end;gap:8px">
-        <button class="ghost-btn" id="nbColorCloseBtn">Abbrechen</button>
-        <button class="primary-btn" id="nbSaveColorBtn">Übernehmen</button>
+
+      <div id="gnPanelPresets" class="gn-panel">
+        <div class="gn-presets-grid" id="gnPresetsGrid"></div>
+        <div class="gn-presets-foot">
+          <button class="ghost-btn" id="gnEditPresetsBtn" style="font-size:12px;padding:5px 10px">Bearbeiten</button>
+          <button class="primary-btn" id="gnGoCustomBtn" style="font-size:12px;padding:5px 12px">+ Eigene Farbe</button>
+        </div>
+      </div>
+
+      <div id="gnPanelCustom" class="gn-panel hidden">
+        <div class="gn-wheel-wrap">
+          <canvas id="nbWheelCanvas" width="440" height="440"></canvas>
+        </div>
+        <div class="gn-bright-row">
+          <span class="gn-bright-label">Helligkeit</span>
+          <input type="range" id="nbBrightSlider" min="0" max="100" value="100" class="gn-bright-slider">
+        </div>
+        <div class="gn-hex-row">
+          <label for="nbHexInput" style="font-size:12px;color:var(--muted)">HEX</label>
+          <input type="text" id="nbHexInput" placeholder="#4F6E57" maxlength="7" class="gn-hex-input">
+          <button class="pill-btn" id="gnAddPresetBtn" style="font-size:12px;white-space:nowrap">+ Speichern</button>
+        </div>
       </div>
     </div>
   </div>
