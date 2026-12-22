@@ -1,5 +1,6 @@
 /* =====================================================================
- * Ratio Legis — Hauptlogik (Navigation, Dashboard, Kalender, 6 Bereiche)
+ * Ratio Legis — Hauptlogik (Editorial Dashboard, Kalender, 6 Bereiche,
+ * Abfragemodus für Karteikarten & universeller Notizbuch-Export)
  * ===================================================================== */
 (function () {
   const EVENT_TYPES = ['Klausur', 'Vorlesung', 'Hausarbeit', 'Sonstiges'];
@@ -10,9 +11,16 @@
   let calDate = new Date();
   let selectedDateStr = todayIso();
   let eventTypeFilter = 'Alle';
-  let studyIdx = 0;
-  let studyFlipped = false;
   let cdInterval = null;
+
+  // Karteikarten-Abfragemodus State
+  let quizActive = false;
+  let quizQueue = [];
+  let quizIndex = 0;
+  let quizFlipped = false;
+  let quizStats = { perfect: 0, unsure: 0, again: 0 };
+  let quizFilter = 'all'; // all | open
+  let quizShuffle = false;
 
   function todayIso() {
     const d = new Date();
@@ -62,13 +70,16 @@
   function navigate(next, push = true) {
     if (push) navHistory.push({ ...view });
     view = { ...view, ...next };
-    studyIdx = 0; studyFlipped = false;
+    quizActive = false;
+    quizFlipped = false;
     render();
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
   function goBack() {
     if (navHistory.length) {
       view = navHistory.pop();
+      quizActive = false;
+      quizFlipped = false;
       render();
     } else {
       navigate({ name: 'home', areaId: null, subjectId: null }, false);
@@ -124,6 +135,7 @@
     const firstDay = (new Date(year, month, 1).getDay() + 6) % 7;
     const daysInMonth = new Date(year, month + 1, 0).getDate();
     const monthName = calDate.toLocaleDateString('de-DE', { month: 'long', year: 'numeric' });
+    const todayPretty = new Date().toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
     const filteredEvents = (state.events || []).filter((e) => eventTypeFilter === 'Alle' || e.type === eventTypeFilter);
 
     let calCells = '';
@@ -134,67 +146,93 @@
       const cls = `cal-day${iso === todayIso() ? ' today' : ''}${iso === selectedDateStr ? ' selected' : ''}`;
       calCells += `<div class="${cls}" data-date="${iso}">
         <span class="cal-day-num">${d}</span>
-        <div>${evs.map(() => `<span class="cal-dot" style="background:var(--accent)"></span>`).join('')}</div>
+        <div class="cal-dots">${evs.map(() => `<span class="cal-dot"></span>`).join('')}</div>
       </div>`;
     }
 
     const dayEvents = filteredEvents.filter((e) => e.date === selectedDateStr);
     const openTodos = (state.todos || []).filter((t) => !t.done).length;
+    const roman = ['I', 'II', 'III', 'IV', 'V', 'VI'];
 
     main.innerHTML = `
+      <section class="editorial-hero">
+        <div class="hero-kicker">${esc(todayPretty)} · Erstes Juristisches Staatsexamen</div>
+        <div class="hero-row">
+          <div>
+            <h1 class="hero-title">Ratio Legis</h1>
+            <p class="hero-sub">Dein ruhiger Arbeitsplatz für Zivilrecht, Strafrecht, Öffentliches Recht & Schwerpunkt.</p>
+          </div>
+          <div class="hero-ornament" aria-hidden="true">§</div>
+        </div>
+      </section>
+
       ${renderCountdownHtml()}
+
+      <div class="section-label">Rechtsgebiete</div>
       <div class="areas-grid">
-        ${areas.map((a) => {
+        ${areas.map((a, idx) => {
           const cnt = allSubjects().filter((s) => s.areaId === a.id).length;
-          return `<button class="area-card" data-area="${esc(a.id)}" style="background:${a.bg};color:${a.text};border-color:${a.border}">
+          return `<button class="area-card" data-area="${esc(a.id)}" style="--card-bg:${a.bg};--card-ink:${a.text};--card-border:${a.border}">
+            <div class="area-card-top">
+              <span class="area-roman">${roman[idx] || idx + 1}</span>
+              <span class="area-arrow">→</span>
+            </div>
             <div class="area-card-title">${esc(a.title)}</div>
-            <div class="area-card-sub">${esc(a.subtitle)} · ${cnt} Gebiete</div>
+            <div class="area-card-sub">${esc(a.subtitle)}</div>
+            <div class="area-card-foot">${cnt} Teilgebiete</div>
           </button>`;
         }).join('')}
       </div>
 
+      <div class="section-label">Planung & Tagesfokus</div>
       <div class="dash-grid">
         <section class="panel">
           <div class="panel-head">
-            <h2>${esc(monthName)}</h2>
-            <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <div>
+              <div class="panel-kicker">Examenskalender</div>
+              <h2>${esc(monthName)}</h2>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
               <select id="eventFilterSel" class="pill-btn">
                 <option value="Alle">Alle Terminarten</option>
                 ${EVENT_TYPES.map((t) => `<option value="${t}" ${eventTypeFilter === t ? 'selected' : ''}>${t}</option>`).join('')}
               </select>
-              <button class="pill-btn" id="calPrev">‹</button>
-              <button class="pill-btn" id="calNext">›</button>
+              <button class="pill-btn cal-nav-btn" id="calPrev" aria-label="Vorheriger Monat">‹</button>
+              <button class="pill-btn cal-nav-btn" id="calNext" aria-label="Nächster Monat">›</button>
               <button class="primary-btn" id="addEventBtn">+ Termin</button>
             </div>
           </div>
           <div class="cal-weekdays"><div>Mo</div><div>Di</div><div>Mi</div><div>Do</div><div>Fr</div><div>Sa</div><div>So</div></div>
           <div class="cal-days">${calCells}</div>
-          <div style="margin-top:14px">
-            <div style="font-size:13px;color:var(--muted)">Termine am ${esc(selectedDateStr)}</div>
+          <div class="cal-day-detail">
+            <div class="cal-detail-head">Termine am ${esc(selectedDateStr)}</div>
             ${dayEvents.length ? dayEvents.map((e) => `
               <div class="event-row">
-                <div><strong>${esc(e.title)}</strong> <span class="cd-badge">${esc(e.type)}</span></div>
+                <div><strong>${esc(e.title)}</strong> <span class="cd-badge" style="margin:0 0 0 6px">${esc(e.type)}</span></div>
                 <button class="ghost-btn" data-del-ev="${esc(e.id)}">Löschen</button>
-              </div>`).join('') : '<div style="font-size:13px;color:var(--muted);margin-top:6px">Keine Termine an diesem Tag.</div>'}
+              </div>`).join('') : '<div class="empty-note">Keine Termine an diesem Tag.</div>'}
           </div>
         </section>
 
         <section class="panel">
           <div class="panel-head">
-            <h2>Lern-To-Do-Liste</h2>
-            <span style="font-size:12px;color:var(--muted)">${openTodos} offen</span>
+            <div>
+              <div class="panel-kicker">Aufgaben</div>
+              <h2>Lern-To-Do-Liste</h2>
+            </div>
+            <span class="count-pill">${openTodos} offen</span>
           </div>
           <form class="todo-form" id="todoForm">
-            <input id="todoInput" placeholder="Neue Lernaufgabe…" required>
+            <input id="todoInput" placeholder="Neue Lernaufgabe eintragen…" required>
             <button class="primary-btn" type="submit">+</button>
           </form>
-          <div>
+          <div class="todo-list">
             ${(state.todos || []).length ? state.todos.map((t) => `
               <div class="todo-row ${t.done ? 'done' : ''}">
                 <input type="checkbox" data-toggle-todo="${esc(t.id)}" ${t.done ? 'checked' : ''}>
                 <span style="flex:1">${esc(t.title)}</span>
-                <button class="ghost-btn" data-del-todo="${esc(t.id)}">×</button>
-              </div>`).join('') : '<div style="font-size:13px;color:var(--muted)">Noch keine Aufgaben eingetragen.</div>'}
+                <button class="icon-del-btn" data-del-todo="${esc(t.id)}" aria-label="Aufgabe löschen">×</button>
+              </div>`).join('') : '<div class="empty-note">Noch keine Aufgaben eingetragen.</div>'}
           </div>
         </section>
       </div>
@@ -232,43 +270,33 @@
     startCountdownTick();
   }
 
-  /* --- Area View (Subfields) --- */
+  /* --- Area View (Subfields — komplett ohne unnötige Zähl-Beschreibungen) --- */
   function renderArea() {
     const area = getArea(view.areaId);
     const subs = allSubjects().filter((s) => s.areaId === view.areaId);
-    const totalCards = subs.reduce((acc, s) => acc + (state.data[s.id]?.karteikarten?.length || 0), 0);
-    const perfCards = subs.reduce((acc, s) => acc + (state.data[s.id]?.karteikarten?.filter((c) => c.status === 'perfect').length || 0), 0);
 
     const main = document.getElementById('appMain');
     main.innerHTML = `
-      <div class="breadcrumb"><button id="bcHome">Startseite</button> / ${esc(area.title)}</div>
-      <div class="page-head">
+      <div class="breadcrumb"><button id="bcHome">Startseite</button> <span>/</span> <span>${esc(area.title)}</span></div>
+      <div class="page-head page-head-ruled">
         <div>
+          <div class="panel-kicker">Rechtsgebiet</div>
           <h1>${esc(area.title)}</h1>
-          <div class="page-sub">${esc(area.subtitle)} · ${perfCards} von ${totalCards} Karteikarten perfekt gelernt</div>
+          <div class="page-sub">${esc(area.subtitle)}</div>
         </div>
         <button class="primary-btn" id="addCustomSubjectBtn">+ Eigenes Rechtsgebiet hinzufügen</button>
       </div>
       <div class="subjects-grid">
-        ${subs.map((s) => {
-          const d = state.data[s.id] || {};
-          const pages = (d.notebooks || []).reduce((n, nb) => n + (nb.pages?.length || 0), 0) || 1;
-          const sc = d.schemata?.length || 0;
-          const df = d.definitionen?.length || 0;
-          const st = d.streits?.length || 0;
-          const kk = d.karteikarten?.length || 0;
-          const pk = (d.karteikarten || []).filter((c) => c.status === 'perfect').length;
-          return `<div class="subject-card" data-sub="${esc(s.id)}">
-            <div>
-              <div class="subject-card-head"><h3>${esc(s.title)}</h3><span style="color:var(--muted)">→</span></div>
-              <div class="subject-desc">${esc(s.desc)}</div>
+        ${subs.map((s, idx) => `
+          <div class="subject-card" data-sub="${esc(s.id)}">
+            <div class="subject-card-top">
+              <span class="subject-index">${String(idx + 1).padStart(2, '0')}</span>
+              <span class="subject-arrow">→</span>
             </div>
-            <div class="subject-meta">
-              <span>${pages} S. Notizen · ${sc} Schemata · ${df} Def. · ${st} Streits</span>
-              <span>${pk}/${kk} perfekt</span>
-            </div>
-          </div>`;
-        }).join('')}
+            <h3>${esc(s.title)}</h3>
+            <div class="subject-desc">${esc(s.desc)}</div>
+          </div>
+        `).join('')}
       </div>
     `;
     document.getElementById('bcHome').onclick = () => navigate({ name: 'home' });
@@ -285,31 +313,49 @@
   }
 
   /* --- Subject View (6 Workspaces) --- */
+  const WS_ICONS = {
+    karteikarten: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2.5"/><line x1="2" y1="10" x2="22" y2="10"/></svg>',
+    schemata: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>',
+    definitionen: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
+    streits: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M3 14l2-7 2 7a2 2 0 0 1-4 0z"/><path d="M17 14l2-7 2 7a2 2 0 0 1-4 0z"/></svg>',
+    dateien: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>',
+    notizbuch: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg>'
+  };
+
   function renderSubject() {
     const sub = getSubject(view.subjectId);
     const area = getArea(sub.areaId);
     const d = ensureSubjectData(sub.id);
     const tabs = [
-      { id: 'karteikarten', label: 'Karteikarten', desc: `${d.karteikarten.length} Abfragekarten · 3D-Lernmodus` },
-      { id: 'schemata', label: 'Schemata', desc: `${d.schemata.length} Prüfungsschemata` },
-      { id: 'definitionen', label: 'Definitionen', desc: `${d.definitionen.length} Definitionen` },
-      { id: 'streits', label: 'Probleme / Meinungsstreits', desc: `${d.streits.length} Streitstände` },
-      { id: 'dateien', label: 'Dateien & Ordner', desc: `${d.files.length} Dateien in ${d.folders.length} Ordnern` },
-      { id: 'notizbuch', label: 'Notizbuch', desc: `${d.notebooks.length} Notizbuch / Notizbücher` }
+      { id: 'karteikarten', label: 'Karteikarten', count: d.karteikarten.length },
+      { id: 'schemata', label: 'Schemata', count: d.schemata.length },
+      { id: 'definitionen', label: 'Definitionen', count: d.definitionen.length },
+      { id: 'streits', label: 'Probleme / Meinungsstreits', count: d.streits.length },
+      { id: 'dateien', label: 'Dateien & Ordner', count: d.files.length },
+      { id: 'notizbuch', label: 'Notizbuch', count: d.notebooks.length }
     ];
 
     const main = document.getElementById('appMain');
     main.innerHTML = `
-      <div class="breadcrumb"><button id="bcHome">Startseite</button> / <button id="bcArea">${esc(area.title)}</button> / ${esc(sub.title)}</div>
-      <div class="page-head">
+      <div class="breadcrumb">
+        <button id="bcHome">Startseite</button> <span>/</span>
+        <button id="bcArea">${esc(area.title)}</button> <span>/</span>
+        <span>${esc(sub.title)}</span>
+      </div>
+      <div class="page-head page-head-ruled">
         <div>
+          <div class="panel-kicker">${esc(area.title)}</div>
           <h1>${esc(sub.title)}</h1>
           <div class="page-sub">${esc(sub.desc)}</div>
         </div>
       </div>
       <div class="ws-grid">
         ${tabs.map((t) => `<button class="ws-card ${view.tab === t.id ? 'active' : ''}" data-tab="${t.id}">
-          <h4>${esc(t.label)}</h4><p>${esc(t.desc)}</p>
+          <div class="ws-card-top">
+            <span class="ws-icon">${WS_ICONS[t.id] || ''}</span>
+            <span class="ws-count">${t.count}</span>
+          </div>
+          <h4>${esc(t.label)}</h4>
         </button>`).join('')}
       </div>
       <div class="panel" id="wsContent"></div>
@@ -327,63 +373,224 @@
     else if (view.tab === 'notizbuch') renderNotebooksTab(box, d);
   }
 
+  /* --- Karteikarten: Übersicht & dedizierter Abfragemodus (Vorder- & Rückseite 100 % zuverlässig) --- */
+  function startQuiz(d, modeFilter = 'all', shuffle = false) {
+    quizFilter = modeFilter;
+    quizShuffle = shuffle;
+    let pool = [...d.karteikarten];
+    if (modeFilter === 'open') {
+      pool = pool.filter((c) => c.status !== 'perfect');
+    }
+    if (!pool.length) {
+      alert(modeFilter === 'open' ? 'Alle Karteikarten sind bereits als „Perfekt gelernt“ markiert!' : 'Bitte lege zuerst mindestens eine Karteikarte an.');
+      return;
+    }
+    if (shuffle) {
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+    }
+    quizQueue = pool.map((c) => c.id);
+    quizIndex = 0;
+    quizFlipped = false;
+    quizStats = { perfect: 0, unsure: 0, again: 0 };
+    quizActive = true;
+    render();
+  }
+
+  function statusLabel(st) {
+    if (st === 'perfect') return 'Perfekt gelernt';
+    if (st === 'unsure') return 'Unsicher';
+    if (st === 'again') return 'Nochmal üben';
+    return 'Neu';
+  }
+
   function renderFlashcardsTab(box, d) {
     const cards = d.karteikarten;
-    const card = cards[studyIdx];
+    const openCount = cards.filter((c) => c.status !== 'perfect').length;
+
+    if (quizActive) {
+      const done = quizIndex >= quizQueue.length;
+      if (done) {
+        box.innerHTML = `
+          <div class="panel-head">
+            <div>
+              <div class="panel-kicker">Abfragemodus</div>
+              <h2>Runde abgeschlossen</h2>
+            </div>
+            <button class="ghost-btn" id="exitQuizBtn">Zur Übersicht</button>
+          </div>
+          <div class="quiz-summary">
+            <div class="quiz-summary-grid">
+              <div class="qs-box ok"><strong>${quizStats.perfect}</strong><span>Perfekt gelernt</span></div>
+              <div class="qs-box mid"><strong>${quizStats.unsure}</strong><span>Unsicher</span></div>
+              <div class="qs-box warn"><strong>${quizStats.again}</strong><span>Wiederholt</span></div>
+            </div>
+            <div class="study-controls" style="margin-top:22px">
+              <button class="primary-btn" id="restartQuizBtn">Neue Abfragerunde</button>
+              <button class="pill-btn" id="restartOpenBtn">Nur offene Karten (${openCount})</button>
+              <button class="ghost-btn" id="backToListBtn">Alle Karteikarten</button>
+            </div>
+          </div>
+        `;
+        document.getElementById('exitQuizBtn').onclick = () => { quizActive = false; render(); };
+        document.getElementById('backToListBtn').onclick = () => { quizActive = false; render(); };
+        document.getElementById('restartQuizBtn').onclick = () => startQuiz(d, 'all', quizShuffle);
+        document.getElementById('restartOpenBtn').onclick = () => startQuiz(d, 'open', quizShuffle);
+        return;
+      }
+
+      const cardId = quizQueue[quizIndex];
+      const card = cards.find((c) => c.id === cardId);
+      if (!card) {
+        quizIndex++;
+        render();
+        return;
+      }
+      const pct = Math.round(((quizIndex + 1) / quizQueue.length) * 100);
+      const imgSide = card.imageSide || 'front'; // kompatibel mit bestehenden Karten
+
+      box.innerHTML = `
+        <div class="panel-head">
+          <div>
+            <div class="panel-kicker">Abfragemodus · Karte ${quizIndex + 1} von ${quizQueue.length}</div>
+            <h2>Aktive Abfrage</h2>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center">
+            <button class="ghost-btn" id="exitQuizBtn">Beenden</button>
+          </div>
+        </div>
+        <div class="quiz-progress"><div class="quiz-progress-fill" style="width:${pct}%"></div></div>
+
+        <div class="study-stage">
+          <div class="fc-card ${quizFlipped ? 'is-back' : 'is-front'}" id="quizCard" role="button" tabindex="0" aria-label="Karteikarte umdrehen">
+            ${!quizFlipped ? `
+              <div class="fc-side fc-front">
+                <div class="fc-side-tag">Vorderseite · Frage</div>
+                <div class="fc-front-text">${esc(card.front)}</div>
+                ${card.image && imgSide === 'front' ? `<img class="entry-img fc-img" src="${card.image}" alt="Vorderseite">` : ''}
+                <div class="fc-hint">Tippe auf die Karte oder unten auf „Umdrehen“</div>
+              </div>
+            ` : `
+              <div class="fc-side fc-back">
+                <div class="fc-side-tag fc-tag-back">Rückseite · Antwort</div>
+                <div class="fc-back-q">${esc(card.front)}</div>
+                <div class="fc-divider"></div>
+                <div class="fc-back-text">${esc(card.back || '—')}</div>
+                ${card.image && imgSide === 'back' ? `<img class="entry-img fc-img" src="${card.image}" alt="Rückseite">` : ''}
+              </div>
+            `}
+          </div>
+
+          <div class="study-controls">
+            <button class="ghost-btn" id="quizPrevBtn" ${quizIndex === 0 ? 'disabled' : ''}>‹ Zurück</button>
+            <button class="pill-btn" id="quizFlipBtn">${quizFlipped ? '↺ Vorderseite zeigen' : '↺ Antwort aufdecken'}</button>
+            <button class="ghost-btn" id="quizNextBtn">Überspringen ›</button>
+          </div>
+
+          ${quizFlipped ? `
+            <div class="quiz-rate-row">
+              <button class="rate-btn rate-again" data-rate="again">Nicht gewusst <span>(kommt nochmal)</span></button>
+              <button class="rate-btn rate-unsure" data-rate="unsure">Unsicher</button>
+              <button class="rate-btn rate-perfect" data-rate="perfect">Perfekt gelernt</button>
+            </div>
+          ` : ''}
+        </div>
+      `;
+
+      document.getElementById('exitQuizBtn').onclick = () => { quizActive = false; render(); };
+      const toggleFlip = () => { quizFlipped = !quizFlipped; render(); };
+      document.getElementById('quizCard').onclick = toggleFlip;
+      document.getElementById('quizFlipBtn').onclick = toggleFlip;
+      document.getElementById('quizPrevBtn').onclick = () => {
+        if (quizIndex > 0) { quizIndex--; quizFlipped = false; render(); }
+      };
+      document.getElementById('quizNextBtn').onclick = () => {
+        quizIndex++; quizFlipped = false; render();
+      };
+      box.querySelectorAll('[data-rate]').forEach((b) => {
+        b.onclick = () => {
+          const r = b.dataset.rate;
+          card.status = r;
+          quizStats[r] = (quizStats[r] || 0) + 1;
+          if (r === 'again') {
+            // Karte am Ende dieser Abfragerunde erneut einreihen
+            quizQueue.push(card.id);
+          }
+          quizIndex++;
+          quizFlipped = false;
+          save();
+          render();
+        };
+      });
+      return;
+    }
+
+    // Standard-Ansicht: Karten-Übersicht + Start-Buttons für den Abfragemodus
     box.innerHTML = `
       <div class="panel-head">
-        <h2>Karteikarten (${cards.length})</h2>
-        <div style="display:flex;gap:8px">
-          <button class="primary-btn" id="newCardBtn">+ Karteikarte</button>
+        <div>
+          <div class="panel-kicker">Karteikasten</div>
+          <h2>Karteikarten (${cards.length})</h2>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          ${cards.length ? `
+            <button class="primary-btn" id="startQuizAllBtn">▶ Abfragemodus starten</button>
+            <button class="pill-btn" id="startQuizShuffleBtn">🔀 Gemischt abfragen</button>
+            ${openCount > 0 && openCount < cards.length ? `<button class="pill-btn" id="startQuizOpenBtn">Nur offene (${openCount})</button>` : ''}
+          ` : ''}
+          <button class="${cards.length ? 'pill-btn' : 'primary-btn'}" id="newCardBtn">+ Karteikarte</button>
         </div>
       </div>
-      ${card ? `
-        <div class="study-stage">
-          <div class="flip-card ${studyFlipped ? 'flipped' : ''}" id="flipCard">
-            <div class="flip-face">
-              <div class="cd-badge">Frage ${studyIdx + 1} / ${cards.length}</div>
-              <h3 style="font-size:26px">${esc(card.front)}</h3>
-              ${card.image ? `<img class="entry-img" src="${card.image}">` : ''}
+
+      ${cards.length ? `
+        <div class="flashcard-overview-grid">
+          ${cards.map((c) => `
+            <div class="fc-list-card">
+              <div class="fc-list-head">
+                <span class="status-pill st-${esc(c.status || 'neu')}">${esc(statusLabel(c.status))}</span>
+                <div style="display:flex;gap:6px">
+                  <button class="ghost-btn btn-xs" data-edit-card="${esc(c.id)}">Bearbeiten</button>
+                  <button class="ghost-btn btn-xs" data-del-card="${esc(c.id)}">Löschen</button>
+                </div>
+              </div>
+              <div class="fc-list-split">
+                <div class="fc-list-col">
+                  <div class="fc-col-label">Vorderseite</div>
+                  <div class="fc-col-front">${esc(c.front)}</div>
+                </div>
+                <div class="fc-list-col fc-list-col-back">
+                  <div class="fc-col-label">Rückseite</div>
+                  <div class="fc-col-back">${esc(c.back || '—')}</div>
+                </div>
+              </div>
+              ${c.image ? `<img class="entry-img" src="${c.image}" alt="Kartenbild">` : ''}
             </div>
-            <div class="flip-face flip-back">
-              <div class="cd-badge">Antwort</div>
-              <div class="entry-body">${esc(card.back)}</div>
-            </div>
-          </div>
-          <div class="study-controls">
-            <button class="ghost-btn" id="prevCardBtn">‹ Zurück</button>
-            <button class="pill-btn" data-rate="again">Nicht gewusst</button>
-            <button class="pill-btn" data-rate="unsure">Unsicher</button>
-            <button class="primary-btn" data-rate="perfect">Perfekt gelernt</button>
-            <button class="ghost-btn" id="nextCardBtn">Weiter ›</button>
-          </div>
+          `).join('')}
         </div>
-      ` : '<p style="color:var(--muted)">Noch keine Karteikarten vorhanden.</p>'}
-      <div class="entry-list" style="margin-top:18px">
-        ${cards.map((c, i) => `<div class="entry-card">
-          <div class="entry-head"><h4>${esc(c.front)}</h4><button class="ghost-btn" data-del-card="${esc(c.id)}">Löschen</button></div>
-          <div class="entry-body">${esc(c.back)}</div>
-          <span class="cd-badge">${esc(c.status || 'neu')}</span>
-        </div>`).join('')}
-      </div>
+      ` : '<div class="empty-state"><p>Noch keine Karteikarten in diesem Rechtsgebiet angelegt.</p><p class="empty-sub">Erstelle eine neue Karteikarte oder übernimm Seiten direkt aus dem Notizbuch.</p></div>'}
     `;
+
     document.getElementById('newCardBtn').onclick = () => openEntryModal('karteikarten', d);
-    const fc = document.getElementById('flipCard');
-    if (fc) fc.onclick = () => { studyFlipped = !studyFlipped; fc.classList.toggle('flipped', studyFlipped); };
-    const prev = document.getElementById('prevCardBtn');
-    const next = document.getElementById('nextCardBtn');
-    if (prev) prev.onclick = () => { studyIdx = (studyIdx - 1 + cards.length) % cards.length; studyFlipped = false; render(); };
-    if (next) next.onclick = () => { studyIdx = (studyIdx + 1) % cards.length; studyFlipped = false; render(); };
-    box.querySelectorAll('[data-rate]').forEach((b) => {
+    const btnAll = document.getElementById('startQuizAllBtn');
+    const btnShuf = document.getElementById('startQuizShuffleBtn');
+    const btnOpen = document.getElementById('startQuizOpenBtn');
+    if (btnAll) btnAll.onclick = () => startQuiz(d, 'all', false);
+    if (btnShuf) btnShuf.onclick = () => startQuiz(d, 'all', true);
+    if (btnOpen) btnOpen.onclick = () => startQuiz(d, 'open', true);
+
+    box.querySelectorAll('[data-edit-card]').forEach((b) => {
       b.onclick = () => {
-        card.status = b.dataset.rate;
-        studyIdx = (studyIdx + 1) % cards.length;
-        studyFlipped = false;
-        save(); render();
+        const card = cards.find((x) => x.id === b.dataset.editCard);
+        if (card) openEntryModal('karteikarten', d, card);
       };
     });
     box.querySelectorAll('[data-del-card]').forEach((b) => {
-      b.onclick = () => { d.karteikarten = d.karteikarten.filter((x) => x.id !== b.dataset.delCard); studyIdx = 0; save(); render(); };
+      b.onclick = () => {
+        d.karteikarten = d.karteikarten.filter((x) => x.id !== b.dataset.delCard);
+        save(); render();
+      };
     });
   }
 
@@ -392,27 +599,44 @@
     const list = d[tab];
     box.innerHTML = `
       <div class="panel-head">
-        <h2>${label} (${list.length})</h2>
+        <div>
+          <div class="panel-kicker">Sammlung</div>
+          <h2>${label} (${list.length})</h2>
+        </div>
         <button class="primary-btn" id="addEntryBtn">+ ${label}</button>
       </div>
       <div class="entry-list">
         ${list.length ? list.map((e) => `<div class="entry-card">
           <div class="entry-head"><h4>${esc(e.title)}</h4></div>
-          <div class="entry-body">${esc(e.body)}</div>
-          ${e.image ? `<img class="entry-img" src="${e.image}">` : ''}
+          ${e.body ? `<div class="entry-body">${esc(e.body)}</div>` : ''}
+          ${e.image ? `<img class="entry-img" src="${e.image}" alt="${esc(e.title)}">` : ''}
           <div class="entry-actions">
-            <button class="pill-btn" data-to-card="${esc(e.id)}">→ Karteikarte</button>
+            <button class="pill-btn" data-edit-entry="${esc(e.id)}">Bearbeiten</button>
+            <button class="pill-btn" data-to-card="${esc(e.id)}">→ Als Karteikarte</button>
             <button class="ghost-btn" data-del-entry="${esc(e.id)}">Löschen</button>
           </div>
-        </div>`).join('') : '<p style="color:var(--muted)">Noch keine Einträge angelegt.</p>'}
+        </div>`).join('') : `<div class="empty-state"><p>Noch keine Einträge unter „${label}“ angelegt.</p></div>`}
       </div>
     `;
     document.getElementById('addEntryBtn').onclick = () => openEntryModal(tab, d);
+    box.querySelectorAll('[data-edit-entry]').forEach((b) => {
+      b.onclick = () => {
+        const item = list.find((x) => x.id === b.dataset.editEntry);
+        if (item) openEntryModal(tab, d, item);
+      };
+    });
     box.querySelectorAll('[data-to-card]').forEach((b) => {
       b.onclick = () => {
         const item = list.find((x) => x.id === b.dataset.toCard);
         if (!item) return;
-        d.karteikarten.push({ id: 'kk_' + Date.now(), front: `${label}: ${item.title}`, back: item.body, image: item.image || null, status: 'neu' });
+        d.karteikarten.push({
+          id: 'kk_' + Date.now(),
+          front: `${label}: ${item.title}`,
+          back: item.body || 'Siehe Abbildung auf der Rückseite.',
+          image: item.image || null,
+          imageSide: 'back',
+          status: 'neu'
+        });
         save(); alert('Als Karteikarte übernommen.');
         render();
       };
@@ -426,7 +650,10 @@
     const files = d.files.filter((f) => view.folderId === 'all' || f.folderId === view.folderId);
     box.innerHTML = `
       <div class="panel-head">
-        <h2>Dateien & Ordner</h2>
+        <div>
+          <div class="panel-kicker">Ablage</div>
+          <h2>Dateien & Ordner</h2>
+        </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <button class="pill-btn" id="newFolderBtn">+ Ordner</button>
           <label class="primary-btn" style="cursor:pointer">+ Datei hochladen<input type="file" id="fileUploadInput" hidden></label>
@@ -434,16 +661,16 @@
       </div>
       <div class="folder-strip">
         <button class="folder-chip ${view.folderId === 'all' ? 'active' : ''}" data-fid="all">Alle</button>
-        ${d.folders.map((f) => `<button class="folder-chip ${view.folderId === f.id ? 'active' : ''}" data-fid="${esc(f.id)}">📁 ${esc(f.name)}</button>`).join('')}
+        ${d.folders.map((f) => `<button class="folder-chip ${view.folderId === f.id ? 'active' : ''}" data-fid="${esc(f.id)}">${esc(f.name)}</button>`).join('')}
       </div>
       <div class="entry-list">
         ${files.length ? files.map((f) => `<div class="entry-card">
           <div class="entry-head"><h4>${esc(f.name)}</h4><span class="cd-badge">${esc(f.type || 'Datei')}</span></div>
           <div class="entry-actions">
-            <button class="pill-btn" data-edit-file="${esc(f.id)}">✏️ Mit Stift bearbeiten</button>
+            <button class="pill-btn" data-edit-file="${esc(f.id)}">Mit Stift bearbeiten</button>
             <button class="ghost-btn" data-del-file="${esc(f.id)}">Löschen</button>
           </div>
-        </div>`).join('') : '<p style="color:var(--muted)">Noch keine Dateien hochgeladen.</p>'}
+        </div>`).join('') : '<div class="empty-state"><p>Noch keine Dateien in diesem Ordner.</p></div>'}
       </div>
     `;
     box.querySelectorAll('[data-fid]').forEach((b) => {
@@ -491,7 +718,10 @@
   function renderNotebooksTab(box, d) {
     box.innerHTML = `
       <div class="panel-head">
-        <h2>Notizbücher (${d.notebooks.length})</h2>
+        <div>
+          <div class="panel-kicker">Handschrift</div>
+          <h2>Notizbücher (${d.notebooks.length})</h2>
+        </div>
         <button class="primary-btn" id="newNbBtn">+ Neues Notizbuch</button>
       </div>
       <div class="entry-list">
@@ -529,12 +759,104 @@
       onSave: () => save(),
       onSaveSettings: (s) => { state.settings = { ...state.settings, ...s }; save(); },
       onClose: () => render(),
-      onExportImage: (dataUrl) => {
-        const q = prompt('Frage / Titel für die Karteikarte:') || 'Notizbuch-Ausschnitt';
-        d.karteikarten.push({ id: 'kk_' + Date.now(), front: q, back: 'Siehe Bildausschnitt / Notiz.', image: dataUrl, status: 'neu' });
-        save(); alert('Als Karteikarte gespeichert.');
-      }
+      onExportImage: (dataUrl) => openNotebookExportModal(dataUrl, d)
     });
+  }
+
+  /* --- Universeller Notizbuch-Export (Karteikarte, Schema, Definition, Streit) --- */
+  function openNotebookExportModal(dataUrl, d) {
+    const modal = document.getElementById('genericModal');
+    let targetType = 'karteikarten';
+    let imgSide = 'back';
+
+    const renderModal = () => {
+      const isCard = targetType === 'karteikarten';
+      const titleLabel = isCard ? 'Vorderseite (Frage)' : targetType === 'schemata' ? 'Titel des Schemas' : targetType === 'definitionen' ? 'Begriff / Definition' : 'Problem / Meinungsstreit';
+      const bodyLabel = isCard ? 'Rückseite (Antwort, optional zum Bild)' : 'Ergänzende Notiz / Stichpunkte (optional)';
+
+      modal.innerHTML = `<div class="modal-card">
+        <h3>Aus Notizbuch übernehmen</h3>
+        <div class="export-preview-box">
+          <img src="${dataUrl}" alt="Vorschau">
+        </div>
+        <div class="field">
+          <label>Speichern als</label>
+          <div class="export-type-grid">
+            <button type="button" class="nb-shape-opt ${targetType === 'karteikarten' ? 'active' : ''}" data-exp-type="karteikarten">Karteikarte</button>
+            <button type="button" class="nb-shape-opt ${targetType === 'schemata' ? 'active' : ''}" data-exp-type="schemata">Schema</button>
+            <button type="button" class="nb-shape-opt ${targetType === 'definitionen' ? 'active' : ''}" data-exp-type="definitionen">Definition</button>
+            <button type="button" class="nb-shape-opt ${targetType === 'streits' ? 'active' : ''}" data-exp-type="streits">Meinungsstreit</button>
+          </div>
+        </div>
+        ${isCard ? `
+          <div class="field">
+            <label>Notizbuch-Bild platzieren auf</label>
+            <div class="gn-seg" style="margin-bottom:0">
+              <button type="button" class="gn-seg-btn ${imgSide === 'front' ? 'active' : ''}" data-img-side="front">Vorderseite</button>
+              <button type="button" class="gn-seg-btn ${imgSide === 'back' ? 'active' : ''}" data-img-side="back">Rückseite</button>
+            </div>
+          </div>
+        ` : ''}
+        <div class="field"><label>${titleLabel}</label><input id="expTitle" placeholder="z. B. Prüfungsschema § 823 I BGB"></div>
+        <div class="field"><label>${bodyLabel}</label><textarea id="expBody" rows="3" placeholder="Optionaler Text…"></textarea></div>
+        <div class="modal-actions">
+          <button class="ghost-btn" id="expCancel">Abbrechen</button>
+          <button class="primary-btn" id="expSave">Speichern</button>
+        </div>
+      </div>`;
+
+      modal.querySelectorAll('[data-exp-type]').forEach((b) => {
+        b.onclick = () => {
+          const prevTitle = document.getElementById('expTitle')?.value || '';
+          const prevBody = document.getElementById('expBody')?.value || '';
+          targetType = b.dataset.expType;
+          renderModal();
+          const tIn = document.getElementById('expTitle');
+          const bIn = document.getElementById('expBody');
+          if (tIn) tIn.value = prevTitle;
+          if (bIn) bIn.value = prevBody;
+        };
+      });
+      modal.querySelectorAll('[data-img-side]').forEach((b) => {
+        b.onclick = () => {
+          const prevTitle = document.getElementById('expTitle')?.value || '';
+          const prevBody = document.getElementById('expBody')?.value || '';
+          imgSide = b.dataset.imgSide;
+          renderModal();
+          const tIn = document.getElementById('expTitle');
+          const bIn = document.getElementById('expBody');
+          if (tIn) tIn.value = prevTitle;
+          if (bIn) bIn.value = prevBody;
+        };
+      });
+      document.getElementById('expCancel').onclick = () => modal.classList.add('hidden');
+      document.getElementById('expSave').onclick = () => {
+        const title = document.getElementById('expTitle').value.trim() || 'Notizbuch-Ausschnitt';
+        const body = document.getElementById('expBody').value.trim();
+        if (targetType === 'karteikarten') {
+          d.karteikarten.push({
+            id: 'kk_' + Date.now(),
+            front: title,
+            back: body,
+            image: dataUrl,
+            imageSide: imgSide,
+            status: 'neu'
+          });
+        } else {
+          d[targetType].push({
+            id: 'en_' + Date.now(),
+            title,
+            body,
+            image: dataUrl
+          });
+        }
+        save();
+        modal.classList.add('hidden');
+      };
+    };
+
+    modal.classList.remove('hidden');
+    renderModal();
   }
 
   /* --- Modals --- */
@@ -565,13 +887,13 @@
     };
   }
 
-  function openEntryModal(tab, d) {
+  function openEntryModal(tab, d, existing = null) {
     const isCard = tab === 'karteikarten';
     const modal = document.getElementById('genericModal');
     modal.innerHTML = `<div class="modal-card">
-      <h3>${isCard ? 'Neue Karteikarte' : 'Neuer Eintrag'}</h3>
-      <div class="field"><label>${isCard ? 'Vorderseite (Frage)' : 'Titel'}</label><input id="enTitle"></div>
-      <div class="field"><label>${isCard ? 'Rückseite (Antwort)' : 'Inhalt / Prüfungsaufbau'}</label><textarea id="enBody" rows="6"></textarea></div>
+      <h3>${existing ? (isCard ? 'Karteikarte bearbeiten' : 'Eintrag bearbeiten') : (isCard ? 'Neue Karteikarte' : 'Neuer Eintrag')}</h3>
+      <div class="field"><label>${isCard ? 'Vorderseite (Frage)' : 'Titel'}</label><input id="enTitle" value="${esc(existing ? (isCard ? existing.front : existing.title) : '')}"></div>
+      <div class="field"><label>${isCard ? 'Rückseite (Antwort)' : 'Inhalt / Prüfungsaufbau'}</label><textarea id="enBody" rows="6">${esc(existing ? (isCard ? existing.back : existing.body) : '')}</textarea></div>
       <div class="modal-actions">
         <button class="ghost-btn" id="enCancel">Abbrechen</button>
         <button class="primary-btn" id="enSave">Speichern</button>
@@ -583,8 +905,13 @@
       const t = document.getElementById('enTitle').value.trim();
       const b = document.getElementById('enBody').value.trim();
       if (!t) return;
-      if (isCard) d.karteikarten.push({ id: 'kk_' + Date.now(), front: t, back: b, status: 'neu' });
-      else d[tab].push({ id: 'en_' + Date.now(), title: t, body: b });
+      if (existing) {
+        if (isCard) { existing.front = t; existing.back = b; }
+        else { existing.title = t; existing.body = b; }
+      } else {
+        if (isCard) d.karteikarten.push({ id: 'kk_' + Date.now(), front: t, back: b, status: 'neu' });
+        else d[tab].push({ id: 'en_' + Date.now(), title: t, body: b });
+      }
       save(); modal.classList.add('hidden'); render();
     };
   }
@@ -599,7 +926,7 @@
       <div class="field"><label>Persönlicher Sync-Schlüssel</label>
         <div style="display:flex;gap:6px">
           <input id="sbSync" value="${esc(cfg.syncKey)}" placeholder="mein-geheimer-schluessel">
-          <button class="pill-btn" id="sbRandBtn">🎲 Zufall</button>
+          <button class="pill-btn" id="sbRandBtn">Zufall</button>
         </div>
       </div>
       <div class="sql-box">${esc(window.RLSync.SQL_SNIPPET)}</div>
@@ -672,7 +999,7 @@
 
   async function init() {
     bindGlobalUI();
-    render(); // sofortiger synchroner Start-Render (keine leere Vorschau)
+    render();
     const loaded = await window.RLSync.loadState();
     if (loaded) { state = { ...createEmptyState(), ...loaded }; render(); }
     document.getElementById('storagePill').textContent = await window.RLSync.getStorageLabel();
