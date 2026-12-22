@@ -9,316 +9,1389 @@
     {
       "id": "bgb_at_sc_01",
       "title": "Zustandekommen eines Vertrages (§§ 145 ff. BGB) & Prüfung einer Willenserklärung",
-      "body": "I. Angebot (§ 145 BGB)\n  1. Objektiver Tatbestand (Rechtsbindungswille nach objektivem Empfängerhorizont, §§ 133, 157 BGB)\n    a) Ausdrückliche oder konkludente Willensäußerung (Schweigen grundsätzlich kein Erklärungswert)\n    b) Abgrenzung zur bloßen invitatio ad offerendum (z. B. Schaufenster, Website)\n    c) Abgrenzung zum reinen Gefälligkeitsverhältnis (fehlender Rechtsbindungswille auf Primärebene)\n  2. Subjektiver Tatbestand\n    a) Handlungswille (fehlt bei Reflexen, Schlaf, vis absoluta → keine WE)\n    b) Erklärungsbewusstsein (potenzielles Erklärungsbewusstsein nach h.M. ausreichend; sonst Anfechtung analog § 119 I BGB)\n    c) Geschäftswille (für Wirksamkeit entbehrlich; bei Fehlen ggf. Anfechtung nach § 119 I BGB)\n  3. Wirksamwerden der Willenserklärung\n    a) Abgabe (willentliches Entlassen in den Rechtsverkehr)\n    b) Zugang (§ 130 I 1 BGB bei empfangsbedürftigen WE; kein vorheriger oder gleichzeitiger Widerruf, § 130 I 2 BGB)\n\nII. Annahme (§ 147 BGB)\n  1. Tatbestand und Wirksamwerden der Annahmeerklärung\n    a) Abgabe und Zugang\n    b) Ausnahme: Entbehrlichkeit des Zugangs (§§ 151, 152 BGB)\n  2. Rechtzeitigkeit der Annahme (§ 147 I, II BGB)\n  3. Inhaltliche Übereinstimmung von Angebot und Annahme\n    a) Auslegung nach objektivem Empfängerhorizont (§§ 133, 157 BGB)\n    b) Vorrang des übereinstimmend Gewollten (falsa demonstratio non nocet)\n    c) Kein offener Dissens (§ 154 BGB → im Zweifel kein Vertrag) oder versteckter Dissens (§ 155 BGB → im Zweifel wirksam)"
+      "body": "I. Angebot (§ 145 BGB)\n  1. Objektiver Tatbestand (Rechtsbindungswille nach objektivem Empfängerhorizont, §§ 133, 157 BGB)\n    a) Ausdrückliche oder konkludente Willensäußerung (Schweigen grundsätzlich kein Erklärungswert)\n    b) Abgrenzung zur bloßen invitatio ad offerendum (z. B. Schaufenster, Website)\n    c) Abgrenzung zum reinen Gefälligkeitsverhältnis (fehlender Rechtsbindungswille auf Primärebene)\n  2. Subjektiver Tatbestand\n    a) Handlungswille (fehlt bei Reflexen, Schlaf, vis absoluta → keine WE)\n    b) Erklärungsbewusstsein (potenzielles Erklärungsbewusstsein nach h.M. ausreichend; sonst Anfechtung analog § 119 I BGB)\n    c) Geschäftswille (für Wirksamkeit entbehrlich; bei Fehlen ggf. Anfechtung nach § 119 I BGB)\n  3. Wirksamwerden der Willenserklärung\n    a) Abgabe (willentliches Entlassen in den Rechtsverkehr)\n    b) Zugang (§ 130 I 1 BGB bei empfangsbedürftigen WE; kein vorheriger oder gleichzeitiger Widerruf, § 130 I 2 BGB)\n\nII. Annahme (§ 147 BGB)\n  1. Tatbestand und Wirksamwerden der Annahmeerklärung\n    a) Abgabe und Zugang\n    b) Ausnahme: Entbehrlichkeit des Zugangs (§§ 151, 152 BGB)\n  2. Rechtzeitigkeit der Annahme (§ 147 I, II BGB)\n  3. Inhaltliche Übereinstimmung von Angebot und Annahme\n    a) Auslegung nach objektivem Empfängerhorizont (§§ 133, 157 BGB)\n    b) Vorrang des übereinstimmend Gewollten (falsa demonstratio non nocet)\n    c) Kein offener Dissens (§ 154 BGB → im Zweifel kein Vertrag) oder versteckter Dissens (§ 155 BGB → im Zweifel wirksam)",
+      "source": "§§ 145–155, 130, 133, 157 BGB; Repetitorium Hofmann, Skript BGB AT, Lerneinheit 1 (S. 3–15)"
     },
     {
       "id": "bgb_at_sc_02",
       "title": "Abgabe und Zugang von Willenserklärungen (§ 130 BGB)",
-      "body": "I. Nicht empfangsbedürftige Willenserklärung (z. B. Testament, § 2247 BGB)\n  1. Wirksamwerden allein durch Abgabe (bloße Formulierung ausreichend)\n\nII. Empfangsbedürftige Willenserklärung (§ 130 I BGB)\n  1. Abgabe\n    a) Willentliches Entlassen der Erklärung in den Rechtsverkehr, sodass unter normalen Umständen mit dem Zugang beim Empfänger zu rechnen ist\n  2. Zugang\n    a) Unter Anwesenden (inkl. Telefon / unmittelbarer Dialog, § 147 I 2 BGB)\n      aa) Eingeschränkte Vernehmungstheorie: Erklärender darf nach den Umständen damit rechnen, dass der Empfänger die Erklärung richtig und vollständig verstanden hat\n    b) Unter Abwesenden (z. B. Brief, E-Mail)\n      aa) Gelangen in den Machtbereich des Empfängers\n      bb) Möglichkeit der Kenntnisnahme unter normalen Umständen (Urlaub unbeachtlich; im Geschäftsverkehr E-Mail während Geschäftszeit sofort, auch im Spam-Ordner)\n    c) Einschaltung von Boten\n      aa) Empfangsbote (geeignet und bestimmt): Zugang, sobald mit Weitergabe zu rechnen ist; Risiko der Falschübermittlung trägt der Empfänger\n      bb) Erklärungsbote (nicht geeignet/bestimmt): Risiko der Falschübermittlung trägt der Erklärende (ggf. Anfechtung nach § 120 BGB)\n    d) Zugang gegenüber Geschäftsunfähigen: Zugang beim gesetzlichen Vertreter (§ 131 I BGB)\n  3. Kein vorheriger oder gleichzeitiger Widerruf (§ 130 I 2 BGB)\n  4. Ausnahmen (Entbehrlichkeit des Zugangs der Annahme)\n    a) Nach Verkehrssitte nicht zu erwarten oder Verzicht des Antragenden (§ 151 BGB; Annahme selbst bleibt erforderlich)\n    b) Notarielle Beurkundung (§ 152 BGB)"
+      "body": "I. Nicht empfangsbedürftige Willenserklärung (z. B. Testament, § 2247 BGB)\n  1. Wirksamwerden allein durch Abgabe (bloße Formulierung ausreichend)\n\nII. Empfangsbedürftige Willenserklärung (§ 130 I BGB)\n  1. Abgabe\n    a) Willentliches Entlassen der Erklärung in den Rechtsverkehr, sodass unter normalen Umständen mit dem Zugang beim Empfänger zu rechnen ist\n  2. Zugang\n    a) Unter Anwesenden (inkl. Telefon / unmittelbarer Dialog, § 147 I 2 BGB)\n      aa) Eingeschränkte Vernehmungstheorie: Erklärender darf nach den Umständen damit rechnen, dass der Empfänger die Erklärung richtig und vollständig verstanden hat\n    b) Unter Abwesenden (z. B. Brief, E-Mail)\n      aa) Gelangen in den Machtbereich des Empfängers\n      bb) Möglichkeit der Kenntnisnahme unter normalen Umständen (Urlaub unbeachtlich; im Geschäftsverkehr E-Mail während Geschäftszeit sofort, auch im Spam-Ordner)\n    c) Einschaltung von Boten\n      aa) Empfangsbote (geeignet und bestimmt): Zugang, sobald mit Weitergabe zu rechnen ist; Risiko der Falschübermittlung trägt der Empfänger\n      bb) Erklärungsbote (nicht geeignet/bestimmt): Risiko der Falschübermittlung trägt der Erklärende (ggf. Anfechtung nach § 120 BGB)\n    d) Zugang gegenüber Geschäftsunfähigen: Zugang beim gesetzlichen Vertreter (§ 131 I BGB)\n  3. Kein vorheriger oder gleichzeitiger Widerruf (§ 130 I 2 BGB)\n  4. Ausnahmen (Entbehrlichkeit des Zugangs der Annahme)\n    a) Nach Verkehrssitte nicht zu erwarten oder Verzicht des Antragenden (§ 151 BGB; Annahme selbst bleibt erforderlich)\n    b) Notarielle Beurkundung (§ 152 BGB)",
+      "source": "§§ 130, 131, 147, 151, 152 BGB; Repetitorium Hofmann, Skript BGB AT, Lerneinheit 1 (S. 12–15)"
     },
     {
       "id": "bgb_at_sc_03",
       "title": "Geschäftsfähigkeit und Minderjährigenrecht (§§ 104–110 BGB)",
-      "body": "I. Geschäftsunfähigkeit (§ 104 BGB)\n  1. Voraussetzungen\n    a) Noch nicht vollendetes 7. Lebensjahr (§ 104 Nr. 1 BGB) oder\n    b) Dauerhafte krankhafte Störung der Geistestätigkeit (§ 104 Nr. 2 BGB; Ausnahme: lucidum intervallum)\n  2. Rechtsfolge: Nichtigkeit der Willenserklärung (§ 105 I BGB)\n    a) Ausnahme: Geschäfte des täglichen Lebens Volljähriger mit geringwertigen Mitteln (§ 105a BGB)\n    b) Gesetzliche Vertretung durch Eltern (§§ 1626, 1629 BGB) oder Betreuer (§§ 1896 ff. BGB)\n\nII. Beschränkte Geschäftsfähigkeit (§§ 2, 106 BGB: 7 bis unter 18 Jahre)\n  1. Strenge Trennung nach dem Abstraktionsprinzip (schuldrechtliches Verpflichtungsgeschäft vs. dingliches Verfügungsgeschäft)\n  2. Einwilligungsfreie Geschäfte (§ 107 BGB) → sofort wirksam\n    a) Lediglich rechtlich vorteilhaftes Geschäft (rein rechtliche, keine wirtschaftliche Betrachtung)\n    b) Rechtlich neutrales Geschäft (weder rechtlicher Vorteil noch Nachteil, z. B. Übereignung fremder Sache)\n  3. Rechtlich nachteilhafte Geschäfte: Vorherige Zustimmung (Einwilligung, § 183 S. 1 BGB) der gesetzlichen Vertreter\n    a) Ausdrückliche oder pauschale Einwilligung (§ 107 BGB)\n    b) Konkludente Einwilligung: „Taschengeldparagraph“ (§ 110 BGB)\n      aa) Überlassung von Mitteln zu diesem Zweck oder zur freien Verfügung\n      bb) Vollständiges Bewirken der Leistung (§ 362 I BGB; keine Raten- oder Kreditgeschäfte)\n      cc) Zustimmung der Eltern nicht unter jedem denkbaren Gesichtspunkt ausgeschlossen\n  4. Fehlen einer Einwilligung: Schwebende Unwirksamkeit (§ 108 I BGB)\n    a) Genehmigung (nachträgliche Zustimmung, § 184 I BGB) → wirksam ex tunc\n    b) Verweigerung der Genehmigung → endgültig unwirksam\n    c) Befreiung des Vertragspartners: Aufforderung zur Erklärung (§ 108 II BGB) oder Widerruf bei Unkenntnis der Minderjährigkeit (§ 109 BGB)"
+      "body": "I. Geschäftsunfähigkeit (§ 104 BGB)\n  1. Voraussetzungen\n    a) Noch nicht vollendetes 7. Lebensjahr (§ 104 Nr. 1 BGB) oder\n    b) Dauerhafte krankhafte Störung der Geistestätigkeit (§ 104 Nr. 2 BGB; Ausnahme: lucidum intervallum)\n  2. Rechtsfolge: Nichtigkeit der Willenserklärung (§ 105 I BGB)\n    a) Ausnahme: Geschäfte des täglichen Lebens Volljähriger mit geringwertigen Mitteln (§ 105a BGB)\n    b) Gesetzliche Vertretung durch Eltern (§§ 1626, 1629 BGB) oder Betreuer (§§ 1896 ff. BGB)\n\nII. Beschränkte Geschäftsfähigkeit (§§ 2, 106 BGB: 7 bis unter 18 Jahre)\n  1. Strenge Trennung nach dem Abstraktionsprinzip (schuldrechtliches Verpflichtungsgeschäft vs. dingliches Verfügungsgeschäft)\n  2. Einwilligungsfreie Geschäfte (§ 107 BGB) → sofort wirksam\n    a) Lediglich rechtlich vorteilhaftes Geschäft (rein rechtliche, keine wirtschaftliche Betrachtung)\n    b) Rechtlich neutrales Geschäft (weder rechtlicher Vorteil noch Nachteil, z. B. Übereignung fremder Sache)\n  3. Rechtlich nachteilhafte Geschäfte: Vorherige Zustimmung (Einwilligung, § 183 S. 1 BGB) der gesetzlichen Vertreter\n    a) Ausdrückliche oder pauschale Einwilligung (§ 107 BGB)\n    b) Konkludente Einwilligung: „Taschengeldparagraph“ (§ 110 BGB)\n      aa) Überlassung von Mitteln zu diesem Zweck oder zur freien Verfügung\n      bb) Vollständiges Bewirken der Leistung (§ 362 I BGB; keine Raten- oder Kreditgeschäfte)\n      cc) Zustimmung der Eltern nicht unter jedem denkbaren Gesichtspunkt ausgeschlossen\n  4. Fehlen einer Einwilligung: Schwebende Unwirksamkeit (§ 108 I BGB)\n    a) Genehmigung (nachträgliche Zustimmung, § 184 I BGB) → wirksam ex tunc\n    b) Verweigerung der Genehmigung → endgültig unwirksam\n    c) Befreiung des Vertragspartners: Aufforderung zur Erklärung (§ 108 II BGB) oder Widerruf bei Unkenntnis der Minderjährigkeit (§ 109 BGB)",
+      "source": "§§ 104–110, 183, 184 BGB; Repetitorium Hofmann, Skript BGB AT, Lerneinheit 2 (S. 16–21)"
     },
     {
       "id": "bgb_at_sc_04",
       "title": "Wirksame Stellvertretung (§ 164 I BGB)",
-      "body": "I. Zulässigkeit der Stellvertretung\n  1. Grundsätzlich bei jedem Rechtsgeschäft zulässig (auch bei Auflassung, § 925 I BGB)\n  2. Ausnahme: Höchstpersönliche Rechtsgeschäfte (z. B. Eheschließung § 1311 I 1 BGB, Testament § 2064 BGB)\n\nII. Eigene Willenserklärung des Vertreters\n  1. Abgrenzung zum Boten nach äußerem Auftreten (eigener Entscheidungsspielraum aus Sicht des Dritten)\n  2. Mindestens beschränkte Geschäftsfähigkeit des Vertreters (§ 165 BGB)\n\nIII. Handeln in fremdem Namen (Offenkundigkeitsprinzip, § 164 I 1 BGB)\n  1. Ausdrücklich oder konkludent aus den Umständen (§ 164 I 2 BGB, z. B. unternehmensbezogenes Geschäft)\n  2. Ausnahme: Verdeckte Stellvertretung („Geschäft für den, den es angeht“ bei Bargeschäften des täglichen Lebens; nicht bei Kredit-/Ratengeschäften)\n  3. Rechtsfolge bei fehlender Offenlegung: Eigengeschäft des Vertreters; keine Irrtumsanfechtung (§ 164 II BGB)\n\nIV. Vertretungsmacht\n  1. Gesetzliche Vertretungsmacht (z. B. Eltern §§ 1626, 1629 BGB; Notvertretungsrecht Ehegatten § 1358 BGB)\n  2. Rechtsgeschäftliche Vertretungsmacht (Vollmacht, § 166 II BGB – abstrakt vom Innenverhältnis)\n    a) Erteilung\n      aa) Innenvollmacht (§ 167 I Alt. 1 BGB)\n      bb) Außenvollmacht (§ 167 I Alt. 2 BGB)\n      cc) Kundgemachte Innenvollmacht (§ 171 BGB) oder Vorlage einer Vollmachtsurkunde im Original / notarielle Ausfertigung (§ 172 BGB; keine Kopien)\n    b) Form: Grundsätzlich formfrei (§ 167 II BGB); Ausnahme: teleologische Reduktion bei unwiderruflicher Bindung an formbedürftiges Geschäft (z. B. Grundstückskauf, § 311b BGB)\n    c) Umfang (Spezial-, General-, Gesamtvertretung, Prokura §§ 48 ff. HGB) und kein Erlöschen (§ 168 BGB)\n  3. Rechtsscheinsvollmacht (subsidiär zu echter Vollmacht!)\n    a) Duldungsvollmacht\n    b) Anscheinsvollmacht\n    c) Gesetzliche Rechtsscheinsvollmacht (z. B. Ladenangestellter, § 56 HGB)\n\nV. Kein Ausschluss oder Missbrauch der Vertretungsmacht\n  1. Kein Missbrauch der Vertretungsmacht (Kollusion → § 138 I BGB; Evidenz → §§ 177 ff. BGB analog)\n  2. Kein Verstoß gegen das Verbot des Insichgeschäfts (§ 181 BGB)"
+      "body": "I. Zulässigkeit der Stellvertretung\n  1. Grundsätzlich bei jedem Rechtsgeschäft zulässig (auch bei Auflassung, § 925 I BGB)\n  2. Ausnahme: Höchstpersönliche Rechtsgeschäfte (z. B. Eheschließung § 1311 I 1 BGB, Testament § 2064 BGB)\n\nII. Eigene Willenserklärung des Vertreters\n  1. Abgrenzung zum Boten nach äußerem Auftreten (eigener Entscheidungsspielraum aus Sicht des Dritten)\n  2. Mindestens beschränkte Geschäftsfähigkeit des Vertreters (§ 165 BGB)\n\nIII. Handeln in fremdem Namen (Offenkundigkeitsprinzip, § 164 I 1 BGB)\n  1. Ausdrücklich oder konkludent aus den Umständen (§ 164 I 2 BGB, z. B. unternehmensbezogenes Geschäft)\n  2. Ausnahme: Verdeckte Stellvertretung („Geschäft für den, den es angeht“ bei Bargeschäften des täglichen Lebens; nicht bei Kredit-/Ratengeschäften)\n  3. Rechtsfolge bei fehlender Offenlegung: Eigengeschäft des Vertreters; keine Irrtumsanfechtung (§ 164 II BGB)\n\nIV. Vertretungsmacht\n  1. Gesetzliche Vertretungsmacht (z. B. Eltern §§ 1626, 1629 BGB; Notvertretungsrecht Ehegatten § 1358 BGB)\n  2. Rechtsgeschäftliche Vertretungsmacht (Vollmacht, § 166 II BGB – abstrakt vom Innenverhältnis)\n    a) Erteilung\n      aa) Innenvollmacht (§ 167 I Alt. 1 BGB)\n      bb) Außenvollmacht (§ 167 I Alt. 2 BGB)\n      cc) Kundgemachte Innenvollmacht (§ 171 BGB) oder Vorlage einer Vollmachtsurkunde im Original / notarielle Ausfertigung (§ 172 BGB; keine Kopien)\n    b) Form: Grundsätzlich formfrei (§ 167 II BGB); Ausnahme: teleologische Reduktion bei unwiderruflicher Bindung an formbedürftiges Geschäft (z. B. Grundstückskauf, § 311b BGB)\n    c) Umfang (Spezial-, General-, Gesamtvertretung, Prokura §§ 48 ff. HGB) und kein Erlöschen (§ 168 BGB)\n  3. Rechtsscheinsvollmacht (subsidiär zu echter Vollmacht!)\n    a) Duldungsvollmacht\n    b) Anscheinsvollmacht\n    c) Gesetzliche Rechtsscheinsvollmacht (z. B. Ladenangestellter, § 56 HGB)\n\nV. Kein Ausschluss oder Missbrauch der Vertretungsmacht\n  1. Kein Missbrauch der Vertretungsmacht (Kollusion → § 138 I BGB; Evidenz → §§ 177 ff. BGB analog)\n  2. Kein Verstoß gegen das Verbot des Insichgeschäfts (§ 181 BGB)",
+      "source": "§§ 164–172, 181 BGB; Repetitorium Hofmann, Skript BGB AT, Lerneinheit 2 (S. 21–27)"
     },
     {
       "id": "bgb_at_sc_05",
       "title": "Duldungs- und Anscheinsvollmacht (Rechtsscheinsvollmachten)",
-      "body": "I. Subsidiarität\n  1. Zuvor ablehnen: Keine ausdrückliche und keine konkludente Vollmachtserteilung (§ 167 I BGB)\n\nII. Duldungsvollmacht\n  1. Auftreten einer Person als Vertreter ohne Vertretungsmacht\n  2. Kenntnis des „Vertretenen“ und Unterlassen des Einschreitens trotz Möglichkeit\n  3. Schutzwürdiges Vertrauen des Geschäftsgegners nach Treu und Glauben mit Rücksicht auf die Verkehrssitte (§§ 133, 157 BGB) – keine Kenntnis vom Fehlen der Vollmacht\n\nIII. Anscheinsvollmacht\n  1. Wiederholtes Auftreten als Vertreter („gewisse Häufigkeit oder Dauer“; einmalige unbefugte Nutzung eines eBay-Accounts genügt nicht)\n  2. Keine Kenntnis des „Vertretenen“, aber Fahrlässigkeit (hätte es bei pflichtgemäßer Sorgfalt erkennen und verhindern können)\n  3. Schutzwürdiges Vertrauen des Geschäftsgegners nach Treu und Glauben auf eine Bevollmächtigung\n\nIV. Rechtsfolge\n  1. Vertretener wird nach h.M. so behandelt, als habe er eine wirksame Vollmacht erteilt"
+      "body": "I. Subsidiarität\n  1. Zuvor ablehnen: Keine ausdrückliche und keine konkludente Vollmachtserteilung (§ 167 I BGB)\n\nII. Duldungsvollmacht\n  1. Auftreten einer Person als Vertreter ohne Vertretungsmacht\n  2. Kenntnis des „Vertretenen“ und Unterlassen des Einschreitens trotz Möglichkeit\n  3. Schutzwürdiges Vertrauen des Geschäftsgegners nach Treu und Glauben mit Rücksicht auf die Verkehrssitte (§§ 133, 157 BGB) – keine Kenntnis vom Fehlen der Vollmacht\n\nIII. Anscheinsvollmacht\n  1. Wiederholtes Auftreten als Vertreter („gewisse Häufigkeit oder Dauer“; einmalige unbefugte Nutzung eines eBay-Accounts genügt nicht)\n  2. Keine Kenntnis des „Vertretenen“, aber Fahrlässigkeit (hätte es bei pflichtgemäßer Sorgfalt erkennen und verhindern können)\n  3. Schutzwürdiges Vertrauen des Geschäftsgegners nach Treu und Glauben auf eine Bevollmächtigung\n\nIV. Rechtsfolge\n  1. Vertretener wird nach h.M. so behandelt, als habe er eine wirksame Vollmacht erteilt",
+      "source": "§§ 167, 171, 172 BGB analog; Repetitorium Hofmann, Skript BGB AT, Lerneinheit 3 (S. 28–29)"
     },
     {
       "id": "bgb_at_sc_06",
       "title": "Insichgeschäft (§ 181 BGB)",
-      "body": "I. Tatbestand des § 181 BGB\n  1. Selbstkontrahieren: Vertreter schließt im Namen des Vertretenen ein Rechtsgeschäft mit sich selbst (§ 181 Alt. 1 BGB) oder\n  2. Mehrvertretung: Vertreter schließt ein Rechtsgeschäft als Vertreter beider Parteien (§ 181 Alt. 2 BGB)\n\nII. Ausnahmen vom Verbot des § 181 BGB\n  1. Gestattung durch den Vertretenen („ein anderes gestattet“, z. B. Befreiung im GmbH-Gesellschaftsvertrag)\n  2. Ausschließliche Erfüllung einer bestehenden Verbindlichkeit\n  3. Lediglich rechtlich vorteilhaftes Geschäft für den Vertretenen (teleologische Reduktion des § 181 BGB)\n    a) Bei Schenkung von Eltern an minderjährige Kinder: § 181 BGB über §§ 1629 II, 1824 II BGB\n    b) Achtung bei Grundstücksschenkung: Rechtlicher Nachteil möglich (z. B. Vermietung § 535 I 2 BGB, WEG-Pflichten) → dann Vertretung ausgeschlossen, Ergänzungspfleger (§ 1809 BGB) erforderlich\n\nIII. Rechtsfolge bei Verstoß\n  1. Schwebende Unwirksamkeit des Rechtsgeschäfts (§ 177 I BGB analog; Genehmigung durch Vertretenen möglich)"
+      "body": "I. Tatbestand des § 181 BGB\n  1. Selbstkontrahieren: Vertreter schließt im Namen des Vertretenen ein Rechtsgeschäft mit sich selbst (§ 181 Alt. 1 BGB) oder\n  2. Mehrvertretung: Vertreter schließt ein Rechtsgeschäft als Vertreter beider Parteien (§ 181 Alt. 2 BGB)\n\nII. Ausnahmen vom Verbot des § 181 BGB\n  1. Gestattung durch den Vertretenen („ein anderes gestattet“, z. B. Befreiung im GmbH-Gesellschaftsvertrag)\n  2. Ausschließliche Erfüllung einer bestehenden Verbindlichkeit\n  3. Lediglich rechtlich vorteilhaftes Geschäft für den Vertretenen (teleologische Reduktion des § 181 BGB)\n    a) Bei Schenkung von Eltern an minderjährige Kinder: § 181 BGB über §§ 1629 II, 1824 II BGB\n    b) Achtung bei Grundstücksschenkung: Rechtlicher Nachteil möglich (z. B. Vermietung § 535 I 2 BGB, WEG-Pflichten) → dann Vertretung ausgeschlossen, Ergänzungspfleger (§ 1809 BGB) erforderlich\n\nIII. Rechtsfolge bei Verstoß\n  1. Schwebende Unwirksamkeit des Rechtsgeschäfts (§ 177 I BGB analog; Genehmigung durch Vertretenen möglich)",
+      "source": "§ 181 BGB; Repetitorium Hofmann, Skript BGB AT, Lerneinheit 3 (S. 30–31)"
     },
     {
       "id": "bgb_at_sc_07",
       "title": "Haftung des Vertreters ohne Vertretungsmacht (§ 179 BGB)",
-      "body": "I. Handeln als Vertreter ohne Vertretungsmacht\n  1. Abgabe einer eigenen Willenserklärung in fremdem Namen\n  2. Fehlen wirksamer Vertretungsmacht (auch keine Rechtsscheinsvollmacht)\n\nII. Verweigerung der Genehmigung durch den Vertretenen (§ 177 I BGB)\n\nIII. Kein Haftungsausschluss (§ 179 III BGB)\n  1. Keine Kenntnis oder fahrlässige Unkenntnis des Geschäftsgegners vom Mangel der Vertretungsmacht (§ 179 III 1 BGB)\n  2. Keine beschränkte Geschäftsfähigkeit des Vertreters ohne Zustimmung des gesetzlichen Vertreters (§ 179 III 2 BGB)\n\nIV. Umfang der Haftung (direkte Anspruchsgrundlage: § 179 BGB, kein Vertrag!)\n  1. Vertreter kannte den Mangel der Vertretungsmacht: Nach Wahl des Geschäftsgegners Erfüllung oder Schadensersatz (§ 179 I BGB)\n  2. Vertreter kannte den Mangel nicht: Ersatz des Vertrauensschadens, begrenzt durch das Erfüllungsinteresse (§ 179 II BGB)"
+      "body": "I. Handeln als Vertreter ohne Vertretungsmacht\n  1. Abgabe einer eigenen Willenserklärung in fremdem Namen\n  2. Fehlen wirksamer Vertretungsmacht (auch keine Rechtsscheinsvollmacht)\n\nII. Verweigerung der Genehmigung durch den Vertretenen (§ 177 I BGB)\n\nIII. Kein Haftungsausschluss (§ 179 III BGB)\n  1. Keine Kenntnis oder fahrlässige Unkenntnis des Geschäftsgegners vom Mangel der Vertretungsmacht (§ 179 III 1 BGB)\n  2. Keine beschränkte Geschäftsfähigkeit des Vertreters ohne Zustimmung des gesetzlichen Vertreters (§ 179 III 2 BGB)\n\nIV. Umfang der Haftung (direkte Anspruchsgrundlage: § 179 BGB, kein Vertrag!)\n  1. Vertreter kannte den Mangel der Vertretungsmacht: Nach Wahl des Geschäftsgegners Erfüllung oder Schadensersatz (§ 179 I BGB)\n  2. Vertreter kannte den Mangel nicht: Ersatz des Vertrauensschadens, begrenzt durch das Erfüllungsinteresse (§ 179 II BGB)",
+      "source": "§§ 177, 179 BGB; Repetitorium Hofmann, Skript BGB AT, Lerneinheit 3 (S. 29–30)"
     },
     {
       "id": "bgb_at_sc_08",
       "title": "Anfechtung von Willenserklärungen (§ 142 I BGB)",
-      "body": "I. Einordnung in der Klausur\n  1. Rechtsvernichtende Einwendung (Prüfungspunkt: „Anspruch erloschen“ bzw. bei § 812 BGB „ohne Rechtsgrund“)\n  2. Vorrang der Auslegung (§§ 133, 157 BGB): „Auslegung vor Anfechtung“\n\nII. Zulässigkeit / Anwendbarkeit der Anfechtung\n  1. Kein Ausschluss durch vorrangige Sonderregeln (insb. Kaufgewährleistungsrecht §§ 434 ff. BGB verdrängt § 119 II BGB ab Gefahrübergang; nicht jedoch § 123 I BGB)\n\nIII. Anfechtungsgrund\n  1. Irrtumsanfechtung (§ 119 BGB)\n    a) Inhaltsirrtum (§ 119 I Alt. 1 BGB): Gewolltes erklärt, aber Irrtum über dessen Bedeutung\n    b) Erklärungsirrtum (§ 119 I Alt. 2 BGB): Verschreiben, Versprechen, Vergreifen\n    c) Eigenschaftsirrtum (§ 119 II BGB): Irrtum über verkehrswesentliche Eigenschaft einer Person oder Sache (nicht der bloße Wert!)\n  2. Falschübermittlung (§ 120 BGB)\n    a) Unbewusst falsche Übermittlung durch einen Erklärungsboten (bei bewusster Falschübermittlung: §§ 177 ff. BGB analog)\n  3. Arglistige Täuschung (§ 123 I Alt. 1 BGB)\n    a) Täuschung über Tatsachen (bei Unterlassen: Aufklärungspflicht erforderlich, z. B. § 242 BGB)\n    b) Arglist (bedingter Vorsatz / Behauptung „ins Blaue hinein“ genügt)\n    c) Widerrechtlichkeit (fehlt z. B. bei unzulässigen Fragen im Bewerbungsgespräch)\n    d) Kausalität für die Abgabe der Willenserklärung\n    e) Bei Täuschung durch Dritte: Kenntnis oder Kennenmüssen des Erklärungsempfängers (§ 123 II 1 BGB; kein „Dritter“ ist, wer im Lager des Empfängers steht)\n  4. Widerrechtliche Drohung (§ 123 I Alt. 2 BGB)\n    a) Inaussichtstellen eines Übels, auf dessen Eintritt der Drohende Einfluss zu haben vorgibt\n    b) Widerrechtlichkeit (Mittel, Zweck oder Mittel-Zweck-Relation)\n    c) Kausalität\n  5. Abgrenzung zu unbeachtlichen Irrtümern\n    a) Bloßer Motivirrtum (unbeachtlich)\n    b) Verdeckter oder offener Kalkulationsirrtum (kein Anfechtungsrecht; beim offenen ggf. Auslegung oder Perplexität)\n\nIV. Anfechtungserklärung (§ 143 I BGB)\n  1. Ausdrücklich oder konkludent (Auslegung nach §§ 133, 157 BGB)\n  2. Gegenüber dem richtigen Anfechtungsgegner (§ 143 II BGB: bei Verträgen der Vertragspartner)\n\nV. Einhaltung der Anfechtungsfrist\n  1. Bei §§ 119, 120 BGB: Unverzüglich, d. h. ohne schuldhaftes Zögern (§ 121 BGB)\n  2. Bei § 123 BGB: Ein Jahr ab Entdeckung der Täuschung bzw. Wegfall der Zwangslage (§ 124 BGB)\n\nVI. Kein Ausschluss der Anfechtung\n  1. Keine Bestätigung des anfechtbaren Rechtsgeschäfts (§ 144 BGB)\n\nVII. Rechtsfolgen\n  1. Nichtigkeit ex tunc (§ 142 I BGB; Ausnahme: ex nunc bei in Vollzug gesetzten Arbeits- und Gesellschaftsverträgen)\n  2. Abstraktionsprinzip beachten (schuldrechtliches und dingliches Geschäft getrennt prüfen; Durchschlagen regelmäßig nur bei § 123 I BGB)\n  3. Rückabwicklung über §§ 812 ff. BGB (und bei dinglicher Nichtigkeit § 985 BGB)\n  4. Schadensersatz auf das negative Interesse (§ 122 I BGB; nicht bei § 123 BGB!)"
+      "body": "I. Einordnung in der Klausur\n  1. Rechtsvernichtende Einwendung (Prüfungspunkt: „Anspruch erloschen“ bzw. bei § 812 BGB „ohne Rechtsgrund“)\n  2. Vorrang der Auslegung (§§ 133, 157 BGB): „Auslegung vor Anfechtung“\n\nII. Zulässigkeit / Anwendbarkeit der Anfechtung\n  1. Kein Ausschluss durch vorrangige Sonderregeln (insb. Kaufgewährleistungsrecht §§ 434 ff. BGB verdrängt § 119 II BGB ab Gefahrübergang; nicht jedoch § 123 I BGB)\n\nIII. Anfechtungsgrund\n  1. Irrtumsanfechtung (§ 119 BGB)\n    a) Inhaltsirrtum (§ 119 I Alt. 1 BGB): Gewolltes erklärt, aber Irrtum über dessen Bedeutung\n    b) Erklärungsirrtum (§ 119 I Alt. 2 BGB): Verschreiben, Versprechen, Vergreifen\n    c) Eigenschaftsirrtum (§ 119 II BGB): Irrtum über verkehrswesentliche Eigenschaft einer Person oder Sache (nicht der bloße Wert!)\n  2. Falschübermittlung (§ 120 BGB)\n    a) Unbewusst falsche Übermittlung durch einen Erklärungsboten (bei bewusster Falschübermittlung: §§ 177 ff. BGB analog)\n  3. Arglistige Täuschung (§ 123 I Alt. 1 BGB)\n    a) Täuschung über Tatsachen (bei Unterlassen: Aufklärungspflicht erforderlich, z. B. § 242 BGB)\n    b) Arglist (bedingter Vorsatz / Behauptung „ins Blaue hinein“ genügt)\n    c) Widerrechtlichkeit (fehlt z. B. bei unzulässigen Fragen im Bewerbungsgespräch)\n    d) Kausalität für die Abgabe der Willenserklärung\n    e) Bei Täuschung durch Dritte: Kenntnis oder Kennenmüssen des Erklärungsempfängers (§ 123 II 1 BGB; kein „Dritter“ ist, wer im Lager des Empfängers steht)\n  4. Widerrechtliche Drohung (§ 123 I Alt. 2 BGB)\n    a) Inaussichtstellen eines Übels, auf dessen Eintritt der Drohende Einfluss zu haben vorgibt\n    b) Widerrechtlichkeit (Mittel, Zweck oder Mittel-Zweck-Relation)\n    c) Kausalität\n  5. Abgrenzung zu unbeachtlichen Irrtümern\n    a) Bloßer Motivirrtum (unbeachtlich)\n    b) Verdeckter oder offener Kalkulationsirrtum (kein Anfechtungsrecht; beim offenen ggf. Auslegung oder Perplexität)\n\nIV. Anfechtungserklärung (§ 143 I BGB)\n  1. Ausdrücklich oder konkludent (Auslegung nach §§ 133, 157 BGB)\n  2. Gegenüber dem richtigen Anfechtungsgegner (§ 143 II BGB: bei Verträgen der Vertragspartner)\n\nV. Einhaltung der Anfechtungsfrist\n  1. Bei §§ 119, 120 BGB: Unverzüglich, d. h. ohne schuldhaftes Zögern (§ 121 BGB)\n  2. Bei § 123 BGB: Ein Jahr ab Entdeckung der Täuschung bzw. Wegfall der Zwangslage (§ 124 BGB)\n\nVI. Kein Ausschluss der Anfechtung\n  1. Keine Bestätigung des anfechtbaren Rechtsgeschäfts (§ 144 BGB)\n\nVII. Rechtsfolgen\n  1. Nichtigkeit ex tunc (§ 142 I BGB; Ausnahme: ex nunc bei in Vollzug gesetzten Arbeits- und Gesellschaftsverträgen)\n  2. Abstraktionsprinzip beachten (schuldrechtliches und dingliches Geschäft getrennt prüfen; Durchschlagen regelmäßig nur bei § 123 I BGB)\n  3. Rückabwicklung über §§ 812 ff. BGB (und bei dinglicher Nichtigkeit § 985 BGB)\n  4. Schadensersatz auf das negative Interesse (§ 122 I BGB; nicht bei § 123 BGB!)",
+      "source": "§§ 119–124, 142–144 BGB; Repetitorium Hofmann, Skript BGB AT, Lerneinheit 3 (S. 32–40)"
     },
     {
       "id": "bgb_at_sc_09",
       "title": "Formvorschriften und Formverstoß (§§ 125 ff. BGB)",
-      "body": "I. Formbedürftigkeit des Rechtsgeschäfts\n  1. Grundsatz: Formfreiheit\n  2. Gesetzliche Formvorschrift (Funktionen: Beweis-, Warn- oder Beratungsfunktion)\n    a) Schriftform (§ 126 I BGB: eigenhändige Unterschrift; Scan/Stempel genügt nicht)\n    b) Elektronische Form (§ 126a BGB: qualifizierte elektronische Signatur, ersetzt Schriftform nach § 126 III BGB)\n    c) Textform (§ 126b BGB: lesbare Erklärung ohne Unterschrift, z. B. E-Mail)\n    d) Notarielle Beurkundung (§§ 127a, 128 BGB; ersetzbar durch gerichtlichen Vergleich, § 127a BGB)\n    e) Notarielle Beglaubigung (§ 129 BGB: bestätigt nur die Identität des Unterzeichners, nicht den Inhalt)\n\nII. Rechtsfolge eines Formverstoßes\n  1. Grundsätzlich Nichtigkeit des Rechtsgeschäfts (§ 125 S. 1 BGB stets mitzitieren!)\n\nIII. Ausnahmen von der Nichtigkeit\n  1. Gesetzliche Sonderfolge (z. B. § 550 BGB: Mietvertrag gilt auf unbestimmte Zeit geschlossen)\n  2. Heilung des Formmangels durch Erfüllung\n    a) Schenkungsversprechen: Bewirken der Leistung (§ 518 II BGB)\n    b) Grundstückskaufvertrag (§ 311b I 1 BGB): Auflassung und Eintragung im Grundbuch (§ 311b I 2 BGB; keine Rückwirkung, wichtig für Auflassungsvormerkung!)"
+      "body": "I. Formbedürftigkeit des Rechtsgeschäfts\n  1. Grundsatz: Formfreiheit\n  2. Gesetzliche Formvorschrift (Funktionen: Beweis-, Warn- oder Beratungsfunktion)\n    a) Schriftform (§ 126 I BGB: eigenhändige Unterschrift; Scan/Stempel genügt nicht)\n    b) Elektronische Form (§ 126a BGB: qualifizierte elektronische Signatur, ersetzt Schriftform nach § 126 III BGB)\n    c) Textform (§ 126b BGB: lesbare Erklärung ohne Unterschrift, z. B. E-Mail)\n    d) Notarielle Beurkundung (§§ 127a, 128 BGB; ersetzbar durch gerichtlichen Vergleich, § 127a BGB)\n    e) Notarielle Beglaubigung (§ 129 BGB: bestätigt nur die Identität des Unterzeichners, nicht den Inhalt)\n\nII. Rechtsfolge eines Formverstoßes\n  1. Grundsätzlich Nichtigkeit des Rechtsgeschäfts (§ 125 S. 1 BGB stets mitzitieren!)\n\nIII. Ausnahmen von der Nichtigkeit\n  1. Gesetzliche Sonderfolge (z. B. § 550 BGB: Mietvertrag gilt auf unbestimmte Zeit geschlossen)\n  2. Heilung des Formmangels durch Erfüllung\n    a) Schenkungsversprechen: Bewirken der Leistung (§ 518 II BGB)\n    b) Grundstückskaufvertrag (§ 311b I 1 BGB): Auflassung und Eintragung im Grundbuch (§ 311b I 2 BGB; keine Rückwirkung, wichtig für Auflassungsvormerkung!)",
+      "source": "§§ 125–129, 311b, 518 BGB; Repetitorium Hofmann, Skript BGB AT, Lerneinheit 4 (S. 42–44)"
     },
     {
       "id": "bgb_at_sc_10",
       "title": "Prüfung von Allgemeinen Geschäftsbedingungen (§§ 305 ff. BGB)",
-      "body": "I. Vorliegen von AGB (§ 305 I BGB)\n  1. Vorformulierte Vertragsbedingungen für eine Vielzahl von Verträgen\n  2. Einseitiges Stellen durch den Verwender bei Vertragsschluss (nicht im Einzelnen ausgehandelt)\n\nII. Sachlicher und persönlicher Anwendungsbereich (§ 310 BGB)\n  1. Kein Ausschluss nach § 310 IV S. 1 BGB (Erb-, Familien-, Gesellschaftsrecht)\n  2. Bei Arbeitsverträgen: Besonderheiten des Arbeitsrechts beachten (§ 310 IV S. 2 BGB)\n  3. Gegenüber Unternehmern (§ 310 I BGB): Keine Anwendung von § 305 II, III BGB sowie §§ 308, 309 BGB\n\nIII. Wirksame Einbeziehung in den Vertrag\n  1. Voraussetzungen des § 305 II BGB (bei Verbrauchern)\n    a) Deutlicher Hinweis des Verwenders bei Vertragsschluss\n    b) Möglichkeit zumutbarer Kenntnisnahme durch die andere Partei\n    c) Einverständnis der anderen Partei\n  2. Keine überraschende Klausel (§ 305c I BGB)\n  3. Kein Vorrang einer Individualabrede (§ 305b BGB)\n\nIV. Auslegung der Klausel\n  1. Unklarheitenregel: Zweifel gehen zulasten des Verwenders (§ 305c II BGB)\n\nV. Inhaltskontrolle (§§ 307–309 BGB – stets vom Speziellen zum Allgemeinen!)\n  1. Spezielle Klauselverbote ohne Wertungsmöglichkeit (§ 309 BGB – nicht ggü. Unternehmern)\n  2. Spezielle Klauselverbote mit Wertungsmöglichkeit (§ 308 BGB – nicht ggü. Unternehmern)\n  3. Generalklausel (§ 307 I, II BGB): Unangemessene Benachteiligung entgegen Treu und Glauben (insb. Abweichung von wesentlichen Grundgedanken des Gesetzes, § 307 II Nr. 1 BGB)\n\nVI. Rechtsfolgen bei Unwirksamkeit (§ 306 BGB)\n  1. Verbot der geltungserhaltenden Reduktion (Klausel fällt vollständig weg)\n  2. Ersatz der unwirksamen Klausel durch gesetzliche Vorschriften (§ 306 II BGB)\n  3. Vertrag bleibt im Übrigen wirksam (§ 306 I BGB)"
+      "body": "I. Vorliegen von AGB (§ 305 I BGB)\n  1. Vorformulierte Vertragsbedingungen für eine Vielzahl von Verträgen\n  2. Einseitiges Stellen durch den Verwender bei Vertragsschluss (nicht im Einzelnen ausgehandelt)\n\nII. Sachlicher und persönlicher Anwendungsbereich (§ 310 BGB)\n  1. Kein Ausschluss nach § 310 IV S. 1 BGB (Erb-, Familien-, Gesellschaftsrecht)\n  2. Bei Arbeitsverträgen: Besonderheiten des Arbeitsrechts beachten (§ 310 IV S. 2 BGB)\n  3. Gegenüber Unternehmern (§ 310 I BGB): Keine Anwendung von § 305 II, III BGB sowie §§ 308, 309 BGB\n\nIII. Wirksame Einbeziehung in den Vertrag\n  1. Voraussetzungen des § 305 II BGB (bei Verbrauchern)\n    a) Deutlicher Hinweis des Verwenders bei Vertragsschluss\n    b) Möglichkeit zumutbarer Kenntnisnahme durch die andere Partei\n    c) Einverständnis der anderen Partei\n  2. Keine überraschende Klausel (§ 305c I BGB)\n  3. Kein Vorrang einer Individualabrede (§ 305b BGB)\n\nIV. Auslegung der Klausel\n  1. Unklarheitenregel: Zweifel gehen zulasten des Verwenders (§ 305c II BGB)\n\nV. Inhaltskontrolle (§§ 307–309 BGB – stets vom Speziellen zum Allgemeinen!)\n  1. Spezielle Klauselverbote ohne Wertungsmöglichkeit (§ 309 BGB – nicht ggü. Unternehmern)\n  2. Spezielle Klauselverbote mit Wertungsmöglichkeit (§ 308 BGB – nicht ggü. Unternehmern)\n  3. Generalklausel (§ 307 I, II BGB): Unangemessene Benachteiligung entgegen Treu und Glauben (insb. Abweichung von wesentlichen Grundgedanken des Gesetzes, § 307 II Nr. 1 BGB)\n\nVI. Rechtsfolgen bei Unwirksamkeit (§ 306 BGB)\n  1. Verbot der geltungserhaltenden Reduktion (Klausel fällt vollständig weg)\n  2. Ersatz der unwirksamen Klausel durch gesetzliche Vorschriften (§ 306 II BGB)\n  3. Vertrag bleibt im Übrigen wirksam (§ 306 I BGB)",
+      "source": "§§ 305–310 BGB; Repetitorium Hofmann, Skript BGB AT, Lerneinheit 4 (S. 44–48)"
     },
     {
       "id": "bgb_at_sc_11",
       "title": "Verjährung von Ansprüchen (§§ 194 ff. BGB)",
-      "body": "I. Verjährbarer Anspruch (§ 194 I BGB)\n  1. Recht, von einem anderen ein Tun oder Unterlassen zu verlangen\n  2. Abgrenzung: Gestaltungsrechte (z. B. Rücktritt) verjähren nicht, sind aber nach § 218 BGB unwirksam, wenn der parallele Nacherfüllungsanspruch verjährt ist\n\nII. Verjährungsfrist und Verjährungsbeginn\n  1. Regelmäßige Verjährungsfrist: 3 Jahre (§ 195 BGB)\n    a) Beginn: Mit dem Schluss des Jahres, in dem der Anspruch entstanden ist und der Gläubiger Kenntnis (oder grob fahrlässige Unkenntnis) erlangt hat (§ 199 I BGB)\n  2. Besondere Verjährungsfristen\n    a) 30 Jahre: Verletzung von Leben, Körper, Gesundheit, sexueller Selbstbestimmung (§ 197 I Nr. 1 BGB; Hemmung bis 21. LJ § 208 BGB), dingliche Herausgabeansprüche wie § 985 BGB (§ 197 I Nr. 2 BGB), titulierte Ansprüche (§ 197 I Nr. 3, 4 BGB; Ausnahme wiederkehrende Leistungen: 3 Jahre, § 197 II BGB)\n    b) Kurze Sonderfristen: z. B. Kaufrecht 2 Jahre ab Ablieferung (§ 438 I Nr. 3, II BGB), Werkrecht (§ 634a BGB), Miete/Leihe (§§ 548, 606 BGB)\n\nIII. Keine Hemmung der Verjährung\n  1. Schwebende Verhandlungen (§ 203 BGB)\n  2. Klageerhebung (§ 204 I Nr. 1 BGB; Rückwirkung der Zustellung nach § 167 ZPO beachten)\n  3. Zustellung eines Mahnbescheids (§ 204 I Nr. 3 BGB)\n\nIV. Rechtsfolge (Prüfungspunkt: „Anspruch durchsetzbar“)\n  1. Dauerhafte (peremptorische) Einrede: Leistungsverweigerungsrecht des Schuldners (§ 214 I BGB)\n  2. Anspruch bleibt erfüllbar; dennoch Geleistetes nicht rückforderbar (§ 214 II BGB)\n  3. Aufrechnung (§ 215 BGB) und dingliche Sicherheiten (§ 216 BGB) bleiben unberührt"
+      "body": "I. Verjährbarer Anspruch (§ 194 I BGB)\n  1. Recht, von einem anderen ein Tun oder Unterlassen zu verlangen\n  2. Abgrenzung: Gestaltungsrechte (z. B. Rücktritt) verjähren nicht, sind aber nach § 218 BGB unwirksam, wenn der parallele Nacherfüllungsanspruch verjährt ist\n\nII. Verjährungsfrist und Verjährungsbeginn\n  1. Regelmäßige Verjährungsfrist: 3 Jahre (§ 195 BGB)\n    a) Beginn: Mit dem Schluss des Jahres, in dem der Anspruch entstanden ist und der Gläubiger Kenntnis (oder grob fahrlässige Unkenntnis) erlangt hat (§ 199 I BGB)\n  2. Besondere Verjährungsfristen\n    a) 30 Jahre: Verletzung von Leben, Körper, Gesundheit, sexueller Selbstbestimmung (§ 197 I Nr. 1 BGB; Hemmung bis 21. LJ § 208 BGB), dingliche Herausgabeansprüche wie § 985 BGB (§ 197 I Nr. 2 BGB), titulierte Ansprüche (§ 197 I Nr. 3, 4 BGB; Ausnahme wiederkehrende Leistungen: 3 Jahre, § 197 II BGB)\n    b) Kurze Sonderfristen: z. B. Kaufrecht 2 Jahre ab Ablieferung (§ 438 I Nr. 3, II BGB), Werkrecht (§ 634a BGB), Miete/Leihe (§§ 548, 606 BGB)\n\nIII. Keine Hemmung der Verjährung\n  1. Schwebende Verhandlungen (§ 203 BGB)\n  2. Klageerhebung (§ 204 I Nr. 1 BGB; Rückwirkung der Zustellung nach § 167 ZPO beachten)\n  3. Zustellung eines Mahnbescheids (§ 204 I Nr. 3 BGB)\n\nIV. Rechtsfolge (Prüfungspunkt: „Anspruch durchsetzbar“)\n  1. Dauerhafte (peremptorische) Einrede: Leistungsverweigerungsrecht des Schuldners (§ 214 I BGB)\n  2. Anspruch bleibt erfüllbar; dennoch Geleistetes nicht rückforderbar (§ 214 II BGB)\n  3. Aufrechnung (§ 215 BGB) und dingliche Sicherheiten (§ 216 BGB) bleiben unberührt",
+      "source": "§§ 194–218 BGB; Repetitorium Hofmann, Skript BGB AT, Lerneinheit 4 (S. 50–53)"
     }
   ],
   "definitionen": [
     {
       "id": "bgb_at_def_01",
       "title": "Willenserklärung",
-      "body": "Die auf einen Rechtserfolg gerichtete Willensäußerung. Sie besteht aus einem objektiven (äußeren) und einem subjektiven (inneren) Tatbestand."
+      "body": "Die auf einen Rechtserfolg gerichtete Willensäußerung. Sie besteht aus einem objektiven (äußeren) und einem subjektiven (inneren) Tatbestand.",
+      "source": "vor § 116 BGB; Repetitorium Hofmann, Skript BGB AT, Lerneinheit 1 (S. 4)"
     },
     {
       "id": "bgb_at_def_02",
       "title": "Objektiver und subjektiver Tatbestand einer Willenserklärung",
-      "body": "Objektiver Tatbestand ist das, was als Erklärung des eigenen Willens nach außen erkennbar dringt. Subjektiver Tatbestand ist das, was der Erklärende innerlich tatsächlich sagen wollte (Handlungswille, Erklärungsbewusstsein, Geschäftswille)."
+      "body": "Objektiver Tatbestand ist das, was als Erklärung des eigenen Willens nach außen erkennbar dringt. Subjektiver Tatbestand ist das, was der Erklärende innerlich tatsächlich sagen wollte (Handlungswille, Erklärungsbewusstsein, Geschäftswille).",
+      "source": "vor § 116 BGB; Repetitorium Hofmann, Skript BGB AT, Lerneinheit 1 (S. 4–6)"
     },
     {
       "id": "bgb_at_def_03",
       "title": "Konkludentes Verhalten",
-      "body": "Ein Verhalten, das aus den Gesamtumständen einen Erklärungswillen erkennen lässt, ohne dass dieser ausdrücklich geäußert wird (z. B. Kopfnicken, Parken auf einem gebührenpflichtigen Parkplatz)."
+      "body": "Ein Verhalten, das aus den Gesamtumständen einen Erklärungswillen erkennen lässt, ohne dass dieser ausdrücklich geäußert wird (z. B. Kopfnicken, Parken auf einem gebührenpflichtigen Parkplatz).",
+      "source": "§§ 133, 157 BGB; Repetitorium Hofmann, Skript BGB AT, Lerneinheit 1 (S. 4–5)"
     },
     {
       "id": "bgb_at_def_04",
       "title": "Invitatio ad offerendum",
-      "body": "Einladung zum Angebot: Jemand präsentiert eine Ware dem Publikum zu einem bestimmten Preis, behält sich für den konkreten Fall aber ersichtlich noch vor, ob er mit einem Interessenten tatsächlich einen Vertrag schließen will (kein Rechtsbindungswille; z. B. Schaufensterauslage, Website-Angebot)."
+      "body": "Einladung zum Angebot: Jemand präsentiert eine Ware dem Publikum zu einem bestimmten Preis, behält sich für den konkreten Fall aber ersichtlich noch vor, ob er mit einem Interessenten tatsächlich einen Vertrag schließen will (kein Rechtsbindungswille; z. B. Schaufensterauslage, Website-Angebot).",
+      "source": "§ 145 BGB; Repetitorium Hofmann, Skript BGB AT, Lerneinheit 1 (S. 5)"
     },
     {
       "id": "bgb_at_def_05",
       "title": "Handlungswille",
-      "body": "Das Bewusstsein des Erklärenden, überhaupt eine willentliche Handlung vorzunehmen. Fehlt bei Reflexen, Handlungen im Schlaf oder unter unüberwindbarem Zwang."
+      "body": "Das Bewusstsein des Erklärenden, überhaupt eine willentliche Handlung vorzunehmen. Fehlt bei Reflexen, Handlungen im Schlaf oder unter unüberwindbarem Zwang.",
+      "source": "vor § 116 BGB; Repetitorium Hofmann, Skript BGB AT, Lerneinheit 1 (S. 6)"
     },
     {
       "id": "bgb_at_def_06",
       "title": "Erklärungsbewusstsein / Rechtsbindungswille",
-      "body": "Das Bewusstsein des Erklärenden, durch seine Handlung überhaupt irgendetwas rechtlich Erhebliches zu erklären."
+      "body": "Das Bewusstsein des Erklärenden, durch seine Handlung überhaupt irgendetwas rechtlich Erhebliches zu erklären.",
+      "source": "vor § 116 BGB; Repetitorium Hofmann, Skript BGB AT, Lerneinheit 1 (S. 6–7)"
     },
     {
       "id": "bgb_at_def_07",
       "title": "Geschäftswille",
-      "body": "Der auf einen ganz bestimmten rechtlichen Erfolg gerichtete Wille des Erklärenden. Fehlt er oder ist er fehlerhaft, bleibt die Willenserklärung wirksam, ist aber i.d.R. nach § 119 I BGB anfechtbar."
+      "body": "Der auf einen ganz bestimmten rechtlichen Erfolg gerichtete Wille des Erklärenden. Fehlt er oder ist er fehlerhaft, bleibt die Willenserklärung wirksam, ist aber i.d.R. nach § 119 I BGB anfechtbar.",
+      "source": "vor § 116 BGB; Repetitorium Hofmann, Skript BGB AT, Lerneinheit 1 (S. 7)"
     },
     {
       "id": "bgb_at_def_08",
       "title": "Auslegung nach dem objektiven Empfängerhorizont (§§ 133, 157 BGB)",
-      "body": "Eine Willenserklärung gilt so, wie sie von einer verständigen Person in der Rolle des Erklärungsempfängers unter Berücksichtigung aller Umstände bei Abgabe der Erklärung verstanden werden musste."
+      "body": "Eine Willenserklärung gilt so, wie sie von einer verständigen Person in der Rolle des Erklärungsempfängers unter Berücksichtigung aller Umstände bei Abgabe der Erklärung verstanden werden musste.",
+      "source": "§§ 133, 157 BGB; Repetitorium Hofmann, Skript BGB AT, Lerneinheit 1 (S. 9)"
     },
     {
       "id": "bgb_at_def_09",
       "title": "Falsa demonstratio non nocet",
-      "body": "Bezeichnen beide Parteien den Vertragsgegenstand übereinstimmend falsch, meinen aber tatsächlich dasselbe, schadet die Falschbezeichnung nicht; es gilt das übereinstimmend Gewollte (grundsätzlich auch bei formbedürftigen Geschäften)."
+      "body": "Bezeichnen beide Parteien den Vertragsgegenstand übereinstimmend falsch, meinen aber tatsächlich dasselbe, schadet die Falschbezeichnung nicht; es gilt das übereinstimmend Gewollte (grundsätzlich auch bei formbedürftigen Geschäften).",
+      "source": "§§ 133, 157 BGB; Repetitorium Hofmann, Skript BGB AT, Lerneinheit 1 (S. 10)"
     },
     {
       "id": "bgb_at_def_10",
       "title": "Dissens – offener (§ 154 BGB) und versteckter (§ 155 BGB)",
-      "body": "Mangelnde Einigung der Parteien über einen zu regelnden Vertragspunkt. Beim offenen Dissens (§ 154 BGB) ist den Parteien die fehlende Einigung bewusst (im Zweifel kein Vertrag); beim versteckten Dissens (§ 155 BGB) übersehen sie den Punkt (im Zweifel wirksam, Ergänzung durch Auslegung)."
+      "body": "Mangelnde Einigung der Parteien über einen zu regelnden Vertragspunkt. Beim offenen Dissens (§ 154 BGB) ist den Parteien die fehlende Einigung bewusst (im Zweifel kein Vertrag); beim versteckten Dissens (§ 155 BGB) übersehen sie den Punkt (im Zweifel wirksam, Ergänzung durch Auslegung).",
+      "source": "§§ 154, 155 BGB; Repetitorium Hofmann, Skript BGB AT, Lerneinheit 1 (S. 11)"
     },
     {
       "id": "bgb_at_def_11",
       "title": "Abgabe einer Willenserklärung",
-      "body": "Eine empfangsbedürftige Willenserklärung ist abgegeben, wenn sie vom Erklärenden willentlich so in den Rechtsverkehr entlassen wird, dass sie den Empfänger unter normalen Umständen erreicht. Bei nicht empfangsbedürftigen WE genügt die bloße Formulierung."
+      "body": "Eine empfangsbedürftige Willenserklärung ist abgegeben, wenn sie vom Erklärenden willentlich so in den Rechtsverkehr entlassen wird, dass sie den Empfänger unter normalen Umständen erreicht. Bei nicht empfangsbedürftigen WE genügt die bloße Formulierung.",
+      "source": "§ 130 Abs. 1 BGB; Repetitorium Hofmann, Skript BGB AT, Lerneinheit 1 (S. 12)"
     },
     {
       "id": "bgb_at_def_12",
       "title": "Zugang unter Abwesenden (§ 130 I BGB)",
-      "body": "Eine Willenserklärung unter Abwesenden geht zu, sobald sie derart in den Machtbereich des Empfängers gelangt, dass unter normalen Umständen mit dessen Kenntnisnahme zu rechnen ist."
+      "body": "Eine Willenserklärung unter Abwesenden geht zu, sobald sie derart in den Machtbereich des Empfängers gelangt, dass unter normalen Umständen mit dessen Kenntnisnahme zu rechnen ist.",
+      "source": "§ 130 Abs. 1 S. 1 BGB; Repetitorium Hofmann, Skript BGB AT, Lerneinheit 1 (S. 12–13)"
     },
     {
       "id": "bgb_at_def_13",
       "title": "Zugang unter Anwesenden / Eingeschränkte Vernehmungstheorie (§ 147 I 2 BGB)",
-      "body": "Eine Willenserklärung unter Anwesenden (auch per Telefon oder unmittelbarem Dialog) geht zu, wenn der Erklärende nach den Umständen des Einzelfalls damit rechnen konnte und durfte, dass der Empfänger sie richtig und vollständig verstanden hat."
+      "body": "Eine Willenserklärung unter Anwesenden (auch per Telefon oder unmittelbarem Dialog) geht zu, wenn der Erklärende nach den Umständen des Einzelfalls damit rechnen konnte und durfte, dass der Empfänger sie richtig und vollständig verstanden hat.",
+      "source": "§ 147 Abs. 1 S. 2 BGB; Repetitorium Hofmann, Skript BGB AT, Lerneinheit 1 (S. 13)"
     },
     {
       "id": "bgb_at_def_14",
       "title": "Rechtsfähigkeit vs. Geschäftsfähigkeit (§§ 1, 2, 106 BGB)",
-      "body": "Rechtsfähigkeit ist die Fähigkeit, selbst Träger von Rechten und Pflichten zu sein (beginnt mit der Geburt, § 1 BGB). Geschäftsfähigkeit ist die Fähigkeit, selbst durch Willenserklärungen Rechtsfolgen herbeizuführen und Rechtsgeschäfte voll wirksam vorzunehmen (ab Vollendung des 18. Lebensjahres)."
+      "body": "Rechtsfähigkeit ist die Fähigkeit, selbst Träger von Rechten und Pflichten zu sein (beginnt mit der Geburt, § 1 BGB). Geschäftsfähigkeit ist die Fähigkeit, selbst durch Willenserklärungen Rechtsfolgen herbeizuführen und Rechtsgeschäfte voll wirksam vorzunehmen (ab Vollendung des 18. Lebensjahres).",
+      "source": "§§ 1, 2, 104, 106 BGB; Repetitorium Hofmann, Skript BGB AT, Lerneinheit 2 (S. 16)"
     },
     {
       "id": "bgb_at_def_15",
       "title": "Lucidum intervallum (§ 104 Nr. 2 BGB)",
-      "body": "Ein „lichter Augenblick“ einer ansonsten geisteskranken Person, in dem sie im Zeitpunkt des Geschäfts voll einsichtsfähig ist; ihre Willenserklärung ist dann wirksam."
+      "body": "Ein „lichter Augenblick“ einer ansonsten geisteskranken Person, in dem sie im Zeitpunkt des Geschäfts voll einsichtsfähig ist; ihre Willenserklärung ist dann wirksam.",
+      "source": "§ 104 Nr. 2 BGB; Repetitorium Hofmann, Skript BGB AT, Lerneinheit 2 (S. 16–17)"
     },
     {
       "id": "bgb_at_def_16",
       "title": "Einwilligung (§ 183 S. 1 BGB) und Genehmigung (§ 184 I BGB)",
-      "body": "Einwilligung ist die vorherige Zustimmung (§ 183 S. 1 BGB). Genehmigung ist die nachträgliche Zustimmung (§ 184 I BGB), die das schwebend unwirksame Geschäft rückwirkend wirksam macht."
+      "body": "Einwilligung ist die vorherige Zustimmung (§ 183 S. 1 BGB). Genehmigung ist die nachträgliche Zustimmung (§ 184 I BGB), die das schwebend unwirksame Geschäft rückwirkend wirksam macht.",
+      "source": "§§ 183 S. 1, 184 Abs. 1 BGB; Repetitorium Hofmann, Skript BGB AT, Lerneinheit 2 (S. 18–19)"
     },
     {
       "id": "bgb_at_def_17",
       "title": "Lediglich rechtlich vorteilhaftes / neutrales Geschäft (§ 107 BGB)",
-      "body": "Ein Geschäft ist rechtlich lediglich vorteilhaft, wenn dem Minderjährigen daraus ausschließlich rechtliche Vorteile und keinerlei rechtliche Verpflichtungen oder Rechtsverluste entstehen (wirtschaftliche Günstigkeit ist unbeachtlich). Rechtlich neutrale Geschäfte bringen weder rechtliche Vor- noch Nachteile und fallen ebenfalls unter § 107 BGB."
+      "body": "Ein Geschäft ist rechtlich lediglich vorteilhaft, wenn dem Minderjährigen daraus ausschließlich rechtliche Vorteile und keinerlei rechtliche Verpflichtungen oder Rechtsverluste entstehen (wirtschaftliche Günstigkeit ist unbeachtlich). Rechtlich neutrale Geschäfte bringen weder rechtliche Vor- noch Nachteile und fallen ebenfalls unter § 107 BGB.",
+      "source": "§ 107 BGB; Repetitorium Hofmann, Skript BGB AT, Lerneinheit 2 (S. 17–18)"
     },
     {
       "id": "bgb_at_def_18",
       "title": "Stellvertreter vs. Bote (§ 164 I BGB)",
-      "body": "Der Stellvertreter gibt eine eigene Willenserklärung ab und hat nach dem äußeren Auftreten einen eigenen Entscheidungsspielraum. Der Bote überbringt lediglich eine fremde Willenserklärung."
+      "body": "Der Stellvertreter gibt eine eigene Willenserklärung ab und hat nach dem äußeren Auftreten einen eigenen Entscheidungsspielraum. Der Bote überbringt lediglich eine fremde Willenserklärung.",
+      "source": "§ 164 Abs. 1 BGB; Repetitorium Hofmann, Skript BGB AT, Lerneinheit 2 (S. 22)"
     },
     {
       "id": "bgb_at_def_19",
       "title": "Empfangsbote vs. Erklärungsbote",
-      "body": "Empfangsbote ist, wer geeignet und vom Empfänger bestimmt ist, Erklärungen entgegenzunehmen und weiterzuleiten (Übermittlungsrisiko beim Empfänger). Erklärungsbote ist eine vom Erklärenden eingeschaltete oder vom Empfänger nicht bestimmte/geeignete Person (Übermittlungsrisiko beim Erklärenden, ggf. § 120 BGB)."
+      "body": "Empfangsbote ist, wer geeignet und vom Empfänger bestimmt ist, Erklärungen entgegenzunehmen und weiterzuleiten (Übermittlungsrisiko beim Empfänger). Erklärungsbote ist eine vom Erklärenden eingeschaltete oder vom Empfänger nicht bestimmte/geeignete Person (Übermittlungsrisiko beim Erklärenden, ggf. § 120 BGB).",
+      "source": "§§ 130, 120 BGB; Repetitorium Hofmann, Skript BGB AT, Lerneinheit 1 & 2 (S. 13–14, 22)"
     },
     {
       "id": "bgb_at_def_20",
       "title": "Offenkundigkeitsprinzip (§ 164 I BGB) & Geschäft für den, den es angeht",
-      "body": "Offenkundigkeitsprinzip: Der Vertreter muss ausdrücklich oder konkludent offenlegen, dass er in fremdem Namen handelt; sonst wird er selbst verpflichtet (§ 164 II BGB). Ausnahme („Geschäft für den, den es angeht“ / verdeckte Stellvertretung): Bei Bargeschäften des täglichen Lebens, bei denen dem Vertragspartner die Person des Käufers gleichgültig ist."
+      "body": "Offenkundigkeitsprinzip: Der Vertreter muss ausdrücklich oder konkludent offenlegen, dass er in fremdem Namen handelt; sonst wird er selbst verpflichtet (§ 164 II BGB). Ausnahme („Geschäft für den, den es angeht“ / verdeckte Stellvertretung): Bei Bargeschäften des täglichen Lebens, bei denen dem Vertragspartner die Person des Käufers gleichgültig ist.",
+      "source": "§ 164 Abs. 1, 2 BGB; Repetitorium Hofmann, Skript BGB AT, Lerneinheit 2 (S. 23)"
     },
     {
       "id": "bgb_at_def_21",
       "title": "Vollmacht (§ 166 II BGB) – Innen-, Außen- und kundgemachte Innenvollmacht",
-      "body": "Vollmacht ist die durch einseitiges Rechtsgeschäft erteilte Vertretungsmacht (Außenverhältnis / rechtliches Können, abstrakt vom Grundgeschäft / Innenverhältnis / rechtliches Dürfen). Innenvollmacht: gegenüber dem Vertreter (§ 167 I Alt. 1); Außenvollmacht: gegenüber dem Dritten (§ 167 I Alt. 2); kundgemachte Innenvollmacht: Mitteilung der intern erteilten Vollmacht an den Dritten (§ 171 BGB)."
+      "body": "Vollmacht ist die durch einseitiges Rechtsgeschäft erteilte Vertretungsmacht (Außenverhältnis / rechtliches Können, abstrakt vom Grundgeschäft / Innenverhältnis / rechtliches Dürfen). Innenvollmacht: gegenüber dem Vertreter (§ 167 I Alt. 1); Außenvollmacht: gegenüber dem Dritten (§ 167 I Alt. 2); kundgemachte Innenvollmacht: Mitteilung der intern erteilten Vollmacht an den Dritten (§ 171 BGB).",
+      "source": "§§ 166 Abs. 2, 167 Abs. 1, 171 BGB; Repetitorium Hofmann, Skript BGB AT, Lerneinheit 2 (S. 24–25)"
     },
     {
       "id": "bgb_at_def_22",
       "title": "Teleologische Reduktion",
-      "body": "Einschränkende Auslegung einer Norm entgegen ihrem zu weit geratenen Wortlaut, um Fälle auszunehmen, die nach Sinn und Zweck (telos) der Vorschrift nicht erfasst sein sollen (z. B. bei § 167 II BGB oder § 181 BGB)."
+      "body": "Einschränkende Auslegung einer Norm entgegen ihrem zu weit geratenen Wortlaut, um Fälle auszunehmen, die nach Sinn und Zweck (telos) der Vorschrift nicht erfasst sein sollen (z. B. bei § 167 II BGB oder § 181 BGB).",
+      "source": "Methodenlehre (u. a. §§ 167 Abs. 2, 181 BGB); Repetitorium Hofmann, Skript BGB AT, Lerneinheit 2 & 3 (S. 25, 31)"
     },
     {
       "id": "bgb_at_def_23",
       "title": "Kollusion (Missbrauch der Vertretungsmacht)",
-      "body": "Bewusstes und gewolltes Zusammenwirken zwischen Vertreter und Geschäftsgegner zum Nachteil des Vertretenen. Rechtsfolge: Nichtigkeit des Geschäfts wegen Sittenwidrigkeit nach § 138 I BGB."
+      "body": "Bewusstes und gewolltes Zusammenwirken zwischen Vertreter und Geschäftsgegner zum Nachteil des Vertretenen. Rechtsfolge: Nichtigkeit des Geschäfts wegen Sittenwidrigkeit nach § 138 I BGB.",
+      "source": "§ 138 Abs. 1 BGB; Repetitorium Hofmann, Skript BGB AT, Lerneinheit 2 (S. 26–27)"
     },
     {
       "id": "bgb_at_def_24",
       "title": "Duldungsvollmacht und Anscheinsvollmacht",
-      "body": "Duldungsvollmacht: Der Vertretene weiß, dass ein anderer ohne Vollmacht als sein Vertreter auftritt, und schreitet trotz Möglichkeit nicht ein; der gutgläubige Dritte darf auf Bevollmächtigung vertrauen. Anscheinsvollmacht: Der Vertretene weiß nichts vom wiederholten Auftreten, hätte es aber bei pflichtgemäßer Sorgfalt erkennen und verhindern können."
+      "body": "Duldungsvollmacht: Der Vertretene weiß, dass ein anderer ohne Vollmacht als sein Vertreter auftritt, und schreitet trotz Möglichkeit nicht ein; der gutgläubige Dritte darf auf Bevollmächtigung vertrauen. Anscheinsvollmacht: Der Vertretene weiß nichts vom wiederholten Auftreten, hätte es aber bei pflichtgemäßer Sorgfalt erkennen und verhindern können.",
+      "source": "§§ 167, 171, 172 BGB analog; Repetitorium Hofmann, Skript BGB AT, Lerneinheit 3 (S. 28–29)"
     },
     {
       "id": "bgb_at_def_25",
       "title": "Insichgeschäft – Selbstkontrahieren und Mehrvertretung (§ 181 BGB)",
-      "body": "Selbstkontrahieren liegt vor, wenn der Vertreter im Namen des Vertretenen ein Rechtsgeschäft mit sich selbst schließt. Mehrvertretung liegt vor, wenn er ein Geschäft im Namen des Vertretenen mit sich als Vertreter eines Dritten abschließt."
+      "body": "Selbstkontrahieren liegt vor, wenn der Vertreter im Namen des Vertretenen ein Rechtsgeschäft mit sich selbst schließt. Mehrvertretung liegt vor, wenn er ein Geschäft im Namen des Vertretenen mit sich als Vertreter eines Dritten abschließt.",
+      "source": "§ 181 BGB; Repetitorium Hofmann, Skript BGB AT, Lerneinheit 3 (S. 30–31)"
     },
     {
       "id": "bgb_at_def_26",
       "title": "Geheimer Vorbehalt (§ 116), Scheingeschäft (§ 117) und Scherzgeschäft (§ 118 BGB)",
-      "body": "Geheimer Vorbehalt (§ 116 BGB): Erklärender will das Erklärte innerlich nicht (wirksam, außer Empfänger kennt den Vorbehalt, § 116 S. 2). Scheingeschäft (§ 117 I BGB): Einverständliche Abgabe nur zum Schein (nichtig; verdecktes Geschäft gilt nach § 117 II BGB). Scherzgeschäft (§ 118 BGB): Nicht ernstlich gemeinte WE in der Erwartung, der Mangel werde erkannt (nichtig)."
+      "body": "Geheimer Vorbehalt (§ 116 BGB): Erklärender will das Erklärte innerlich nicht (wirksam, außer Empfänger kennt den Vorbehalt, § 116 S. 2). Scheingeschäft (§ 117 I BGB): Einverständliche Abgabe nur zum Schein (nichtig; verdecktes Geschäft gilt nach § 117 II BGB). Scherzgeschäft (§ 118 BGB): Nicht ernstlich gemeinte WE in der Erwartung, der Mangel werde erkannt (nichtig).",
+      "source": "§§ 116, 117, 118 BGB; Repetitorium Hofmann, Skript BGB AT, Lerneinheit 3 (S. 31–32)"
     },
     {
       "id": "bgb_at_def_27",
       "title": "Inhaltsirrtum (§ 119 I Alt. 1) und Erklärungsirrtum (§ 119 I Alt. 2 BGB)",
-      "body": "Inhaltsirrtum: Der Erklärende erklärt zwar das, was er erklären wollte, irrt sich aber über die rechtliche oder tatsächliche Bedeutung des Erklärten. Erklärungsirrtum: Gewolltes und Erklärtes fallen auseinander (Verschreiben, Versprechen, Vergreifen)."
+      "body": "Inhaltsirrtum: Der Erklärende erklärt zwar das, was er erklären wollte, irrt sich aber über die rechtliche oder tatsächliche Bedeutung des Erklärten. Erklärungsirrtum: Gewolltes und Erklärtes fallen auseinander (Verschreiben, Versprechen, Vergreifen).",
+      "source": "§ 119 Abs. 1 Alt. 1 & 2 BGB; Repetitorium Hofmann, Skript BGB AT, Lerneinheit 3 (S. 33–34)"
     },
     {
       "id": "bgb_at_def_28",
       "title": "Verkehrswesentliche Eigenschaft (§ 119 II BGB)",
-      "body": "Eigenschaften einer Sache sind alle wertbildenden Faktoren (nicht der bloße Wert selbst). Verkehrswesentlich sind sie, wenn sie für den Wert oder die Verwendbarkeit der Sache nach der Verkehrsanschauung unmittelbar von Bedeutung sind."
+      "body": "Eigenschaften einer Sache sind alle wertbildenden Faktoren (nicht der bloße Wert selbst). Verkehrswesentlich sind sie, wenn sie für den Wert oder die Verwendbarkeit der Sache nach der Verkehrsanschauung unmittelbar von Bedeutung sind.",
+      "source": "§ 119 Abs. 2 BGB; Repetitorium Hofmann, Skript BGB AT, Lerneinheit 3 (S. 34–35)"
     },
     {
       "id": "bgb_at_def_29",
       "title": "Täuschung und Arglist (§ 123 I Alt. 1 BGB)",
-      "body": "Täuschung ist jede Einwirkung auf das intellektuelle Vorstellungsbild eines anderen mit dem Ziel, eine Fehlvorstellung über Tatsachen hervorzurufen (durch Unterlassen nur bei Aufklärungspflicht). Arglist erfordert Vorsatz, wobei bedingter Vorsatz („Behauptung ins Blaue hinein“) ausreicht."
+      "body": "Täuschung ist jede Einwirkung auf das intellektuelle Vorstellungsbild eines anderen mit dem Ziel, eine Fehlvorstellung über Tatsachen hervorzurufen (durch Unterlassen nur bei Aufklärungspflicht). Arglist erfordert Vorsatz, wobei bedingter Vorsatz („Behauptung ins Blaue hinein“) ausreicht.",
+      "source": "§ 123 Abs. 1 Alt. 1 BGB; Repetitorium Hofmann, Skript BGB AT, Lerneinheit 3 (S. 36–37)"
     },
     {
       "id": "bgb_at_def_30",
       "title": "Drohung und Widerrechtlichkeit (§ 123 I Alt. 2 BGB)",
-      "body": "Drohung ist das ausdrückliche oder konkludente Inaussichtstellen eines Übels, auf dessen Eintritt der Drohende Einfluss zu haben vorgibt. Widerrechtlich ist sie, wenn Mittel, Zweck oder die Relation von Mittel und Zweck außer Verhältnis stehen."
+      "body": "Drohung ist das ausdrückliche oder konkludente Inaussichtstellen eines Übels, auf dessen Eintritt der Drohende Einfluss zu haben vorgibt. Widerrechtlich ist sie, wenn Mittel, Zweck oder die Relation von Mittel und Zweck außer Verhältnis stehen.",
+      "source": "§ 123 Abs. 1 Alt. 2 BGB; Repetitorium Hofmann, Skript BGB AT, Lerneinheit 3 (S. 37)"
     },
     {
       "id": "bgb_at_def_31",
       "title": "Motivirrtum, Kalkulationsirrtum und Perplexität",
-      "body": "Motivirrtum ist ein bloßer Irrtum im Beweggrund (unbeachtlich). Beim Kalkulationsirrtum irrt der Erklärende über Grundlagen seiner Preisberechnung (verdeckt: unbeachtlich; offen: ggf. Auslegung). Perplexität liegt vor, wenn eine Erklärung in sich so widersprüchlich ist, dass gar nichts als erklärt gilt."
+      "body": "Motivirrtum ist ein bloßer Irrtum im Beweggrund (unbeachtlich). Beim Kalkulationsirrtum irrt der Erklärende über Grundlagen seiner Preisberechnung (verdeckt: unbeachtlich; offen: ggf. Auslegung). Perplexität liegt vor, wenn eine Erklärung in sich so widersprüchlich ist, dass gar nichts als erklärt gilt.",
+      "source": "§ 119 BGB; Repetitorium Hofmann, Skript BGB AT, Lerneinheit 3 (S. 38)"
     },
     {
       "id": "bgb_at_def_32",
       "title": "Unverzüglich (§ 121 BGB) und Ex-tunc-Wirkung (§ 142 I BGB)",
-      "body": "Unverzüglich bedeutet „ohne schuldhaftes Zögern“ (§ 121 I 1 BGB). Ex-tunc-Wirkung (§ 142 I BGB) bedeutet rückwirkende Nichtigkeit des Rechtsgeschäfts von Anfang an (im Gegensatz zur ex-nunc-Wirkung nur für die Zukunft)."
+      "body": "Unverzüglich bedeutet „ohne schuldhaftes Zögern“ (§ 121 I 1 BGB). Ex-tunc-Wirkung (§ 142 I BGB) bedeutet rückwirkende Nichtigkeit des Rechtsgeschäfts von Anfang an (im Gegensatz zur ex-nunc-Wirkung nur für die Zukunft).",
+      "source": "§§ 121 Abs. 1 S. 1, 142 Abs. 1 BGB; Repetitorium Hofmann, Skript BGB AT, Lerneinheit 3 (S. 38–39)"
     },
     {
       "id": "bgb_at_def_33",
       "title": "Vertrauensschaden (negatives Interesse, § 122 I) vs. Erfüllungsschaden (positives Interesse)",
-      "body": "Beim Vertrauensschaden (negatives Interesse) ist der Berechtigte so zu stellen, als hätte er von dem angefochtenen Geschäft nie etwas gehört (z. B. Verpackungs- oder Versandkosten). Beim Erfüllungsschaden (positives Interesse) wäre er so zu stellen, wie bei ordnungsgemäßer Erfüllung (inkl. entgangenem Gewinn)."
+      "body": "Beim Vertrauensschaden (negatives Interesse) ist der Berechtigte so zu stellen, als hätte er von dem angefochtenen Geschäft nie etwas gehört (z. B. Verpackungs- oder Versandkosten). Beim Erfüllungsschaden (positives Interesse) wäre er so zu stellen, wie bei ordnungsgemäßer Erfüllung (inkl. entgangenem Gewinn).",
+      "source": "§ 122 Abs. 1 BGB; Repetitorium Hofmann, Skript BGB AT, Lerneinheit 3 (S. 39–40)"
     },
     {
       "id": "bgb_at_def_34",
       "title": "Sittenwidrigkeit (§ 138 I BGB)",
-      "body": "Ein Rechtsgeschäft verstößt gegen die guten Sitten, wenn es gegen das Anstandsgefühl aller billig und gerecht Denkenden verstößt (u. a. verfassungskonforme Auslegung, z. B. im Lichte der Grundrechte)."
+      "body": "Ein Rechtsgeschäft verstößt gegen die guten Sitten, wenn es gegen das Anstandsgefühl aller billig und gerecht Denkenden verstößt (u. a. verfassungskonforme Auslegung, z. B. im Lichte der Grundrechte).",
+      "source": "§ 138 Abs. 1 BGB; Repetitorium Hofmann, Skript BGB AT, Lerneinheit 4 (S. 41–42)"
     },
     {
       "id": "bgb_at_def_35",
       "title": "Allgemeine Geschäftsbedingungen (AGB, § 305 I BGB) & Verbot der geltungserhaltenden Reduktion",
-      "body": "AGB sind alle für eine Vielzahl von Verträgen vorformulierten Vertragsbedingungen, die eine Vertragspartei (Verwender) der anderen bei Vertragsschluss einseitig stellt. Verbot der geltungserhaltenden Reduktion: Eine unwirksame AGB-Klausel darf nicht auf ein gerade noch zulässiges Maß reduziert werden, sondern fällt ganz weg (§ 306 II BGB)."
+      "body": "AGB sind alle für eine Vielzahl von Verträgen vorformulierten Vertragsbedingungen, die eine Vertragspartei (Verwender) der anderen bei Vertragsschluss einseitig stellt. Verbot der geltungserhaltenden Reduktion: Eine unwirksame AGB-Klausel darf nicht auf ein gerade noch zulässiges Maß reduziert werden, sondern fällt ganz weg (§ 306 II BGB).",
+      "source": "§§ 305 Abs. 1, 306 Abs. 2 BGB; Repetitorium Hofmann, Skript BGB AT, Lerneinheit 4 (S. 44–47)"
     },
     {
       "id": "bgb_at_def_36",
       "title": "Anspruch (§ 194 I BGB), peremptorische und dilatorische Einrede",
-      "body": "Anspruch ist das Recht, von einem anderen ein Tun oder Unterlassen zu verlangen (§ 194 I BGB). Eine peremptorische Einrede wirkt dauerhaft (z. B. Verjährung, § 214 I BGB), eine dilatorische Einrede nur vorübergehend (z. B. Zurückbehaltungsrecht)."
+      "body": "Anspruch ist das Recht, von einem anderen ein Tun oder Unterlassen zu verlangen (§ 194 I BGB). Eine peremptorische Einrede wirkt dauerhaft (z. B. Verjährung, § 214 I BGB), eine dilatorische Einrede nur vorübergehend (z. B. Zurückbehaltungsrecht).",
+      "source": "§§ 194 Abs. 1, 214 Abs. 1 BGB; Repetitorium Hofmann, Skript BGB AT, Lerneinheit 4 (S. 50–51)"
     },
     {
       "id": "bgb_at_def_37",
       "title": "Culpa post contractum finitum",
-      "body": "Schuldhafte Verletzung nachvertraglicher Schutz- und Rücksichtnahmepflichten nach Vertragsabwicklung (§§ 280 I, 241 II BGB, z. B. bei rechtswidriger Schmähkritik in einer eBay-Bewertung)."
+      "body": "Schuldhafte Verletzung nachvertraglicher Schutz- und Rücksichtnahmepflichten nach Vertragsabwicklung (§§ 280 I, 241 II BGB, z. B. bei rechtswidriger Schmähkritik in einer eBay-Bewertung).",
+      "source": "§§ 280 Abs. 1, 241 Abs. 2 BGB; Repetitorium Hofmann, Skript BGB AT, Lerneinheit 4 (S. 50)"
     }
   ],
   "streits": [
     {
       "id": "bgb_at_st_01",
       "title": "Fehlendes Erklärungsbewusstsein („Trierer Weinversteigerung“)",
-      "body": "Problem: Kommt eine Willenserklärung zustande, wenn jemand mit Handlungswillen handelt, aber ohne das Bewusstsein, überhaupt etwas rechtlich Erhebliches zu erklären (z. B. Winken auf einer Versteigerung)?\n\n1. Willenstheorie:\nOhne Erklärungsbewusstsein liegt keine Willenserklärung vor. Der vermeintliche Empfänger erhält jedoch bei Fahrlässigkeit des Handelnden einen Schadensersatzanspruch analog § 122 I BGB.\n\n2. Erklärungstheorie (h.M.):\nEine Willenserklärung liegt trotz fehlenden Erklärungsbewusstseins vor, wenn der Erklärende bei Anwendung der im Verkehr erforderlichen Sorgfalt hätte erkennen können, dass sein Verhalten als Willenserklärung verstanden wird (potenzielles Erklärungsbewusstsein). Zum Ausgleich darf er analog § 119 I BGB anfechten (mit Schadensersatzpflicht nach § 122 I BGB).\n\nArgument für h.M.: Gerechterer Ausgleich zwischen Verkehrs-/Empfängerschutz und Privatautonomie; im Ergebnis nähern sich beide Ansichten stark an."
+      "body": "Problem: Kommt eine Willenserklärung zustande, wenn jemand mit Handlungswillen handelt, aber ohne das Bewusstsein, überhaupt etwas rechtlich Erhebliches zu erklären (z. B. Winken auf einer Versteigerung)?\n\n1. Willenstheorie:\nOhne Erklärungsbewusstsein liegt keine Willenserklärung vor. Der vermeintliche Empfänger erhält jedoch bei Fahrlässigkeit des Handelnden einen Schadensersatzanspruch analog § 122 I BGB.\n\n2. Erklärungstheorie (h.M.):\nEine Willenserklärung liegt trotz fehlenden Erklärungsbewusstseins vor, wenn der Erklärende bei Anwendung der im Verkehr erforderlichen Sorgfalt hätte erkennen können, dass sein Verhalten als Willenserklärung verstanden wird (potenzielles Erklärungsbewusstsein). Zum Ausgleich darf er analog § 119 I BGB anfechten (mit Schadensersatzpflicht nach § 122 I BGB).\n\nArgument für h.M.: Gerechterer Ausgleich zwischen Verkehrs-/Empfängerschutz und Privatautonomie; im Ergebnis nähern sich beide Ansichten stark an.",
+      "source": "vor § 116, § 119 Abs. 1 BGB analog; BGHZ 91, 324; Repetitorium Hofmann, Skript BGB AT, Lerneinheit 1 (S. 7–8)"
     },
     {
       "id": "bgb_at_st_02",
       "title": "Haftungsmilderung beim Gefälligkeitsverhältnis",
-      "body": "Problem: Besteht bei einem Gefälligkeitsverhältnis mit schuldrechtlicher Haftung auf Sekundärebene (§ 280 I BGB) für den Gefälligen eine Haftungsmilderung auf grobe Fahrlässigkeit?\n\n1. Mindermeinung:\nAnaloge Anwendung der Haftungsmilderungen für unentgeltliche Verträge (§§ 521, 599, 690 BGB), da der Gefällige uneigennützig handelt.\n\n2. Herrschende Meinung (h.M.):\nKeine pauschale Haftungsmilderung. Das dem Gefälligkeitsverhältnis am nächsten stehende Auftragsrecht (§§ 662 ff. BGB) kennt ebenfalls keine Haftungsmilderung."
+      "body": "Problem: Besteht bei einem Gefälligkeitsverhältnis mit schuldrechtlicher Haftung auf Sekundärebene (§ 280 I BGB) für den Gefälligen eine Haftungsmilderung auf grobe Fahrlässigkeit?\n\n1. Mindermeinung:\nAnaloge Anwendung der Haftungsmilderungen für unentgeltliche Verträge (§§ 521, 599, 690 BGB), da der Gefällige uneigennützig handelt.\n\n2. Herrschende Meinung (h.M.):\nKeine pauschale Haftungsmilderung. Das dem Gefälligkeitsverhältnis am nächsten stehende Auftragsrecht (§§ 662 ff. BGB) kennt ebenfalls keine Haftungsmilderung.",
+      "source": "§§ 241 Abs. 2, 280 Abs. 1, 662 BGB; Repetitorium Hofmann, Skript BGB AT, Lerneinheit 1 (S. 6)"
     },
     {
       "id": "bgb_at_st_03",
       "title": "Zugang und Abgrenzung Anwesende/Abwesende bei modernen Kommunikationsformen (Messenger, E-Mail)",
-      "body": "Problem: Wie sind Erklärungen über Messengerdienste (WhatsApp u. Ä.) und E-Mail in § 130 I BGB bzw. § 147 I 2 BGB einzuordnen, und wirkt das Löschen einer Nachricht als Widerruf nach § 130 I 2 BGB?\n\n1. Messengerdienste:\nNoch nicht abschließend geklärt; nach der Wertung des § 147 I 2 BGB kommt es nicht auf räumliche Anwesenheit, sondern auf den „unmittelbaren Dialog“ an (im Live-Chat wie unter Anwesenden).\n\n2. E-Mail:\nWird wie eine Erklärung unter Abwesenden behandelt (Zugang, wenn unter gewöhnlichen Umständen mit Kenntnisnahme zu rechnen ist; im Geschäftsverkehr laut BGH sofort innerhalb der Geschäftszeit; auch im Spam-Ordner zugegangen).\n\n3. Löschen einer Textnachricht:\nNach Sinn und Zweck des § 130 I 2 BGB müsste ein Widerruf durch Löschen zumindest so lange möglich sein, wie der Empfänger noch keine Kenntnis genommen hat."
+      "body": "Problem: Wie sind Erklärungen über Messengerdienste (WhatsApp u. Ä.) und E-Mail in § 130 I BGB bzw. § 147 I 2 BGB einzuordnen, und wirkt das Löschen einer Nachricht als Widerruf nach § 130 I 2 BGB?\n\n1. Messengerdienste:\nNoch nicht abschließend geklärt; nach der Wertung des § 147 I 2 BGB kommt es nicht auf räumliche Anwesenheit, sondern auf den „unmittelbaren Dialog“ an (im Live-Chat wie unter Anwesenden).\n\n2. E-Mail:\nWird wie eine Erklärung unter Abwesenden behandelt (Zugang, wenn unter gewöhnlichen Umständen mit Kenntnisnahme zu rechnen ist; im Geschäftsverkehr laut BGH sofort innerhalb der Geschäftszeit; auch im Spam-Ordner zugegangen).\n\n3. Löschen einer Textnachricht:\nNach Sinn und Zweck des § 130 I 2 BGB müsste ein Widerruf durch Löschen zumindest so lange möglich sein, wie der Empfänger noch keine Kenntnis genommen hat.",
+      "source": "§§ 130 Abs. 1, 147 Abs. 1 S. 2 BGB; BGH NJW 2023, 51; Repetitorium Hofmann, Skript BGB AT, Lerneinheit 1 (S. 13–15)"
     },
     {
       "id": "bgb_at_st_04",
       "title": "Rechtsnatur der Duldungsvollmacht",
-      "body": "Problem: Handelt es sich bei der Duldungsvollmacht um eine echte (konkludent erteilte) Vollmacht oder um einen bloßen Rechtsscheinstatbestand?\n\n1. Mindermeinung:\nKonkludent erteilte, echte Vollmacht (Willenserklärung durch bewusstes Gewährenlassen). Folge: Anfechtbarkeit nach §§ 119 ff. BGB wäre grundsätzlich möglich.\n\n2. Herrschende Meinung (h.M.):\nReiner Rechtsscheinstatbestand. Folge: Da ein Rechtsschein keine Willenserklärung ist, kann die Duldungsvollmacht nicht nach §§ 119 ff. BGB angefochten werden."
+      "body": "Problem: Handelt es sich bei der Duldungsvollmacht um eine echte (konkludent erteilte) Vollmacht oder um einen bloßen Rechtsscheinstatbestand?\n\n1. Mindermeinung:\nKonkludent erteilte, echte Vollmacht (Willenserklärung durch bewusstes Gewährenlassen). Folge: Anfechtbarkeit nach §§ 119 ff. BGB wäre grundsätzlich möglich.\n\n2. Herrschende Meinung (h.M.):\nReiner Rechtsscheinstatbestand. Folge: Da ein Rechtsschein keine Willenserklärung ist, kann die Duldungsvollmacht nicht nach §§ 119 ff. BGB angefochten werden.",
+      "source": "§§ 167, 171, 172 BGB analog; Repetitorium Hofmann, Skript BGB AT, Lerneinheit 3 (S. 28)"
     },
     {
       "id": "bgb_at_st_05",
       "title": "Rechtsfolgen der Anscheinsvollmacht",
-      "body": "Problem: Führt die Anscheinsvollmacht zu einem wirksamen Vertragsschluss (Erfüllungshaftung) oder nur zu einem Schadensersatzanspruch?\n\n1. Mindermeinung:\nNur Haftung auf Schadensersatz aus c.i.c. (§§ 241 II, 311 II BGB), da im BGB durch bloße Fahrlässigkeit kein Vertrag zustande kommen dürfe.\n\n2. Herrschende Meinung (h.M.):\nDer „Vertretene“ muss sich so behandeln lassen, als habe er eine wirksame Vollmacht erteilt (Erfüllungshaftung). Argument: In der Praxis lässt sich die Kenntnis des Vertretenen (für die Duldungsvollmacht) kaum beweisen; die Anscheinsvollmacht beugt Beweisschwierigkeiten vor."
+      "body": "Problem: Führt die Anscheinsvollmacht zu einem wirksamen Vertragsschluss (Erfüllungshaftung) oder nur zu einem Schadensersatzanspruch?\n\n1. Mindermeinung:\nNur Haftung auf Schadensersatz aus c.i.c. (§§ 241 II, 311 II BGB), da im BGB durch bloße Fahrlässigkeit kein Vertrag zustande kommen dürfe.\n\n2. Herrschende Meinung (h.M.):\nDer „Vertretene“ muss sich so behandeln lassen, als habe er eine wirksame Vollmacht erteilt (Erfüllungshaftung). Argument: In der Praxis lässt sich die Kenntnis des Vertretenen (für die Duldungsvollmacht) kaum beweisen; die Anscheinsvollmacht beugt Beweisschwierigkeiten vor.",
+      "source": "§§ 167, 171, 172 BGB analog; BGHZ 86, 273; Repetitorium Hofmann, Skript BGB AT, Lerneinheit 3 (S. 28–29)"
     },
     {
       "id": "bgb_at_st_06",
       "title": "Anfechtung der bereits gebrauchten Innenvollmacht",
-      "body": "Problem: Ficht der Vertretene eine bereits gebrauchte Innenvollmacht an (§ 119 I, § 142 I BGB), wird der Vertreter rückwirkend zum Vertreter ohne Vertretungsmacht (§ 179 II BGB). Wer trägt das Insolvenzrisiko des Vertreters, und wer ist Anfechtungsgegner?\n\n1. Schadensersatz / Insolvenzrisiko:\nOhne Korrektur müsste der Geschäftsgegner sich an den Vertreter (§ 179 II BGB) halten und dieser an den Vertretenen (§ 122 I BGB) – der Geschäftsgegner trüge das Insolvenzrisiko des Vertreters. Die h.M. gewährt daher ausnahmsweise einen Direktanspruch des Geschäftsgegners gegen den Vertretenen aus § 122 I BGB analog, weil dieser den Irrtum verursacht hat.\n\n2. Anfechtungsgegner (§ 143 BGB):\nUmstritten; ein Teil der Literatur lässt bei bereits gebrauchter Innenvollmacht die direkte Anfechtung gegenüber dem Geschäftsgegner zu (gleiches gilt analog für die kundgemachte Innenvollmacht als rechtsgeschäftsähnliche Handlung, § 171 BGB)."
+      "body": "Problem: Ficht der Vertretene eine bereits gebrauchte Innenvollmacht an (§ 119 I, § 142 I BGB), wird der Vertreter rückwirkend zum Vertreter ohne Vertretungsmacht (§ 179 II BGB). Wer trägt das Insolvenzrisiko des Vertreters, und wer ist Anfechtungsgegner?\n\n1. Schadensersatz / Insolvenzrisiko:\nOhne Korrektur müsste der Geschäftsgegner sich an den Vertreter (§ 179 II BGB) halten und dieser an den Vertretenen (§ 122 I BGB) – der Geschäftsgegner trüge das Insolvenzrisiko des Vertreters. Die h.M. gewährt daher ausnahmsweise einen Direktanspruch des Geschäftsgegners gegen den Vertretenen aus § 122 I BGB analog, weil dieser den Irrtum verursacht hat.\n\n2. Anfechtungsgegner (§ 143 BGB):\nUmstritten; ein Teil der Literatur lässt bei bereits gebrauchter Innenvollmacht die direkte Anfechtung gegenüber dem Geschäftsgegner zu (gleiches gilt analog für die kundgemachte Innenvollmacht als rechtsgeschäftsähnliche Handlung, § 171 BGB).",
+      "source": "§§ 119, 122, 142, 143, 179 BGB; Repetitorium Hofmann, Skript BGB AT, Lerneinheit 2 & 3 (S. 25–26, 39)"
     },
     {
       "id": "bgb_at_st_07",
       "title": "Missbrauch der Vertretungsmacht (Außen- vs. Innenverhältnis)",
-      "body": "Problem: Wie wirkt es sich auf den Vertrag aus, wenn der Vertreter im Außenverhältnis von seiner Vollmacht gedeckt handelt, aber gegen interne Weisungen verstößt?\n\n1. Grundsatz (Normalfall):\nRechtliches Können geht vor rechtlichem Dürfen. Der Vertrag ist wirksam; der Vertretene hat nur interne Schadensersatzansprüche gegen den Vertreter (§§ 665, 280 I BGB).\n\n2. Kollusion:\nArbeiten Vertreter und Geschäftsgegner bewusst zum Nachteil des Vertretenen zusammen, ist das Geschäft wegen Sittenwidrigkeit nach § 138 I BGB nichtig.\n\n3. Evidenz:\nDrängt sich der Missbrauch dem Geschäftsgegner geradezu auf (Evidenz), greifen §§ 177 ff. BGB analog: Der Vertrag ist schwebend unwirksam; ohne Genehmigung haftet der Vertreter nach § 179 BGB."
+      "body": "Problem: Wie wirkt es sich auf den Vertrag aus, wenn der Vertreter im Außenverhältnis von seiner Vollmacht gedeckt handelt, aber gegen interne Weisungen verstößt?\n\n1. Grundsatz (Normalfall):\nRechtliches Können geht vor rechtlichem Dürfen. Der Vertrag ist wirksam; der Vertretene hat nur interne Schadensersatzansprüche gegen den Vertreter (§§ 665, 280 I BGB).\n\n2. Kollusion:\nArbeiten Vertreter und Geschäftsgegner bewusst zum Nachteil des Vertretenen zusammen, ist das Geschäft wegen Sittenwidrigkeit nach § 138 I BGB nichtig.\n\n3. Evidenz:\nDrängt sich der Missbrauch dem Geschäftsgegner geradezu auf (Evidenz), greifen §§ 177 ff. BGB analog: Der Vertrag ist schwebend unwirksam; ohne Genehmigung haftet der Vertreter nach § 179 BGB.",
+      "source": "§§ 138 Abs. 1, 177 ff., 242 BGB; BGHZ 113, 315; Repetitorium Hofmann, Skript BGB AT, Lerneinheit 2 (S. 26–27)"
     },
     {
       "id": "bgb_at_st_08",
       "title": "Konkurrenz zwischen Eigenschaftsirrtum (§ 119 II BGB) und Kaufgewährleistung (§§ 434 ff. BGB)",
-      "body": "Problem: Kann ein Käufer oder Verkäufer den Kaufvertrag nach § 119 II BGB anfechten, wenn die fehlende verkehrswesentliche Eigenschaft zugleich einen Sachmangel darstellt?\n\n1. Käufer-Anfechtung:\nAb Gefahrübergang sind §§ 434 ff. BGB als Spezialregelung vorrangig; § 119 II BGB ist ausgeschlossen (Ausnahme nach h.M.: vor Übergabe/Gefahrübergang).\n\n2. Verkäufer-Anfechtung:\nAusgeschlossen, wenn der Verkäufer sich dadurch seiner Gewährleistungspflicht entziehen will; zulässig hingegen, wenn die Sache wertvoller ist als gedacht (z. B. unentdecktes Bach-Autograph).\n\n3. Abgrenzung zu § 123 I BGB:\nBei arglistiger Täuschung bleibt die Anfechtung neben §§ 434 ff. BGB stets anwendbar."
+      "body": "Problem: Kann ein Käufer oder Verkäufer den Kaufvertrag nach § 119 II BGB anfechten, wenn die fehlende verkehrswesentliche Eigenschaft zugleich einen Sachmangel darstellt?\n\n1. Käufer-Anfechtung:\nAb Gefahrübergang sind §§ 434 ff. BGB als Spezialregelung vorrangig; § 119 II BGB ist ausgeschlossen (Ausnahme nach h.M.: vor Übergabe/Gefahrübergang).\n\n2. Verkäufer-Anfechtung:\nAusgeschlossen, wenn der Verkäufer sich dadurch seiner Gewährleistungspflicht entziehen will; zulässig hingegen, wenn die Sache wertvoller ist als gedacht (z. B. unentdecktes Bach-Autograph).\n\n3. Abgrenzung zu § 123 I BGB:\nBei arglistiger Täuschung bleibt die Anfechtung neben §§ 434 ff. BGB stets anwendbar.",
+      "source": "§§ 119 Abs. 2, 434 ff. BGB; BGHZ 34, 32; Repetitorium Hofmann, Skript BGB AT, Lerneinheit 3 (S. 35)"
     },
     {
       "id": "bgb_at_st_09",
       "title": "Bewusste Falschübermittlung durch einen Erklärungsboten",
-      "body": "Problem: Ist § 120 BGB anwendbar, wenn der vom Erklärenden eingesetzte Erklärungsbote die Willenserklärung absichtlich (bewusst) falsch übermittelt?\n\n1. Lösung:\n§ 120 BGB erfasst nur die unbewusst unrichtige Übermittlung. Bei bewusster Falschübermittlung (Sabotage) gelten §§ 177 ff. BGB analog: Der Erklärende muss nicht anfechten, sondern kann entscheiden, ob er genehmigt (§ 177 I analog); sonst haftet der Bote persönlich nach § 179 I BGB analog."
+      "body": "Problem: Ist § 120 BGB anwendbar, wenn der vom Erklärenden eingesetzte Erklärungsbote die Willenserklärung absichtlich (bewusst) falsch übermittelt?\n\n1. Lösung:\n§ 120 BGB erfasst nur die unbewusst unrichtige Übermittlung. Bei bewusster Falschübermittlung (Sabotage) gelten §§ 177 ff. BGB analog: Der Erklärende muss nicht anfechten, sondern kann entscheiden, ob er genehmigt (§ 177 I analog); sonst haftet der Bote persönlich nach § 179 I BGB analog.",
+      "source": "§§ 120, 177 ff. BGB analog; Repetitorium Hofmann, Skript BGB AT, Lerneinheit 3 (S. 35–36)"
     },
     {
       "id": "bgb_at_st_10",
       "title": "Bereicherungsrechtliche Anspruchsgrundlage nach wirksamer Anfechtung",
-      "body": "Problem: Erfolgt die Rückabwicklung eines wirksam angefochtenen Vertrages nach § 812 I 1 Alt. 1 BGB oder nach § 812 I 2 Alt. 1 BGB?\n\n1. Ansicht 1 (§ 812 I 1 Alt. 1 BGB):\nWegen der ex-tunc-Wirkung des § 142 I BGB war die Vermögensverschiebung von Anfang an ohne Rechtsgrund.\n\n2. Ansicht 2 (§ 812 I 2 Alt. 1 BGB):\nBis zur Anfechtung bestand zunächst ein wirksamer Vertrag, sodass der rechtliche Grund erst später weggefallen ist.\n\nKlausurhinweis: Der Streit kann regelmäßig dahinstehen, da die Rechtsfolgen in beiden Fällen identisch sind."
+      "body": "Problem: Erfolgt die Rückabwicklung eines wirksam angefochtenen Vertrages nach § 812 I 1 Alt. 1 BGB oder nach § 812 I 2 Alt. 1 BGB?\n\n1. Ansicht 1 (§ 812 I 1 Alt. 1 BGB):\nWegen der ex-tunc-Wirkung des § 142 I BGB war die Vermögensverschiebung von Anfang an ohne Rechtsgrund.\n\n2. Ansicht 2 (§ 812 I 2 Alt. 1 BGB):\nBis zur Anfechtung bestand zunächst ein wirksamer Vertrag, sodass der rechtliche Grund erst später weggefallen ist.\n\nKlausurhinweis: Der Streit kann regelmäßig dahinstehen, da die Rechtsfolgen in beiden Fällen identisch sind.",
+      "source": "§§ 142 Abs. 1, 812 Abs. 1 BGB; Repetitorium Hofmann, Skript BGB AT, Lerneinheit 3 (S. 39)"
     },
     {
       "id": "bgb_at_st_11",
       "title": "Verhältnis von Wucher (§ 138 II BGB) und wucherähnlichem Rechtsgeschäft (§ 138 I BGB)",
-      "body": "Problem: Nach welchem Absatz des § 138 BGB sind wucherische Geschäfte zu lösen?\n\n1. Systematik:\n§ 138 II BGB ist grundsätzlich vorrangig, setzt aber subjektiv vorsätzliches Handeln („unter Ausbeutung…“) voraus, das in der Praxis schwer nachweisbar ist.\n\n2. Praxis / Klausurlösung:\n§ 138 II BGB kurz anprüfen und bei fehlendem Nachweis des subjektiven Elements ablehnen; anschließend das wucherähnliche Rechtsgeschäft über § 138 I BGB (Sittenwidrigkeit) lösen."
+      "body": "Problem: Nach welchem Absatz des § 138 BGB sind wucherische Geschäfte zu lösen?\n\n1. Systematik:\n§ 138 II BGB ist grundsätzlich vorrangig, setzt aber subjektiv vorsätzliches Handeln („unter Ausbeutung…“) voraus, das in der Praxis schwer nachweisbar ist.\n\n2. Praxis / Klausurlösung:\n§ 138 II BGB kurz anprüfen und bei fehlendem Nachweis des subjektiven Elements ablehnen; anschließend das wucherähnliche Rechtsgeschäft über § 138 I BGB (Sittenwidrigkeit) lösen.",
+      "source": "§ 138 Abs. 1, Abs. 2 BGB; BGHZ 146, 298; Repetitorium Hofmann, Skript BGB AT, Lerneinheit 4 (S. 42)"
     },
     {
       "id": "bgb_at_st_12",
       "title": "Sich widersprechende AGB („Battle of Forms“)",
-      "body": "Problem: Beide Vertragsparteien verweisen auf ihre jeweiligen AGB, die sich in einzelnen Punkten widersprechen, führen den Vertrag aber dennoch durch. Welche Regelungen gelten?\n\nEinigkeit: §§ 154, 155 BGB (Dissens) greifen nicht, da die Parteien den Vertrag offensichtlich durchführen wollen.\n\n1. Theorie des letzten Wortes (frühere Ansicht):\nEs gelten die zuletzt eingeführten AGB (§ 150 II BGB als neues Angebot, konkludente Annahme durch Lieferung). Gegenargument: Zufallsabhängig und provoziert ständiges „Nachschießen“ eigener AGB.\n\n2. Herrschende Meinung (Kongruenzgeltung / § 306 BGB analog):\nDie sich widersprechenden Klauseln heben sich gegenseitig auf; an ihre Stelle tritt analog § 306 II BGB das dispositive Gesetzesrecht. Im Übrigen bleibt der Vertrag analog § 306 I BGB wirksam.\n\n3. Sonderfall Eigentumsvorbehalt auf Lieferschein:\nAuf dinglicher Ebene (§ 929 S. 1 BGB) kann der Verkäufer einseitig von der unbedingten Übereignung abrücken; nimmt der Käufer die Ware rügelos an, akzeptiert er den Eigentumsvorbehalt konkludent."
+      "body": "Problem: Beide Vertragsparteien verweisen auf ihre jeweiligen AGB, die sich in einzelnen Punkten widersprechen, führen den Vertrag aber dennoch durch. Welche Regelungen gelten?\n\nEinigkeit: §§ 154, 155 BGB (Dissens) greifen nicht, da die Parteien den Vertrag offensichtlich durchführen wollen.\n\n1. Theorie des letzten Wortes (frühere Ansicht):\nEs gelten die zuletzt eingeführten AGB (§ 150 II BGB als neues Angebot, konkludente Annahme durch Lieferung). Gegenargument: Zufallsabhängig und provoziert ständiges „Nachschießen“ eigener AGB.\n\n2. Herrschende Meinung (Kongruenzgeltung / § 306 BGB analog):\nDie sich widersprechenden Klauseln heben sich gegenseitig auf; an ihre Stelle tritt analog § 306 II BGB das dispositive Gesetzesrecht. Im Übrigen bleibt der Vertrag analog § 306 I BGB wirksam.\n\n3. Sonderfall Eigentumsvorbehalt auf Lieferschein:\nAuf dinglicher Ebene (§ 929 S. 1 BGB) kann der Verkäufer einseitig von der unbedingten Übereignung abrücken; nimmt der Käufer die Ware rügelos an, akzeptiert er den Eigentumsvorbehalt konkludent.",
+      "source": "§§ 150 Abs. 2, 305 ff., 306 BGB analog; BGHZ 61, 282; Repetitorium Hofmann, Skript BGB AT, Lerneinheit 4 (S. 47–48)"
     },
     {
       "id": "bgb_at_st_13",
       "title": "Vertragsschluss bei Online-Auktionen (eBay)",
-      "body": "Problem: Wie kommt ein Vertrag auf eBay zustande, und welche Grenzen gelten bei Schnäppchen- oder Abbruchjägern?\n\n1. Rechtsnatur des Einstellens:\nKein Vertragsschluss nach § 156 BGB (kein Zuschlag) und keine bloße invitatio ad offerendum. Nach h.M. verbindliches Angebot ad incertas personas (§ 145 BGB) an den Höchstbietenden bei Auktionsende (a.A.: vorweggenommene Annahme – praktisch kein Unterschied). Die eBay-AGB wirken als Auslegungshilfe (§§ 133, 157 BGB).\n\n2. Extrem niedriger Preis / Schnäppchenjäger & Abbruchjäger:\nEin Verkauf weit unter Wert (z. B. Pkw für 1 €) ist grundsätzlich nicht sittenwidrig (§ 138 BGB) und kein Spiel/Wette (§ 762 BGB). Ausnahme (BGH): Bei gezielter Schädigungsabsicht eines „Abbruchjägers“ kann ausnahmsweise § 242 BGB entgegenstehen.\n\n3. Manipulationen & Account-Missbrauch:\nEigengebote des Verkäufers sind wegen Konfusion unwirksam; Strohmanngebote ggf. nach § 117 BGB nichtig (zudem § 123 BGB & c.i.c.). Einmalige unbefugte Nutzung eines fremden Accounts begründet keine Anscheinsvollmacht; es gilt aber die sekundäre Darlegungslast des Account-Inhabers."
+      "body": "Problem: Wie kommt ein Vertrag auf eBay zustande, und welche Grenzen gelten bei Schnäppchen- oder Abbruchjägern?\n\n1. Rechtsnatur des Einstellens:\nKein Vertragsschluss nach § 156 BGB (kein Zuschlag) und keine bloße invitatio ad offerendum. Nach h.M. verbindliches Angebot ad incertas personas (§ 145 BGB) an den Höchstbietenden bei Auktionsende (a.A.: vorweggenommene Annahme – praktisch kein Unterschied). Die eBay-AGB wirken als Auslegungshilfe (§§ 133, 157 BGB).\n\n2. Extrem niedriger Preis / Schnäppchenjäger & Abbruchjäger:\nEin Verkauf weit unter Wert (z. B. Pkw für 1 €) ist grundsätzlich nicht sittenwidrig (§ 138 BGB) und kein Spiel/Wette (§ 762 BGB). Ausnahme (BGH): Bei gezielter Schädigungsabsicht eines „Abbruchjägers“ kann ausnahmsweise § 242 BGB entgegenstehen.\n\n3. Manipulationen & Account-Missbrauch:\nEigengebote des Verkäufers sind wegen Konfusion unwirksam; Strohmanngebote ggf. nach § 117 BGB nichtig (zudem § 123 BGB & c.i.c.). Einmalige unbefugte Nutzung eines fremden Accounts begründet keine Anscheinsvollmacht; es gilt aber die sekundäre Darlegungslast des Account-Inhabers.",
+      "source": "§§ 145, 156, 242 BGB; BGHZ 149, 129; BGH NJW 2016, 3654; Repetitorium Hofmann, Skript BGB AT, Lerneinheit 4 (S. 48–50)"
     },
     {
       "id": "bgb_at_st_14",
       "title": "Durchschlagen kurzer vertraglicher Verjährungsfristen auf Deliktsansprüche (§§ 823 ff. BGB)",
-      "body": "Problem: Erfasst eine kurze vertragliche Verjährungsfrist auch konkurrierende deliktische Schadensersatzansprüche aus §§ 823 ff. BGB?\n\n1. Miete und Leihe (§§ 548, 606 BGB):\nDurchschlagen wird bejaht, da neben dem vertraglichen Anspruch wegen Beschädigung der Sache praktisch immer ein Deliktsanspruch besteht und die kurze Verjährung sonst leerliefe.\n\n2. Kauf- und Werkvertragsrecht (§§ 438, 634a BGB):\nDurchschlagen wird nach h.M. verneint, da vertraglicher Mängelanspruch und deliktisches Integritätsinteresse unterschiedliche Schutzrichtungen haben."
+      "body": "Problem: Erfasst eine kurze vertragliche Verjährungsfrist auch konkurrierende deliktische Schadensersatzansprüche aus §§ 823 ff. BGB?\n\n1. Miete und Leihe (§§ 548, 606 BGB):\nDurchschlagen wird bejaht, da neben dem vertraglichen Anspruch wegen Beschädigung der Sache praktisch immer ein Deliktsanspruch besteht und die kurze Verjährung sonst leerliefe.\n\n2. Kauf- und Werkvertragsrecht (§§ 438, 634a BGB):\nDurchschlagen wird nach h.M. verneint, da vertraglicher Mängelanspruch und deliktisches Integritätsinteresse unterschiedliche Schutzrichtungen haben.",
+      "source": "§§ 195, 438, 548, 606, 634a, 823 BGB; Repetitorium Hofmann, Skript BGB AT, Lerneinheit 4 (S. 52–53)"
+    }
+  ]
+};
+
+  const SCHULDRECHT_AT_SEED = {
+  "schemata": [
+    {
+      "id": "sr_at_sc_04",
+      "title": "Aufrechnung (§§ 387 ff. BGB)",
+      "body": "I. Einordnung in der Klausur\n  1. Rechtsvernichtende Einwendung (Prüfungspunkt: „Anspruch erloschen“) und Gestaltungsrecht (keine Anspruchsgrundlage!)\n\nII. Aufrechnungslage (§ 387 BGB)\n  1. Gegenseitigkeit der Forderungen: Aufrechnender ist Gläubiger der Aktiv-/Gegenforderung und Schuldner der Passiv-/Hauptforderung\n    a) Gesetzliche Ausnahmen: Beschlagnahme (§ 392 BGB), Abtretung (§ 406 BGB), Abtretungsanzeige (§ 409 BGB), Mietvertragsübergang (§ 566d BGB), Ablösungsrecht (§ 268 II BGB)\n    b) Vertragliche Ausnahme: Konzernverrechnungsklausel (in AGB umstritten)\n  2. Gleichartigkeit der Forderungsgegenstände: Z. B. Geldschulden (Höhe muss nicht deckungsgleich sein, vgl. § 389 BGB „soweit“)\n  3. Durchsetzbarkeit (Wirksamkeit, Fälligkeit und Einredefreiheit) der Aktiv-/Gegenforderung (§ 390 BGB)\n    a) Ausnahme zu § 390 BGB bei Zurückbehaltungsrecht (§ 273/§ 320 BGB), das gerade die Passivforderung sichert\n    b) Ausnahme bei Verjährung: § 215 BGB, wenn Aufrechnungslage vor Verjährungseintritt bestand\n  4. Wirksamkeit und Erfüllbarkeit der Passiv-/Hauptforderung (§ 271 II BGB): Fälligkeit und Einredefreiheit nicht erforderlich\n\nIII. Aufrechnungserklärung (§ 388 BGB)\n  1. Einseitige, empfangsbedürftige Willenserklärung (§ 388 S. 1 BGB; bei Minderjährigen Einwilligung nötig, §§ 107, 111 BGB)\n  2. Bedingungs- und Befristungsfeindlichkeit (§ 388 S. 2 BGB)\n    a) Ausnahme: Prozessuale Hilfs-/Eventualaufrechnung zulässig (bloße innerprozessuale Rechtsbedingung)\n\nIV. Kein Ausschluss der Aufrechnung (Aufrechnungsverbote)\n  1. Vertraglicher Ausschluss: Z. B. Abrede (in AGB Grenze § 309 Nr. 3 BGB), vereinbarter Leistungsort/Leistungszeit (§ 391 II BGB) oder aus Treu und Glauben (§ 242 BGB)\n  2. Gesetzliche Ausschlüsse\n    a) Gegen Forderung aus vorsätzlicher unerlaubter Handlung (§ 393 BGB – Verhinderung sanktionsloser Privatrache)\n    b) Gegen unpfändbare Forderung (§ 394 BGB i.V.m. §§ 850 ff. ZPO; Ausnahme über § 242 BGB bei vorsätzlichem Delikt aus demselben Lebensverhältnis)\n    c) Fehlende Kassenidentität bei öffentlich-rechtlichen Körperschaften (§ 395 BGB)\n\nV. Rechtsfolgen (§ 389 BGB)\n  1. Erlöschen beider Forderungen, soweit sie sich decken, mit ex-tunc-Wirkung auf den Zeitpunkt der erstmaligen Aufrechnungslage (Verzugszinsen entfallen rückwirkend)\n  2. Bei Forderungsmehrheit: Bestimmungsrecht des Aufrechnenden mit Widerspruchsrecht des Gegners (§ 396 I BGB → dann § 366 II BGB)",
+      "source": "§§ 387–396 BGB; Bitter/Linardatos, Skript Schuldrecht AT (6. Aufl. 2025), B. IV. (S. 30–38)"
+    },
+    {
+      "id": "sr_at_sc_14",
+      "title": "Aufwendungsersatz wegen anfänglicher Unmöglichkeit (§ 311a Abs. 2 S. 1 Alt. 2 i.V.m. § 284 BGB)",
+      "body": "I. Wirksames vertragliches Schuldverhältnis\n  1. Wirksamer Vertragsschluss (nicht nichtig wegen § 311a I BGB)\n\nII. Anfängliches Leistungshindernis (§ 275 I–III BGB)\n  1. Ausschluss der Leistungspflicht nach § 275 I BGB oder zulässige Einrede nach § 275 II, III BGB\n  2. Vorliegen des Leistungshindernisses bereits bei Vertragsschluss (maßgeblich: Zeitpunkt des Vertragsschlusses)\n\nIII. Kenntnis oder zu vertretende Unkenntnis des Schuldners (§ 311a II 2 BGB)\n  1. Vermutung der Kenntnis bzw. des Vertretenmüssens der Unkenntnis (Beweislast beim Schuldner)\n  2. Maßstab: § 276 BGB (Vorsatz, Fahrlässigkeit, ggf. Garantieübernahme) und § 278 BGB\n\nIV. Vergebliche Aufwendungen (§ 284 BGB)\n  1. Freiwillige Vermögensopfer im Vertrauen auf den Erhalt der Leistung\n  2. Kausalität: Im Vertrauen auf den Erhalt der Leistung getätigt (nicht vor Vertragsschluss)\n  3. Billigkeitskontrolle: Gläubiger durfte die Aufwendungen billigerweise machen (Verhältnismäßigkeit)\n  4. Vergeblichkeit: Zweck der Aufwendungen wurde infolge der Unmöglichkeit verfehlt (Ausnahme: Zweck wäre auch ohne Pflichtverletzung nicht erreicht worden)\n\nV. Rechtsfolge\n  1. Ersatz der vergeblichen Aufwendungen anstelle (nicht neben!) des Schadensersatzes statt der Leistung\n  2. Berücksichtigung eines Mitverschuldens (§ 254 BGB)",
+      "source": "§§ 311a Abs. 2 S. 1 Alt. 2, 284 BGB; Looschelders, Schuldrecht AT, § 29; Grüneberg, BGB, § 311a & § 284"
+    },
+    {
+      "id": "sr_at_sc_15",
+      "title": "Aufwendungsersatzanspruch (§ 284 BGB)",
+      "body": "I. Voraussetzungen eines Anspruchs auf Schadensersatz statt der Leistung\n  1. Vollständiges Vorliegen der Voraussetzungen der §§ 280 I, III, 281, 282, 283 BGB oder § 311a II BGB\n    a) Schuldverhältnis und Pflichtverletzung bzw. anfängliches Leistungshindernis\n    b) Zusätzliche Voraussetzungen des jeweiligen Tatbestands (z. B. erfolglose Fristsetzung nach § 281 I BGB)\n    c) Vertretenmüssen (§ 280 I 2 bzw. § 311a II 2 BGB)\n\nII. Vergebliche Aufwendungen\n  1. Aufwendungen: Freiwillige Vermögensopfer (Abgrenzung zum unfreiwilligen Schaden)\n  2. Im Vertrauen auf den Erhalt der Leistung gemacht (zeitlich nach Vertragsschluss)\n  3. Billigerweise durfte der Gläubiger sie machen (keine offensichtlich unvernünftigen Luxusaufwendungen)\n  4. Vergeblichkeit infolge der Pflichtverletzung (auch nicht ohnehin fehlgeschlagen, § 284 Hs. 2 BGB)\n\nIII. Rechtsfolge\n  1. Ersatz der Aufwendungen „anstelle“ des Schadensersatzes statt der Leistung (Alternativität; keine Kombination mit § 281/§ 283 BGB)\n  2. Kombination mit Schadensersatz neben der Leistung (§ 280 I) und Rücktritt (§ 325 BGB) bleibt möglich\n  3. Ggf. Kürzung wegen Mitverschuldens (§ 254 BGB) und Vorteilsausgleichung (z. B. Gebrauchsvorteile)",
+      "source": "§ 284 BGB; Looschelders, Schuldrecht AT, § 30; Grüneberg, BGB, § 284"
+    },
+    {
+      "id": "sr_at_sc_10",
+      "title": "Befreiende Schuldübernahme (§§ 414, 415 BGB)",
+      "body": "I. Abgrenzung zu verwandten Rechtsinstituten\n  1. Vertragsübernahme (§ 311 I BGB oder gesetzlich §§ 566, 613a BGB): Übergang des gesamten Schuldverhältnisses i.w.S. (Dreiparteienvertrag)\n  2. Erfüllungsübernahme (§ 329 BGB): Nur Innenverhältnis Schuldner–Übernehmer; kein Anspruch des Gläubigers\n  3. Schuldbeitritt (§ 311 I BGB): Neuer Schuldner tritt neben den Altschuldner (Gesamtschuld, formfrei außer § 492 BGB; Abgrenzung zur Bürgschaft § 765 BGB durch Auslegung – Indiz: eigenes wirtschaftliches Interesse)\n\nII. Zustandekommen der befreienden Schuldübernahme (Verfügungsgeschäft, abstrakt vom Kausalgeschäft)\n  1. Variante 1: Vertrag zwischen Gläubiger und Übernehmer (§ 414 BGB)\n    a) Einigung (§§ 145 ff. BGB); Mitwirkung des Altschuldners nicht erforderlich\n    b) Grundsätzlich formfrei (Ausnahme bei Schutzzweck einer Formvorschrift, z. B. § 311b I BGB)\n  2. Variante 2: Vertrag zwischen Schuldner und Übernehmer (§ 415 BGB)\n    a) Übernahmevertrag zwischen Altschuldner und Übernehmer (h.M.: Verfügungstheorie → Verfügung eines Nichtberechtigten nach § 185 BGB)\n    b) Mitteilung an den Gläubiger (§ 415 I 2 BGB)\n    c) Zustimmung des Gläubigers: Genehmigung (§ 415 I 1, § 184 I BGB – ex tunc) oder Einwilligung (§ 183 BGB); strenge Anforderungen, bloßes Schweigen genügt nicht (Ausnahme: 6-Monats-Fiktion bei Hypothekenschuld, § 416 I 2 BGB)\n    d) Bei Verweigerung oder Fristablauf (§ 415 II BGB): Ex-tunc-Nichtigkeit; im Zweifel Umdeutung in Erfüllungsübernahme (§ 415 III 2 BGB)\n\nIII. Rechtsfolgen\n  1. Befreiender Schuldnerwechsel: Übernehmer tritt in die konkrete Schuld ein; Altschuldner wird frei (Gestaltungsrechte verbleiben beim Altschuldner)\n  2. Einwendungen des Übernehmers\n    a) Aus Verhältnis Gläubiger–Altschuldner: Bleiben erhalten (§ 417 I 1 BGB; keine Einrede der Anfechtbarkeit; keine Aufrechnung mit Forderung des Altschuldners, § 417 I 2 BGB)\n    b) Aus Kausalverhältnis Altschuldner–Übernehmer: Ausgeschlossen (§ 417 II BGB – Abstraktionsprinzip; Ausnahme: Geschäftseinheit § 139 BGB oder Fehleridentität)\n    c) Mängel des Übernahmevertrags selbst: Grundsätzlich beachtlich (Sonderproblem: arglistige Täuschung nach § 123 I vs. II BGB)\n  3. Sicherungsrechte (§ 418 BGB)\n    a) Akzessorische Sicherheiten (Bürgschaft, Pfandrecht) erlöschen (§ 418 I 1 BGB; Hypothek wird Eigentümergrundschuld, § 418 I 2 BGB), außer vorherige Einwilligung des Sicherungsgebers (§ 418 I 3 BGB – Genehmigung genügt nicht)\n    b) Nicht-akzessorische Sicherheiten: § 418 I BGB analog → schuldrechtlicher Freigabeanspruch",
+      "source": "§§ 414–418 BGB; Bitter/Linardatos, Skript Schuldrecht AT (6. Aufl. 2025), E. I.–III. (S. 89–99)"
+    },
+    {
+      "id": "sr_at_sc_16",
+      "title": "Culpa in contrahendo (§§ 280 Abs. 1, 311 Abs. 2, 241 Abs. 2 BGB)",
+      "body": "I. Vorvertragliches Schuldverhältnis (§ 311 II BGB)\n  1. Aufnahme von Vertragsverhandlungen (§ 311 II Nr. 1 BGB)\n  2. Anbahnung eines Vertrages mit Einwirkungsmöglichkeit auf Rechte, Rechtsgüter und Interessen (§ 311 II Nr. 2 BGB – z. B. Betreten eines Geschäftsraums)\n  3. Ähnliche geschäftliche Kontakte (§ 311 II Nr. 3 BGB)\n  4. Ggf. Einbeziehung Dritter\n    a) Als Berechtigter: Vertrag mit Schutzwirkung zugunsten Dritter (z. B. begleitendes Kind im Supermarkt)\n    b) Als Verpflichteter (§ 311 III BGB): Eigenes wirtschaftliches Interesse oder Inanspruchnahme besonderen persönlichen Vertrauens (z. B. Sachwalterhaftung)\n\nII. Pflichtverletzung (§ 241 II BGB)\n  1. Verletzung von Schutz- und Obhutspflichten (z. B. Verkehrssicherungspflicht im Laden)\n  2. Verletzung von Aufklärungs- und Informationspflichten (z. B. Verschweigen wesentlicher Umstände)\n  3. Abbruch von Vertragsverhandlungen ohne triftigen Grund (nur bei sicherer Aussicht auf Vertragsschluss und besonderem Vertrauenstatbestand)\n  4. Herbeiführen eines unwirksamen oder für den anderen Teil nachteiligen Vertrages\n\nIII. Vertretenmüssen (§ 280 I 2, §§ 276, 278 BGB)\n  1. Wird vermutet (§ 280 I 2 BGB); Zurechnung von Erfüllungsgehilfen ohne Exkulpationsmöglichkeit (§ 278 BGB)\n\nIV. Kausaler Schaden (§§ 249 ff. BGB)\n  1. Grundsätzlich Ersatz des negativen Interesses (Vertrauensschaden: Stellung wie ohne Pflichtverletzung, ggf. Vertragsaufhebung nach § 249 I BGB)\n  2. Ggf. Mitverschulden (§ 254 BGB)\n\nV. Kein Vorrang spezieller Regelungen\n  1. Verhältnis zu §§ 434 ff. BGB (Vorrang des Kaufgewährleistungsrechts ab Gefahrübergang bei fahrlässigen Falschangaben über die Beschaffenheit; nicht bei Arglist)\n  2. Verhältnis zu § 123 BGB (c.i.c. nach h.M. neben § 123 BGB anwendbar)",
+      "source": "§§ 280 Abs. 1, 311 Abs. 2, 3, 241 Abs. 2 BGB; Looschelders, Schuldrecht AT, § 8; Grüneberg, BGB, § 311"
+    },
+    {
+      "id": "sr_at_sc_13",
+      "title": "Drittschadensliquidation (DSL)",
+      "body": "I. Grundvoraussetzungen (Dreischritt)\n  1. Anspruchsinhaber hat einen Anspruch (vertraglich oder deliktisch), aber keinen eigenen Schaden\n  2. Dritter hat einen Schaden, aber keinen eigenen (vertraglichen bzw. gleichwertigen) Anspruch\n  3. Zufällige Schadensverlagerung aus Sicht des Schädigers\n    a) Abgrenzung zur typischen Schadensverlagerung (z. B. Stromkabelfälle, normale Verkaufskette Hersteller–Händler–Kunde → keine DSL!)\n    b) Keine Haftungserweiterung für den Schädiger, sondern bloße Schadensverlagerung\n\nII. Anerkannte Fallgruppen der zufälligen Schadensverlagerung\n  1. Mittelbare Stellvertretung und Treuhand (Rechtsträgerschaft für fremde Rechnung): Z. B. Kommission, Spedition, Inkassozession (sowohl vertraglich als auch deliktisch nach § 823 I BGB)\n  2. Obligatorische Gefahrentlastung bei Übereignungspflichten\n    a) Versendungskauf (§ 447 BGB – außerhalb des Verbrauchsgüterkaufs § 475 II BGB; im HGB-Frachtrecht weitgehend verdrängt durch § 421 I 2, 3 HGB, relevant bei privatem Transport & Delikt)\n    b) Vermächtnis, Schenkung und Annahmeverzug des Gläubigers (§ 326 II 1 Alt. 2 BGB – v. a. bei deliktischer Zerstörung vor Übereignung)\n  3. Obhut für fremde Sachen: Vertragsgläubiger gibt fremde Sache (als bloßer Besitzer) in Obhut des Schädigers (z. B. Einlagerung, Reparatur, Charter – ermöglicht Nutzung der günstigeren Vertragshaftung §§ 278, 280 I 2 BGB)\n\nIII. Rechtsfolge\n  1. Schaden des Dritten wird zur Anspruchsgrundlage des Anspruchsinhabers gezogen (Liquidierung des Drittschadens)\n  2. Im Innenverhältnis: Anspruch des Dritten gegen den Anspruchsinhaber auf Abtretung des Ersatzanspruchs (§ 285 BGB analog / Auftrag) oder Herausgabe des erlangten Ersatzbetrags (§ 667 BGB)",
+      "source": "Gewohnheitsrecht / §§ 280, 823, 447 BGB; Bitter/Linardatos, Skript Schuldrecht AT (6. Aufl. 2025), F. III. (S. 119–129)"
+    },
+    {
+      "id": "sr_at_sc_11",
+      "title": "Echter Vertrag zugunsten Dritter (§§ 328 ff. BGB)",
+      "body": "I. Wirksames Deckungsverhältnis zwischen Schuldner (Versprechendem) und Versprechensempfänger\n  1. Kein eigenständiger Vertragstyp, sondern Abrede innerhalb eines Vertrags (Form richtet sich nach Deckungsverhältnis)\n  2. Abgrenzung zum unechten Vertrag zugunsten Dritter (§ 328 II, §§ 329, 330 BGB): Eigener Leistungsanspruch des Dritten gewollt (z. B. Versorgungszweck, Beförderungs-/Behandlungsvertrag; nicht bloße Abkürzung des Leistungswegs)\n  3. Abgrenzung zur Stellvertretung (§§ 164 ff. BGB): Versprechensempfänger handelt im eigenen Namen und bleibt Vertragspartei\n  4. Abgrenzung zum unzulässigen Vertrag zulasten Dritter: Keine unmittelbaren Pflichten des Dritten ohne Zustimmung\n\nII. Valutaverhältnis (Versprechensempfänger – Dritter)\n  1. Enthält den Rechtsgrund für die Begünstigung (z. B. Schenkung, Unterhalt)\n  2. Abstrakt vom Deckungsverhältnis: Mängel im Valutaverhältnis berühren den Anspruch gegen den Schuldner nicht (Rückabwicklung nur zwischen Versprechensempfänger und Drittem nach §§ 812 ff. BGB)\n  3. Besonderheit auf den Todesfall (§ 331 BGB): Nach h.M. verdrängt § 331 BGB den § 2301 BGB im Valutaverhältnis (Heilung nach § 518 II BGB mit Tod möglich)\n\nIII. Rechtsfolgen (Vollzugsverhältnis)\n  1. Originärer Leistungsanspruch des Dritten gegen den Schuldner (§ 328 I BGB) ohne Durchgangserwerb\n  2. Zurückweisungsrecht des Dritten (§ 333 BGB – ex tunc)\n  3. Eigener Anspruch des Versprechensempfängers auf Leistung an den Dritten (§ 335 BGB)\n  4. Leistungsstörungen\n    a) Integritäts- (§§ 280 I, 241 II) und Verzugsschäden (§§ 280 I, II, 286 BGB) kann der Dritte selbst geltend machen\n    b) Vertragsgestaltende Rechte (Rücktritt §§ 323 ff., Schadensersatz statt der Leistung §§ 280 I, III, 281 BGB) stehen nach h.M. grundsätzlich nur dem Versprechensempfänger zu (bei unentziehbarem Recht ggf. Zustimmung des Dritten nötig; Ausnahme: Anfechtung)\n  5. Einwendungen des Schuldners (§ 334 BGB)\n    a) Alle Einwendungen/Einreden aus dem Deckungsverhältnis auch ggü. dem Dritten (dispositiv; z. B. konkludent ausgeschlossen bei Flugbeförderung)\n    b) Keine Einwendungen aus dem Valutaverhältnis; keine Aufrechnung mit Forderungen gegen Versprechensempfänger",
+      "source": "§§ 328–335 BGB; Bitter/Linardatos, Skript Schuldrecht AT (6. Aufl. 2025), F. I. (S. 100–109)"
+    },
+    {
+      "id": "sr_at_sc_17",
+      "title": "Einrede des nicht erfüllten Vertrages (§ 320 Abs. 1 BGB)",
+      "body": "I. Gegenseitiger (synallagmatischer) Vertrag\n  1. Hauptleistungspflichten stehen im Gegenseitigkeitsverhältnis („do ut des“, z. B. Kaufpreis und Übereignung/Übergabe)\n\nII. Bestehen eines wirksamen, fälligen Gegenanspruchs\n  1. Anspruch des Schuldners gegen den Gläubiger aus demselben gegenseitigen Vertrag\n  2. Fälligkeit und Durchsetzbarkeit des Gegenanspruchs (keine eigene Vorleistungspflicht des Schuldners!)\n\nIII. Eigene Vertragstreue des Schuldners\n  1. Schuldner ist selbst zur Bewirkung der eigenen Leistung bereit und imstande\n\nIV. Kein Ausschluss der Einrede\n  1. Keine Vorleistungspflicht des Schuldners (kraft Gesetzes, z. B. § 556b I, § 614, § 641 I BGB, oder Vereinbarung)\n  2. Keine Treuwidrigkeit bei nur geringfügiger Teilleistungsverweigerung (§ 320 II BGB)\n\nV. Rechtsfolgen\n  1. Leistungsverweigerungsrecht (dilatorische Einrede) → Zug-um-Zug-Verurteilung (§ 322 I BGB)\n  2. Keine Abwendung durch Sicherheitsleistung (§ 320 I 3 BGB – Unterschied zu § 273 III BGB!)\n  3. Schließt allein durch ihr Bestehen den Schuldnerverzug aus (auch ohne ausdrückliche Geltendmachung, h.M.)",
+      "source": "§§ 320, 322 BGB; Looschelders, Schuldrecht AT, § 15; Grüneberg, BGB, § 320"
+    },
+    {
+      "id": "sr_at_sc_01",
+      "title": "Erfüllung (§§ 362 ff. BGB)",
+      "body": "I. Bewirken der geschuldeten Leistung (§ 362 I BGB)\n  1. Richtige Leistung: Eintritt des geschuldeten Leistungserfolgs (bei Dienstvertrag genügt Leistungshandlung)\n  2. Richtiger Ort und richtige Zeit: Maßgeblich nur bei Identitätsmerkmal der Leistung; sonst §§ 269–271 BGB\n  3. Zurechenbare Handlung des Schuldners: Keine unverlangte Drittleistung ohne Zutun des Schuldners\n  4. Rechtsnatur der Erfüllung: Nach h.M. (Theorie der realen Leistungsbewirkung) genügt objektiver Leistungserfolg ohne zusätzliche Einigung (Ausnahme: Korrektur über BGB AT bei Irrtum/Minderjährigkeit)\n\nII. Leistung an den richtigen Empfänger\n  1. Grundsatz: Leistung an den Gläubiger (§ 362 I BGB)\n  2. Ausnahme: Leistung an einen Dritten (§§ 362 II, 185 BGB)\n    a) Empfangsermächtigung durch Einwilligung (§ 185 I) oder Genehmigung (§ 185 II) des Gläubigers (auch konkludent aus Umständen)\n    b) Kein Schutz des bloß gutgläubigen Schuldners (Ausnahme: §§ 407 ff. BGB)\n\nIII. Leistung durch einen Dritten (§ 267 BGB)\n  1. Dritter: Leistender erbringt eigene Leistung auf fremde Schuld (kein Vertreter, Erfüllungsgehilfe § 278, Bürge oder Gesamtschuldner)\n  2. Keine höchstpersönliche Leistungspflicht des Schuldners: Regel ist Zulässigkeit (insb. bei Geld); Ausnahme kraft Gesetzes (§§ 613 S. 1, 664 I, 691 I BGB), Vereinbarung oder Wesen der Leistung\n  3. Fremdtilgungswille des Dritten: Maßgeblich ist der objektive Empfängerhorizont des Gläubigers\n  4. Ablehnungsrecht des Gläubigers: Nur bei Widerspruch des Schuldners (§ 267 II BGB; dann kein Annahmeverzug)\n\nIV. Erfüllung bei mehreren gleichartigen Forderungen (§ 366 BGB)\n  1. Tilgungsbestimmung des Schuldners (§ 366 I BGB): Ausdrücklich oder konkludent bei freiwilliger Leistung (anfechtbar nach § 142 I BGB direkt oder analog)\n  2. Gesetzliche Tilgungsreihenfolge (§ 366 II BGB – bei fehlender Bestimmung oder nach Anfechtung)\n    a) Zuerst die fällige Schuld\n    b) Unter mehreren fälligen die für den Gläubiger unsicherere (auch früher verjährende)\n    c) Unter gleich sicheren die dem Schuldner lästigere (z. B. höhere Zinsen)\n    d) Unter gleich lästigen die ältere Schuld\n    e) Bei gleichem Alter verhältnismäßige Tilgung\n\nV. Rechtsfolgen der Erfüllung\n  1. Erlöschen des Schuldverhältnisses i.e.S. (§ 362 I BGB): Einzelne Forderung erlischt; Schuldverhältnis i.w.S. (Schutzpflichten § 241 II) besteht fort\n  2. Beweislastumkehr bei Annahme als Erfüllung (§ 363 BGB): Gläubiger muss Mangelhaftigkeit/Unvollständigkeit beweisen\n  3. Nebenpflichten des Gläubigers: Quittung (§ 368 BGB) und Rückgabe des Schuldscheins (§ 371 BGB)",
+      "source": "§§ 362–371, 267 BGB; Bitter/Linardatos, Skript Schuldrecht AT (6. Aufl. 2025), B. I. (S. 10–20)"
+    },
+    {
+      "id": "sr_at_sc_05",
+      "title": "Erlass, negatives Schuldanerkenntnis (§ 397 BGB), Aufhebungsvertrag, Novation & Konfusion",
+      "body": "I. Erlass (§ 397 I BGB)\n  1. Formfreier Verfügungsvertrag zwischen Gläubiger und Schuldner (kein einseitiger Verzicht; ggf. Zugangsentbehrlichkeit nach § 151 S. 1 BGB)\n  2. Abstrakt vom Kausalgeschäft (z. B. Schenkung/Vergleich; bei Unwirksamkeit Kondiktion nach § 812 I BGB)\n  3. Rechtsfolge: Erlöschen des Schuldverhältnisses i.e.S. (im Zweifel strenge Anforderungen an Verzichtswillen, z. B. bei arbeitsrechtlichen Ausgleichsquittungen)\n\nII. Negatives Schuldanerkenntnis (§ 397 II BGB)\n  1. Formfreier Verfügungsvertrag: Gläubiger erkennt an, dass die konkrete Forderung nicht besteht (konstitutiv oder deklaratorisch)\n  2. Rechtsfolge: Erlöschen der Forderung (bei fehlendem Rechtsgrund kondizierbar, § 812 II BGB)\n\nIII. Aufhebungsvertrag (§ 311 I BGB)\n  1. Vertragliche Aufhebung des Schuldverhältnisses i.w.S. in seiner Gesamtheit\n  2. Grundsätzlich formfrei (Ausnahme: Formbedürftigkeit bei Rückübertragungspflichten wie § 311b I BGB)\n\nIV. Novation (Schuldersetzung) und Konfusion\n  1. Novation: Einheitlicher Vertrag zur Aufhebung des alten und Begründung eines neuen Schuldverhältnisses (h.M.: Leistung an Erfüllungs statt, § 364 I BGB)\n  2. Konfusion: Nachträgliche Vereinigung von Forderung und Schuld in einer Person (z. B. Erbfall § 1922 BGB) → Erlöschen, außer Rechte Dritter (z. B. Pfandrecht, Nießbrauch) erfordern Fortbestand",
+      "source": "§§ 397, 311 Abs. 1, 364 Abs. 1 BGB; Bitter/Linardatos, Skript Schuldrecht AT (6. Aufl. 2025), B. V.–VII. (S. 38–41)"
+    },
+    {
+      "id": "sr_at_sc_06",
+      "title": "Forderungsabtretung (§ 398 BGB) – Prüfungsaufbau",
+      "body": "I. Erwerb der Forderung gegen den Schuldner durch Abtretung (§ 398 BGB)\n  1. Existenz der abzutretenden Forderung: Z. B. Kaufpreisanspruch (§ 433 II BGB) zwischen Zedent und Schuldner (Ausnahme: Scheingeschäft mit Schuldurkunde, § 405 Alt. 1 BGB)\n  2. Wirksamer Abtretungsvertrag zwischen Zedent und Zessionar (§ 398 S. 1 BGB – Verfügungsvertrag, abstrakt vom Kausalgeschäft)\n    a) Angebot und Annahme (§§ 145 ff. BGB; auch in AGB, z. B. verlängerter Eigentumsvorbehalt; grundsätzlich formfrei, Ausnahme z. B. § 1154 BGB)\n    b) Bestimmtheit / Bestimmbarkeit: Insbesondere bei Forderungsmehrheiten, Vorausabtretung künftiger Forderungen und Globalzession (spätestens bei Entstehung bestimmbar)\n    c) Keine Nichtigkeitsgründe\n      aa) Verstoß gegen Verbotsgesetz (§ 134 BGB): Insb. § 203 StGB bei Abtretung von Arzt-/Anwaltshonoraren ohne Einwilligung (anders Bankgeheimnis) oder fehlende RDG-Registrierung bei Inkasso\n      bb) Sittenwidrigkeit (§ 138 BGB) bzw. AGB-Kontrolle (§ 307 BGB): Anfängliche Übersicherung, Knebelung, Verleitung zum Vertragsbruch (Kollision Globalzession / verlängerter EV)\n  3. Berechtigung des Zedenten (Inhaberschaft oder Ermächtigung § 185 BGB)\n    a) Grundsätzlich kein gutgläubiger Forderungserwerb (daher Prioritätsgrundsatz bei Mehrfachabtretung)\n    b) Einzige Ausnahme: Vorlage einer Schuldurkunde (§ 405 Alt. 2 BGB; Ausschluss schon bei einfacher Fahrlässigkeit, § 122 II BGB)\n  4. Übertragbarkeit (keine Abtretungsausschlüsse)\n    a) Inhaltsänderung der Leistung (§ 399 Alt. 1 BGB): Z. B. Freistellungsansprüche (außer an Gläubiger), zweckgebundene/höchstpersönliche Ansprüche, akzessorische Nebenrechte (§ 401 BGB), schutzwürdiges Schuldnerinteresse\n    b) Vertragliches Abtretungsverbot (§ 399 Alt. 2 BGB – pactum de non cedendo)\n      aa) AGB-Grenze für Verbraucherverträge: § 308 Nr. 9 lit. a, b BGB\n      bb) Handelsrechtliche Ausnahme: § 354a I 1 HGB bei Geldforderungen aus beiderseitigem Handelsgeschäft (Wahlrecht des Schuldners nach § 354a I 2 HGB)\n    c) Unpfändbarkeit der Forderung (§ 400 BGB i.V.m. §§ 850 ff. ZPO; teleologische Reduktion bei wirtschaftlich gleichwertiger Gegenleistung)\n    d) Gesetzliche Sonderverbote (z. B. §§ 473 S. 1, 717 S. 1, 613 S. 2, 664 II BGB)\n\nII. Kein Verlust der Forderung\n  1. Nur durch Weiterabtretung durch den Zessionar selbst (zweite Abtretung durch Zedenten geht mangels Berechtigung ins Leere)\n\nIII. Kein Erlöschen der Forderung (insb. Schuldnerschutz)\n  1. Erfüllung an Zessionar (§ 362 I BGB) oder befreiende Leistung/Rechtsgeschäft an Zedenten bzw. Zweitzessionar (§§ 407, 408, 409 BGB)\n  2. Aufrechnung gegenüber Zessionar mit Gegenforderung gegen Zessionar (§ 389 BGB) oder gegen Zedenten (§ 406 BGB)\n\nIV. Durchsetzbarkeit (Erhaltung von Einwendungen & Einreden)\n  1. Alle bei Abtretung dem Rechtsgrund nach angelegten Einwendungen/Einreden (§ 404 BGB; abdingbar außer § 496 I BGB)\n  2. Leistungsverweigerungsrecht bis zur Vorlage der Abtretungsurkunde (§ 410 I 1 BGB; Zurückweisung von Kündigung/Mahnung § 410 I 2 BGB)",
+      "source": "§§ 398–405 BGB; Bitter/Linardatos, Skript Schuldrecht AT (6. Aufl. 2025), C. II.–IV. (S. 43–56)"
+    },
+    {
+      "id": "sr_at_sc_08",
+      "title": "Gesamtschuld (§§ 421–426 BGB) & Schuldnermehrheiten",
+      "body": "I. Abgrenzung der Schuldnermehrheiten\n  1. Teilschuld (§ 420 BGB): Jeder schuldet nur einen Teil (Ausnahmefall; z. B. Sammelbestellung, § 1606 III 1 BGB; Einzelwirkung, aber §§ 351, 441 II BGB gemeinsam)\n  2. Schuld in gemeinschaftlicher Verbundenheit: Alle schulden die Leistung nur gemeinsam (z. B. Gesamthands-/Bruchteilsgemeinschaft; Gesamtwirkung der Tatsachen des § 425 II BGB)\n  3. Gesamtschuld (§§ 421 ff. BGB): Praktischer Regelfall (gesetzlich z. B. §§ 427, 431, 769, 840 I, 1357 I BGB)\n\nII. Voraussetzungen der Gesamtschuld (§ 421 BGB)\n  1. Mehrere Schuldner schulden demselben Gläubiger (Rechtsgrund muss nicht identisch sein)\n  2. Identität des Leistungsinteresses (nicht zwingend identische Gegenstände, z. B. Bauunternehmer & Architekt)\n  3. Jeder Schuldner ist auf die ganze Leistung verpflichtet\n  4. Gläubiger darf die Leistung nur einmal fordern (Abgrenzung zur Schuldkumulation)\n  5. Gleichstufigkeit der Verpflichtungen (ungeschrieben nach h.M.): Keine bloß subsidiäre Haftung (Abgrenzung zur unechten Gesamtschuld, z. B. Bürge/Hauptschuldner mit Legalzession § 774 I BGB)\n\nIII. Wirkungen im Außenverhältnis\n  1. Freie Wahl des Gläubigers (§ 421 S. 1 BGB)\n  2. Gesamtwirkung (§§ 422–424 BGB): Erfüllung und Erfüllungssurrogate (§ 422 I; keine Aufrechnung mit fremder Forderung § 422 II), vereinbarter Gesamterlass (§ 423), Gläubigerverzug (§ 424)\n  3. Einzelwirkung (§ 425 BGB): Alle übrigen Tatsachen (z. B. Verzug, Verschulden, Kündigung i.e.S., Verjährung), sofern sich aus dem Schuldverhältnis nichts anderes ergibt\n\nIV. Wirkungen im Innenverhältnis (Regress, § 426 BGB)\n  1. Eigener Ausgleichsanspruch (§ 426 I 1 BGB)\n    a) Entsteht bereits mit Begründung der Gesamtschuld (vor Zahlung als Mitwirkungs-/Freistellungsanspruch; nach Zahlung als Zahlungsanspruch)\n    b) Ausgleich zu gleichen Teilen, sofern nichts anderes bestimmt (Vertrag, Gesetz z. B. § 840 II/III, § 254 BGB analog)\n    c) Teilschuldnerhaftung der übrigen Schuldner; bei Ausfall eines Schuldners quotaler Ausfallausgleich (§ 426 I 2 BGB)\n    d) Vorteil: Eigene Verjährung, keine Einwendungen aus dem Gläubigerverhältnis\n  2. Gesetzlicher Forderungsübergang (§ 426 II 1 BGB – cessio legis)\n    a) Gläubigerforderung geht in Höhe des Ausgleichsanspruchs auf den leistenden Schuldner über (inkl. akzessorischer Sicherheiten nach §§ 401, 412 BGB; aber Einwendungen aus § 404 BGB bleiben)\n    b) Subrogationsklausel (§ 426 II 2 BGB): Übergang nicht zum Nachteil des Gläubigers (insb. bei Teilbefriedigung in der Insolvenz)",
+      "source": "§§ 420–426 BGB; Bitter/Linardatos, Skript Schuldrecht AT (6. Aufl. 2025), D. I. (S. 73–84)"
+    },
+    {
+      "id": "sr_at_sc_09",
+      "title": "Gläubigermehrheiten (§§ 420, 428, 432 BGB)",
+      "body": "I. Teilgläubigerschaft (§ 420 BGB)\n  1. Voraussetzungen: Faktisch/real teilbare Leistung (ohne Wertminderung zerlegbar, z. B. Geld) und keine besondere gemeinschaftliche Zuordnung\n  2. Rechtsfolgen: Jeder Gläubiger hat ein eigenständiges Forderungsrecht über seinen Anteil (Ausnahme: Rücktritt § 351 und Minderung §§ 441 II, 638 II BGB nur gemeinschaftlich)\n\nII. Gesamtgläubigerschaft (§ 428 BGB – vorrangig vor § 432 BGB zu prüfen!)\n  1. Voraussetzungen: Vertragliche Vereinbarung (z. B. Oder-Konto als modifizierte Gesamtgläubigerschaft) oder gesetzliche Anordnung (z. B. § 2151 III BGB; h.M. auch § 1357 I BGB)\n  2. Rechtsfolgen\n    a) Jeder Gläubiger kann die gesamte Leistung allein fordern; Schuldner darf nach Belieben an einen leisten (§ 428 S. 1 BGB)\n    b) Gesamtwirkung bei Erfüllung (§§ 429 III 1, 422 I 1), Annahmeverzug (§ 429 I) und ggf. Erlass (§§ 429 III, 423)\n    c) Einzelwirkung sonstiger Tatsachen (§§ 429 III 1, 425 II BGB, z. B. Schuldnerverzug)\n    d) Innenausgleich unter den Gläubigern zu gleichen Teilen (§ 430 BGB)\n\nIII. Mitgläubigerschaft (§ 432 BGB – praktischer Regelfall bei unteilbaren Leistungen)\n  1. Voraussetzungen: Unteilbare Leistung (oder teilbare Leistung mit gemeinschaftlicher Empfangszuständigkeit, z. B. Erben-/Bruchteilsgemeinschaft) und keine Gesamtgläubigerschaft\n  2. Rechtsfolgen: Jeder Gläubiger kann allein Leistung verlangen, aber nur an alle gemeinschaftlich; Schuldner wird nur durch Leistung an alle befreit (§ 432 I 1 BGB)",
+      "source": "§§ 420, 428–432 BGB; Bitter/Linardatos, Skript Schuldrecht AT (6. Aufl. 2025), D. II. (S. 85–88)"
+    },
+    {
+      "id": "sr_at_sc_18",
+      "title": "Gläubigerverzug / Annahmeverzug (§§ 293 ff. BGB)",
+      "body": "I. Erfüllbarer Anspruch des Gläubigers\n  1. Schuldner darf leisten (§ 271 II BGB)\n\nII. Leistungsangebot des Schuldners\n  1. Grundsatz: Tatsächliches Angebot (§ 294 BGB) – Leistung wird am rechten Ort, zur rechten Zeit und in rechter Weise angeboten\n  2. Ausnahme 1: Wörtliches Angebot genügt (§ 295 BGB)\n    a) Gläubiger hat zuvor erklärt, die Leistung nicht anzunehmen (§ 295 S. 1 Alt. 1 BGB) oder\n    b) Zur Bewirkung der Leistung ist eine Mitwirkungshandlung des Gläubigers erforderlich, insb. Abholung bei Holschuld (§ 295 S. 1 Alt. 2 BGB)\n  3. Ausnahme 2: Entbehrlichkeit des Angebots (§ 296 BGB)\n    a) Mitwirkungshandlung des Gläubigers ist nach dem Kalender bestimmt (oder kündigungsabhängig berechenbar) und unterbleibt rechtzeitig\n\nIII. Leistungsvermögen des Schuldners (§ 297 BGB)\n  1. Schuldner war im Zeitpunkt des Angebots tatsächlich zur Leistung imstande (keine Unmöglichkeit)\n\nIV. Nichtannahme der Leistung durch den Gläubiger (§ 293 BGB)\n  1. Gläubiger nimmt die angebotene Leistung nicht an (oder bietet die Zug-um-Zug geschuldete Gegenleistung nicht an, § 298 BGB)\n  2. Vertretenmüssen des Gläubigers ist nicht erforderlich!\n  3. Keine bloß vorübergehende Annahmeverhinderung bei unbestimmter Leistungszeit (§ 299 BGB)\n\nV. Rechtsfolgen des Annahmeverzugs\n  1. Haftungserleichterung für den Schuldner: Nur noch Vorsatz und grobe Fahrlässigkeit (§ 300 I BGB)\n  2. Übergang der Leistungsgefahr bei Gattungsschulden (§ 300 II BGB) und der Gegenleistungsgefahr (§ 326 II 1 Alt. 2 BGB)\n  3. Wegfall der Verzinsungspflicht (§ 301 BGB) und Beschränkung auf tatsächlich gezogene Nutzungen (§ 302 BGB)\n  4. Ersatz von Mehraufwendungen für Aufbewahrung/Erhaltung (§ 304 BGB) sowie Recht zur Hinterlegung (§ 372 S. 1 BGB) / Besitzaufgabe (§ 303 BGB)",
+      "source": "§§ 293–304 BGB; Looschelders, Schuldrecht AT, § 36; Grüneberg, BGB, §§ 293 ff."
+    },
+    {
+      "id": "sr_at_sc_19",
+      "title": "Herausgabe des Ersatzes (§ 285 BGB – stellvertretendes Commodum)",
+      "body": "I. Wirksames Schuldverhältnis\n  1. Schuldverhältnis (vertraglich oder gesetzlich; umstritten bei § 985 BGB, h.M. verneint)\n\nII. Leistungsbefreiung des Schuldners nach § 275 I–III BGB\n  1. Unmöglichkeit (§ 275 I) oder berechtigte Einrede (§ 275 II, III BGB) – kein Vertretenmüssen erforderlich!\n\nIII. Erlangung eines Ersatzes oder Ersatzanspruchs durch den Schuldner\n  1. Ersatzgegenstand (z. B. Versicherungssumme, Schadensersatzleistung eines Dritten, Verkaufserlös bei Doppelverkauf – commodum ex negotiatione) oder\n  2. Ersatzanspruch (z. B. Anspruch gegen Schädiger aus § 823 I BGB oder gegen Versicherung)\n\nIV. Kausalität („infolge des Umstands“)\n  1. Derselbe Umstand, der zur Unmöglichkeit geführt hat, muss zum Erwerb des Ersatzes geführt haben (Identität zwischen geschuldetem und ersetztem Gegenstand)\n\nV. Rechtsfolgen\n  1. Anspruch des Gläubigers auf Herausgabe des Erlangten bzw. Abtretung des Ersatzanspruchs (§ 285 I BGB)\n  2. Gegenseitiger Vertrag: Verlangt der Gläubiger das Commodum, bleibt er zur Gegenleistung verpflichtet (§ 326 III 1 BGB; ggf. Minderung bei geringerem Wert, § 326 III 2 BGB)\n  3. Verhältnis zu Schadensersatz statt der Leistung: Schadensersatz mindert sich um den Wert des erlangten Ersatzes (§ 285 II BGB)",
+      "source": "§§ 285, 326 Abs. 3 BGB; Looschelders, Schuldrecht AT, § 31; Grüneberg, BGB, § 285"
+    },
+    {
+      "id": "sr_at_sc_03",
+      "title": "Hinterlegung (§§ 372 ff. BGB) und Prätendentenstreit",
+      "body": "I. Allgemeine Voraussetzungen\n  1. Hinterlegungsfähiger Gegenstand (§ 372 S. 1 BGB): Geld, Wertpapiere, sonstige Urkunden oder Kostbarkeiten (bei anderen beweglichen Sachen: Selbsthilfeverkauf §§ 383, 384 BGB und Hinterlegung des Erlöses)\n  2. Zuständige Hinterlegungsstelle: Amtsgericht nach Landesrecht (z. B. § 1 II HintG BW)\n  3. Hinterlegungsberechtigter: Nur der Schuldner (nicht Dritte i.S.v. § 267 BGB) bei Fälligkeit der Leistung\n\nII. Hinterlegungsgrund (§ 372 BGB)\n  1. Annahmeverzug des Gläubigers (§ 372 S. 1 i.V.m. §§ 293 ff. BGB)\n    a) Erfüllbarer Anspruch des Gläubigers (§§ 271, 275 BGB)\n    b) Ordnungsgemäßes Leistungsangebot: Tatsächlich (§ 294), wörtlich (§ 295) oder entbehrlich (§§ 296, 242 BGB)\n    c) Leistungsvermögen des Schuldners (§ 297 BGB)\n    d) Nichtannahme durch den Gläubiger (§ 293 BGB; oder Nichtanbieten der Gegenleistung, § 298 BGB) – kein Verschulden erforderlich\n  2. Anderer in der Person des Gläubigers liegender Grund (§ 372 S. 2 Alt. 1 BGB): Z. B. Geschäftsunfähigkeit ohne bekannten Vertreter, unbekannter Aufenthalt/Verschollenheit\n  3. Nicht auf Fahrlässigkeit beruhende Ungewissheit über die Person des Gläubigers (§ 372 S. 2 Alt. 2 BGB)\n    a) Ungewissheit bezüglich eines einzigen, bestimmten Anspruchs (nicht verschiedene Anspruchsgrundlagen)\n    b) Fehlende Fahrlässigkeit (§ 276 BGB): Zumutbare Prüfung der Sach- und Rechtslage (strenger bei Rechtsabteilung/Juristen)\n\nIII. Rechtsfolgen der Hinterlegung\n  1. Unwiderrufliche Hinterlegung (§§ 378, 376 II BGB – Rücknahmerecht ausgeschlossen): Sofortiges Erlöschen der Schuld wie bei Erfüllung (Erfüllungssurrogat)\n  2. Widerrufliche Hinterlegung (§§ 379, 376 I BGB): Einrede des Schuldners, den Gläubiger auf die hinterlegte Sache zu verweisen\n\nIV. Herausgabe & Prätendentenstreit\n  1. Öffentlich-rechtlicher Herausgabeanspruch des wahren Gläubigers gegen die Hinterlegungsstelle\n  2. Bei mehreren Prätendenten: Klage des wahren Gläubigers gegen die Scheingläubiger auf Einwilligung in die Auszahlung aus § 812 I 1 Alt. 2 BGB (Eingriffskondiktion; Urteil ersetzt Zustimmung nach § 894 ZPO; § 288 BGB analog bei Verzug)",
+      "source": "§§ 372–386, 812 Abs. 1 S. 1 Alt. 2 BGB; Bitter/Linardatos, Skript Schuldrecht AT (6. Aufl. 2025), B. III. (S. 24–30)"
+    },
+    {
+      "id": "sr_at_sc_02",
+      "title": "Leistung an Erfüllungs statt (§ 364 I BGB) und erfüllungshalber (§ 364 II BGB)",
+      "body": "I. Leistung an Erfüllungs statt (§ 364 I BGB – Erfüllungssurrogat)\n  1. Einigung über abweichende Leistung: Annahme eines anderen Gegenstands anstelle der geschuldeten Leistung (oder Ausübung einer vereinbarten/gesetzlichen Ersetzungsbefugnis, z. B. Inzahlungnahme Altwagen)\n  2. Bewirken der abweichenden Leistung\n  3. Rechtsfolgen\n    a) Sofortiges Erlöschen der ursprünglichen Schuld (§ 364 I BGB)\n    b) Verwendungs-, Verwertungs- und Mängelrisiko trägt der Gläubiger\n    c) Bei Sach-/Rechtsmangel: Kaufrechtliche Gewährleistung analog (§ 365 BGB i.V.m. §§ 437 ff. BGB); kein Rückgriff auf die ursprüngliche Forderung\n\nII. Leistung erfüllungshalber (§ 364 II BGB)\n  1. Einigung über zusätzliche Befriedigungsmöglichkeit: Abweichende Leistung tritt neben die ursprüngliche Schuld (im Zweifel anzunehmen bei Übernahme einer neuen Verbindlichkeit, § 364 II BGB, z. B. Scheck, Wechsel, Forderungsabtretung, h.M. auch Kredit-/ec-Karte)\n  2. Rechtsfolgen\n    a) Ursprüngliche Forderung erlischt noch nicht, sondern ist vorübergehend gestundet\n    b) Gläubiger ist verpflichtet, vorrangig Befriedigung aus dem neuen Gegenstand zu suchen\n    c) Erlöschen erst mit tatsächlicher Befriedigung aus der Verwertung (Verwertungsrisiko beim Schuldner)\n    d) Mehrerlös ist analog § 667 BGB an den Schuldner herauszugeben",
+      "source": "§§ 364, 365 BGB; Bitter/Linardatos, Skript Schuldrecht AT (6. Aufl. 2025), B. II. (S. 21–24)"
+    },
+    {
+      "id": "sr_at_sc_20",
+      "title": "Leistungsverweigerungsrecht gem. § 275 Abs. 2 BGB (Faktische Unmöglichkeit)",
+      "body": "I. Wirksamer Leistungsanspruch\n  1. Schuldverhältnis mit durchsetzbarer Leistungspflicht\n  2. Leistung ist noch objektiv und subjektiv möglich (Abgrenzung zu § 275 I BGB!)\n\nII. Grobes Missverhältnis zwischen Aufwand und Leistungsinteresse (§ 275 II 1 BGB)\n  1. Erforderlicher Leistungsaufwand des Schuldners (Kosten, Zeit, Mühe – z. B. Bergung eines Rings vom Grund des Bodensees)\n  2. Leistungsinteresse des Gläubigers (wirtschaftlicher und ggf. immaterieller Wert der Leistung für den Gläubiger)\n  3. Grobes Missverhältnis unter Beachtung des Inhalts des Schuldverhältnisses und der Gebote von Treu und Glauben (§ 242 BGB)\n    a) Abgrenzung zu § 313 BGB (Störung der Geschäftsgrundlage): § 275 II BGB betrifft den Leistungsaufwand im Verhältnis zum Gläubigerinteresse, nicht die bloße Äquivalenzstörung (Preissteigerung)\n  4. Berücksichtigung des Vertretenmüssens des Schuldners (§ 275 II 2 BGB): Hat der Schuldner das Leistungshindernis zu vertreten, sind höhere Anstrengungen zumutbar\n\nIII. Erhebung der Einrede durch den Schuldner\n  1. § 275 II BGB wirkt anders als § 275 I BGB nicht von Amts wegen, sondern erst durch Geltendmachung (peremptorische Einrede)\n\nIV. Rechtsfolgen\n  1. Ausschluss des Primärleistungsanspruchs\n  2. Wegfall der Gegenleistungspflicht (§ 326 I 1 BGB)\n  3. Ggf. Sekundäransprüche des Gläubigers (Schadensersatz §§ 280 I, III, 283 oder § 311a II; Commodum § 285; Rücktritt § 326 V BGB)",
+      "source": "§ 275 Abs. 2 BGB; Looschelders, Schuldrecht AT, § 21; Grüneberg, BGB, § 275"
+    },
+    {
+      "id": "sr_at_sc_21",
+      "title": "Minderung bei Verbraucherverträgen über digitale Produkte (§§ 327i Nr. 2 Alt. 2, 327n BGB)",
+      "body": "I. Anwendbarkeit (§ 327 BGB)\n  1. Verbrauchervertrag (§ 310 III BGB) über die Bereitstellung digitaler Produkte (digitale Inhalte oder digitale Dienstleistungen)\n  2. Zahlung eines Preises durch den Verbraucher (§ 327 I BGB – bei reiner Datenhingabe nach § 327 III BGB ist Minderung ausgeschlossen!)\n\nII. Produktmangel im maßgeblichen Zeitpunkt (§ 327e BGB)\n  1. Abweichung von subjektiven (§ 327e II), objektiven (§ 327e III) oder Integrationsanforderungen (§ 327e IV) bzw. Rechtsmangel (§ 327g BGB)\n  2. Vorliegen bei Bereitstellung (oder während des Bereitstellungszeitraums bei dauerhafter Bereitstellung, § 327f BGB Aktualisierungspflicht; Beweislastumkehr nach § 327k BGB)\n\nIII. Besondere Voraussetzungen der Vertragsbeendigung (§ 327m I BGB entspr.)\n  1. Erfolglose Nacherfüllung oder deren Ausschluss/Unmöglichkeit (§ 327l II), fehlgeschlagene Nacherfüllung (§ 327m I Nr. 2), erneuter Mangel (§ 327m I Nr. 3), schwerwiegender Mangel (§ 327m I Nr. 4) oder ernsthafte Verweigerung (§ 327m I Nr. 5, 6 BGB)\n  2. Anders als bei der Vertragsbeendigung (§ 327m II BGB) ist die Minderung auch bei unerheblichem Mangel zulässig!\n\nIV. Minderungserklärung (§ 327n I 1 BGB)\n  1. Einseitige, empfangsbedürftige Gestaltungserklärung des Verbrauchers gegenüber dem Unternehmer\n\nV. Rechtsfolgen (§ 327n II–IV BGB)\n  1. Herabsetzung des Preises im Verhältnis des mangelhaften zum mangelfreien Wert (§ 327n II BGB; bei dauerhafter Bereitstellung zeitanteilig für die Mangelzeit, § 327n III BGB)\n  2. Rückerstattung des zu viel gezahlten Betrags innerhalb von 14 Tagen (§ 327n IV i.V.m. § 327o II 2 BGB)",
+      "source": "§§ 327, 327e, 327i Nr. 2 Alt. 2, 327m, 327n BGB; Grüneberg, BGB, §§ 327i, 327n; MüKoBGB/Metzger, § 327n"
+    },
+    {
+      "id": "sr_at_sc_22",
+      "title": "Nacherfüllung bei Verbraucherverträgen über digitale Produkte (§§ 327i Nr. 1, 327l BGB)",
+      "body": "I. Anwendbarkeit (§ 327 BGB)\n  1. Verbrauchervertrag (§ 310 III BGB) über die Bereitstellung digitaler Produkte (digitale Inhalte oder Dienstleistungen)\n  2. Gegen Zahlung eines Preises (§ 327 I BGB) oder Bereitstellung personenbezogener Daten (§ 327 III BGB)\n\nII. Produktmangel (§§ 327e, 327g BGB)\n  1. Verstoß gegen subjektive Anforderungen (§ 327e II BGB), objektive Anforderungen (§ 327e III BGB – inkl. Aktualisierungspflicht § 327f BGB) oder Integrationsanforderungen (§ 327e IV BGB)\n  2. Oder Rechtsmangel (§ 327g BGB)\n  3. Vorliegen im maßgeblichen Zeitpunkt (Bereitstellung bzw. Bereitstellungszeitraum; Beweislastumkehr nach § 327k BGB: 1 Jahr bzw. gesamte Dauer)\n\nIII. Kein Ausschluss der Nacherfüllung (§ 327l II BGB)\n  1. Nicht unmöglich (§ 327l II 1 Alt. 1 BGB)\n  2. Keine unverhältnismäßigen Kosten für den Unternehmer (§ 327l II 1 Alt. 2 BGB – Prüfung von Wert des Produkts und Bedeutung des Mangels)\n\nIV. Rechtsfolgen (§ 327l I, III BGB)\n  1. Anspruch des Verbrauchers auf Herstellung des vertragsgemäßen Zustands (Wahlrecht über die Art der Herstellung liegt beim Unternehmer!)\n  2. Ausführung innerhalb angemessener Frist, unentgeltlich und ohne erhebliche Unannehmlichkeiten für den Verbraucher (§ 327l I 2 BGB)\n  3. Ggf. Verjährung nach § 327j BGB (2 Jahre ab Bereitstellung bzw. Ablauf des Bereitstellungszeitraums)",
+      "source": "§§ 327, 327e, 327i Nr. 1, 327l BGB; Grüneberg, BGB, §§ 327i, 327l; MüKoBGB/Metzger, § 327l"
+    },
+    {
+      "id": "sr_at_sc_23",
+      "title": "Rückgewähranspruch bei Widerrufsrecht (§§ 312g Abs. 1, 355 Abs. 3, 357 BGB)",
+      "body": "I. Wirksamer Verbrauchervertrag\n  1. Unternehmer (§ 14 BGB) und Verbraucher (§ 13 BGB)\n  2. Entgeltliche Leistung des Unternehmers (§ 312 I BGB)\n\nII. Widerrufsrecht (§ 312g I BGB)\n  1. Außerhalb von Geschäftsräumen geschlossener Vertrag (§ 312b BGB) oder Fernabsatzvertrag (§ 312c BGB)\n  2. Kein Ausschlussgrund nach § 312g II BGB (z. B. Kundenspezifikation Nr. 1, verderbliche Ware Nr. 2, entsiegelte Hygieneartikel Nr. 3, Freizeitveranstaltungen mit festem Termin Nr. 9)\n  3. Kein vorzeitiges Erlöschen nach § 356 IV, V BGB (bei Dienstleistungen oder digitalen Inhalten mit ausdrücklicher Zustimmung/Kenntnis)\n\nIII. Wirksame Widerrufserklärung (§ 355 I BGB)\n  1. Eindeutige Erklärung des Entschlusses zum Widerruf gegenüber dem Unternehmer (formfrei, keine Begründung nötig)\n\nIV. Einhaltung der Widerrufsfrist (§ 355 II, § 356 BGB)\n  1. Grundsätzlich 14 Tage ab Vertragsschluss bzw. bei Verbrauchsgüterkauf ab Erhalt der Ware (§ 356 II Nr. 1 lit. a BGB)\n  2. Beginn erst nach ordnungsgemäßer Widerrufsbelehrung (§ 356 III 1 BGB; Erlöschen spätestens nach 12 Monaten und 14 Tagen, § 356 III 2 BGB)\n  3. Rechtzeitige Absendung genügt (§ 355 I 5 BGB)\n\nV. Rechtsfolgen (§ 355 III, § 357 BGB)\n  1. Rückgewähr der empfangenen Leistungen binnen 14 Tagen (§ 357 I BGB; Rückzahlungsmittel wie bei Zahlung, § 357 III BGB)\n  2. Zurückbehaltungsrecht des Unternehmers bis zum Erhalt der Ware oder Nachweis der Absendung (§ 357 IV BGB)\n  3. Rücksendekosten trägt grundsätzlich der Verbraucher bei ordnungsgemäßer Unterrichtung (§ 357 V BGB)\n  4. Wertersatz bei Wertverlust nur bei unnötigem Umgang zur Prüfung der Ware und ordnungsgemäßer Belehrung (§ 357a I BGB)",
+      "source": "§§ 312b, 312c, 312g, 355–357a BGB; Looschelders, Schuldrecht AT, § 42; Grüneberg, BGB, §§ 312g, 355, 357"
+    },
+    {
+      "id": "sr_at_sc_24",
+      "title": "Rücktritt (§ 323 BGB)",
+      "body": "I. Rücktrittserklärung (§ 349 BGB)\n  1. Einseitige, empfangsbedürftige Gestaltungserklärung gegenüber dem Vertragspartner (bedingungsfeindlich)\n\nII. Rücktrittsgrund (§ 323 I BGB)\n  1. Gegenseitiger Vertrag (Synallagma)\n  2. Fällige und durchsetzbare Leistungspflicht (insb. keine Einrede nach § 320 BGB)\n  3. Nichtleistung oder nicht vertragsgemäße Leistung (Schlechtleistung; Vertretenmüssen ist nicht erforderlich!)\n  4. Erfolgloser Ablauf einer angemessenen Frist zur Leistung oder Nacherfüllung (§ 323 I BGB)\n    a) Entbehrlichkeit der Fristsetzung (§ 323 II BGB): Ernsthafte und endgültige Verweigerung (Nr. 1), relatives Fixgeschäft (Nr. 2), besondere Umstände (Nr. 3) bzw. im Kaufrecht § 440 / § 475d BGB\n    b) Bei Verletzung einer Nebenpflicht / Unmöglichkeit: § 324 bzw. § 326 V BGB (Frist entbehrlich)\n\nIII. Kein Ausschluss des Rücktritts\n  1. Bei Teilleistung: Rücktritt vom ganzen Vertrag nur bei fehlendem Interesse an der Teilleistung (§ 323 V 1 BGB)\n  2. Bei Schlechtleistung: Keine Unerheblichkeit der Pflichtverletzung (§ 323 V 2 BGB – i.d.R. Erheblichkeit ab ca. 5 % Mängelbeseitigungskosten)\n  3. Keine alleinige oder weit überwiegende Verantwortlichkeit des Gläubigers und kein Annahmeverzug des Gläubigers (§ 323 VI BGB)\n  4. Keine Unwirksamkeit wegen Verjährung des Nacherfüllungsanspruchs (§§ 218 I, 438 IV 1 BGB)\n\nIV. Rechtsfolgen (§§ 346 ff. BGB)\n  1. Umwandlung des Schuldverhältnisses i.w.S. in ein Rückgewährschuldverhältnis\n  2. Rückgewähr der empfangenen Leistungen und Herausgabe gezogener Nutzungen (§ 346 I BGB) Zug um Zug (§ 348 BGB)\n  3. Wertersatz statt Rückgewähr bei Unmöglichkeit/Verschlechterung (§ 346 II BGB; Ausnahmen nach § 346 III BGB, insb. eigenübliche Sorgfalt Nr. 3)\n  4. Schadensersatz neben dem Rücktritt bleibt möglich (§ 325 BGB)",
+      "source": "§§ 323, 346–349 BGB; Looschelders, Schuldrecht AT, §§ 33, 40; Grüneberg, BGB, §§ 323, 346"
+    },
+    {
+      "id": "sr_at_sc_25",
+      "title": "Schadens- und Aufwendungsersatz bei nachträglicher Unmöglichkeit (§§ 280 Abs. 1, 3, 283 BGB)",
+      "body": "I. Wirksames Schuldverhältnis\n  1. Vertragliches oder gesetzliches Schuldverhältnis\n\nII. Pflichtverletzung: Nachträgliche Leistungsbefreiung nach § 275 I–III BGB\n  1. Ausschluss der Leistungspflicht (§ 275 I) oder berechtigte Einrede (§ 275 II, III BGB)\n  2. Leistungshindernis ist erst nach Vertragsschluss eingetreten (Abgrenzung zu § 311a II BGB!)\n\nIII. Vertretenmüssen des Schuldners (§ 280 I 2 BGB)\n  1. Wird vermutet (Beweislast beim Schuldner)\n  2. Maßstab: § 276 BGB (Vorsatz, Fahrlässigkeit, Garantie/Beschaffungsrisiko) und § 278 BGB (Erfüllungsgehilfen)\n  3. Ggf. Haftungsverschärfung im Schuldnerverzug (§ 287 S. 2 BGB) oder Haftungsmilderung (z. B. §§ 300 I, 521, 599, 690 BGB)\n\nIV. Kausaler Schaden (§§ 249 ff. BGB) bzw. vergebliche Aufwendungen (§ 284 BGB)\n  1. Schadensersatz statt der Leistung (positives Interesse / Erfüllungsschaden)\n  2. Bei gegenseitigen Verträgen: Berechnung nach Differenztheorie (automatischer Wegfall der Gegenleistung nach § 326 I 1 BGB) oder Surrogations-/Austauschtheorie\n  3. Bei Teilunmöglichkeit: Schadensersatz statt der ganzen Leistung nur bei fehlendem Interesse an der Teilleistung (§§ 283 S. 2, 281 I 2 BGB)\n  4. Alternativ: Ersatz vergeblicher Aufwendungen (§ 284 BGB)\n  5. Ggf. Anrechnung eines Mitverschuldens (§ 254 BGB)",
+      "source": "§§ 280 Abs. 1, 3, 283, 275 BGB; Looschelders, Schuldrecht AT, § 28; Grüneberg, BGB, § 283"
+    },
+    {
+      "id": "sr_at_sc_26",
+      "title": "Schadens- und Aufwendungsersatz wegen anfänglicher Unmöglichkeit (§ 311a Abs. 2 BGB)",
+      "body": "I. Wirksames vertragliches Schuldverhältnis\n  1. Vertrag bleibt trotz anfänglicher Unmöglichkeit wirksam (§ 311a I BGB)\n\nII. Anfängliche Leistungsbefreiung des Schuldners (§ 275 I–III BGB)\n  1. Ausschluss der Leistungspflicht nach § 275 I BGB oder Einrede nach § 275 II, III BGB\n  2. Leistungshindernis bestand bereits im Zeitpunkt des Vertragsschlusses (Abgrenzung zu § 283 BGB!)\n\nIII. Kenntnis oder zu vertretende Unkenntnis (§ 311a II 2 BGB)\n  1. Anknüpfungspunkt ist nicht die Herbeiführung der Unmöglichkeit, sondern die fehlende Prüfung der Leistungsfähigkeit bei Vertragsschluss\n  2. Vermutung zulasten des Schuldners (Exkulpation erforderlich); Maßstab: §§ 276, 278 BGB\n\nIV. Rechtsfolge: Schadensersatz statt der Leistung oder Aufwendungsersatz\n  1. Schadensersatz statt der Leistung (positives Interesse, §§ 249 ff. BGB – Stellung wie bei ordnungsgemäßer Erfüllung)\n  2. Oder nach Wahl des Gläubigers Aufwendungsersatz (§ 311a II 1 Alt. 2 i.V.m. § 284 BGB)\n  3. Bei Teilunmöglichkeit: Schadensersatz statt der ganzen Leistung nur bei Interessenwegfall (§ 311a II 3 i.V.m. § 281 I 2, V BGB)\n  4. Ggf. Mitverschulden (§ 254 BGB)",
+      "source": "§ 311a Abs. 2, § 275 BGB; Looschelders, Schuldrecht AT, § 29; Grüneberg, BGB, § 311a"
+    },
+    {
+      "id": "sr_at_sc_27",
+      "title": "Schadensersatz neben der Leistung (§ 280 Abs. 1 BGB)",
+      "body": "I. Schuldverhältnis\n  1. Vertragliches, vorvertragliches (§ 311 II, III BGB) oder gesetzliches Schuldverhältnis\n\nII. Pflichtverletzung (§ 280 I 1 BGB)\n  1. Verletzung einer Leistungspflicht (§ 241 I BGB – z. B. Schlechtleistung, die zu Mangelfolgeschäden führt) oder\n  2. Verletzung einer Rücksichtnahme-/Schutzpflicht (§ 241 II BGB – Integritätsinteresse)\n\nIII. Vertretenmüssen (§ 280 I 2 BGB)\n  1. Vermutung des Vertretenmüssens (Schuldner muss sich exkulpieren)\n  2. Eigenes Verschulden (§ 276 BGB) oder Zurechnung Dritter (§ 278 BGB)\n\nIV. Kausaler Schaden (§§ 249 ff. BGB)\n  1. Abgrenzung zum Schadensersatz statt der Leistung (§§ 280 III, 281–283) und Verzögerungsschaden (§§ 280 II, 286 BGB)\n    a) Zauberformel (Zeitpunkt der letzten möglichen Nacherfüllung): Bleibt der Schaden bestehen, selbst wenn die Leistung im letztmöglichen Zeitpunkt ordnungsgemäß erbracht worden wäre → Schadensersatz neben der Leistung (§ 280 I BGB, z. B. Mangelfolgeschaden, Betriebsausfallschaden bei Schlechtleistung umstr.)\n  2. Haftungsausfüllende Kausalität (Äquivalenz, Adäquanz, Schutzzweck der Norm)\n  3. Art und Umfang des Schadens (§§ 249–253 BGB) sowie Mitverschulden (§ 254 BGB)",
+      "source": "§ 280 Abs. 1, § 241 BGB; Looschelders, Schuldrecht AT, § 24; Grüneberg, BGB, § 280"
+    },
+    {
+      "id": "sr_at_sc_29",
+      "title": "Schadensersatz neben der Leistung bei Verbraucherverträgen über digitale Produkte (§§ 327i Nr. 3, 280 Abs. 1 BGB)",
+      "body": "I. Anwendbarkeit (§ 327 BGB)\n  1. Verbrauchervertrag über digitale Produkte gegen Preis (§ 327 I) oder personenbezogene Daten (§ 327 III BGB)\n\nII. Produktmangel (§§ 327e, 327g BGB)\n  1. Verstoß gegen subjektive, objektive (inkl. Aktualisierungspflicht § 327f BGB) oder Integrationsanforderungen bzw. Rechtsmangel\n  2. Vorliegen im maßgeblichen Zeitpunkt (Beweislastumkehr nach § 327k BGB)\n\nIII. Vertretenmüssen des Unternehmers (§ 280 I 2, §§ 276, 278 BGB)\n  1. Vermutet; Exkulpation durch den Unternehmer erforderlich\n\nIV. Kausaler Schaden neben der Leistung (§§ 249 ff. BGB)\n  1. Integritätsschaden / Mangelfolgeschaden (z. B. durch schadhafte Software zerstörte Daten oder Hardware des Verbrauchers)\n  2. Kein Vorrang der Nacherfüllung (keine Fristsetzung erforderlich)\n  3. Ggf. Mitverschulden des Verbrauchers (§ 254 BGB, z. B. unterlassene Datensicherung)",
+      "source": "§§ 327, 327e, 327i Nr. 3, 280 Abs. 1 BGB; Grüneberg, BGB, § 327i; MüKoBGB/Metzger, § 327i"
+    },
+    {
+      "id": "sr_at_sc_28",
+      "title": "Schadensersatz neben der Leistung – Verzögerungsschaden (§§ 280 Abs. 1, 2, 286 BGB)",
+      "body": "I. Schuldverhältnis\n  1. Wirksames vertragliches oder gesetzliches Schuldverhältnis\n\nII. Pflichtverletzung: Schuldnerverzug (§ 286 BGB)\n  1. Fälliger und durchsetzbarer Anspruch (keine Einreden; bloßes Bestehen von § 320 BGB schließt Verzug aus, § 273 BGB nur bei Erhebung)\n  2. Nichtleistung trotz Möglichkeit (Abgrenzung zur Unmöglichkeit, § 275 BGB)\n  3. Mahnung nach Eintritt der Fälligkeit (§ 286 I 1 BGB – eindeutige Leistungsaufforderung; Klageerhebung/Mahnbescheid stehen gleich, § 286 I 2 BGB)\n    a) Entbehrlichkeit der Mahnung (§ 286 II BGB): Kalenderbestimmung (Nr. 1), berechenbares Ereignis (Nr. 2), ernsthafte und endgültige Erfüllungsverweigerung (Nr. 3), besondere Gründe / „Selbstmahnung“ (Nr. 4)\n    b) 30-Tage-Regel bei Entgeltforderungen (§ 286 III BGB – gegenüber Verbrauchern nur bei besonderem Hinweis auf Rechnung)\n\nIII. Vertretenmüssen der Verzögerung (§ 286 IV BGB)\n  1. Vermutung des Vertretenmüssens (§ 286 IV BGB; Maßstab §§ 276, 278 BGB)\n\nIV. Kausaler Verzögerungsschaden (§§ 249 ff. BGB)\n  1. Schaden gerade infolge der verspäteten Leistung (z. B. Mietwagenkosten, entgangener Gewinn, Rechtsverfolgungskosten nach Verzugseintritt)\n  2. Neben dem Erfüllungsanspruch geltend zu machen; bei Geldschulden zusätzlich Verzugszinsen (§ 288 BGB) und Pauschale im B2B-Verkehr (§ 288 V BGB)",
+      "source": "§§ 280 Abs. 1, 2, 286, 288 BGB; Looschelders, Schuldrecht AT, § 26; Grüneberg, BGB, § 286"
+    },
+    {
+      "id": "sr_at_sc_30",
+      "title": "Schadensersatz statt der Leistung (§§ 280 Abs. 1, 3, 281 BGB)",
+      "body": "I. Schuldverhältnis\n  1. Vertragliches oder gesetzliches Schuldverhältnis\n\nII. Pflichtverletzung (§ 280 I 1, § 281 I 1 BGB)\n  1. Fälliger und durchsetzbarer Leistungsanspruch\n  2. Nichtleistung (trotz Möglichkeit) oder nicht wie geschuldet erbrachte Leistung (Schlechtleistung)\n\nIII. Erfolglose Fristsetzung zur Leistung oder Nacherfüllung (§ 281 I 1 BGB)\n  1. Bestimmung einer angemessenen Frist durch den Gläubiger (bei unangemessen kurzer Frist wird angemessene Frist in Gang gesetzt)\n  2. Entbehrlichkeit der Fristsetzung (§ 281 II BGB): Ernsthafte und endgültige Erfüllungsverweigerung (Alt. 1) oder besondere Umstände nach Interessenabwägung (Alt. 2; im Kaufrecht auch §§ 440, 475d BGB)\n  3. Erfolgloser Ablauf der Frist\n\nIV. Vertretenmüssen (§ 280 I 2, §§ 276, 278 BGB)\n  1. Vermutung des Vertretenmüssens bezogen auf die Pflichtverletzung (bei Schlechtleistung: Mangelhaftigkeit oder Nichtbehebung innerhalb der Frist)\n\nV. Kausaler Schaden statt der Leistung (§§ 249 ff. BGB)\n  1. Positives Interesse (Erfüllungsschaden – z. B. Mehrkosten eines Deckungsgeschäfts, Mangelbeseitigungskosten)\n  2. Bei Teil-/Schlechtleistung: Großer Schadensersatz (statt der ganzen Leistung) nur bei Interessenwegfall (§ 281 I 2) bzw. Erheblichkeit der Pflichtverletzung (§ 281 I 3 BGB)\n  3. Erlöschen des Primärleistungsanspruchs mit Schadensersatzverlangen (§ 281 IV BGB); Rückgewähr bereits erhaltener Leistungen bei großem Schadensersatz (§ 281 V BGB)",
+      "source": "§§ 280 Abs. 1, 3, 281 BGB; Looschelders, Schuldrecht AT, § 27; Grüneberg, BGB, § 281"
+    },
+    {
+      "id": "sr_at_sc_32",
+      "title": "Schadensersatz statt der Leistung bei Verbraucherverträgen über digitale Produkte (§§ 327i Nr. 3, 280 Abs. 1, 3, 281 / § 327m Abs. 3 BGB)",
+      "body": "I. Anwendbarkeit (§ 327 BGB)\n  1. Verbrauchervertrag über digitale Produkte gegen Preis (§ 327 I) oder Daten (§ 327 III BGB)\n\nII. Produktmangel (§§ 327e, 327g BGB)\n  1. Abweichung von subjektiven, objektiven (§ 327f) oder Integrationsanforderungen bzw. Rechtsmangel im maßgeblichen Zeitpunkt (§ 327k BGB Beweislastumkehr)\n\nIII. Besondere Voraussetzungen des § 327m III i.V.m. § 327m I BGB (modifiziert § 281 BGB!)\n  1. Verbraucher hat den Unternehmer zur Nacherfüllung aufgefordert und der Mangel wurde nicht innerhalb angemessener Frist behoben (§ 327m I Nr. 1 – keine starre Fristsetzung nötig!) oder\n  2. Nacherfüllung ist unmöglich/unverhältnismäßig (§ 327l II), fehlgeschlagen (§ 327m I Nr. 2), erneuter Mangel (§ 327m I Nr. 3), schwerwiegender Mangel (§ 327m I Nr. 4) oder Verweigerung (§ 327m I Nr. 5, 6 BGB)\n  3. Bei Schadensersatz statt der ganzen Leistung: Mangel darf nicht unerheblich sein (§ 327m III 2 i.V.m. § 281 I 3 BGB)\n\nIV. Vertretenmüssen des Unternehmers (§ 280 I 2, §§ 276, 278 BGB)\n  1. Wird vermutet (Exkulpation durch den Unternehmer)\n\nV. Kausaler Schaden statt der Leistung (§§ 249 ff. BGB)\n  1. Positives Interesse (z. B. Kosten für ein funktionsfähiges Ersatzprodukt)",
+      "source": "§§ 327i Nr. 3, 327m Abs. 3, 280 Abs. 1, 3, 281 BGB; Grüneberg, BGB, § 327m; MüKoBGB/Metzger, § 327m"
+    },
+    {
+      "id": "sr_at_sc_31",
+      "title": "Schadensersatz statt der Leistung wegen Schutzpflichtverletzung (§§ 280 Abs. 1, 3, 282 BGB)",
+      "body": "I. Schuldverhältnis\n  1. Bestehendes Schuldverhältnis (vertraglich oder gesetzlich)\n\nII. Pflichtverletzung (§ 241 II BGB)\n  1. Verletzung einer nicht leistungsbezogenen Nebenpflicht / Rücksichtnahmepflicht (z. B. Beleidigung, Diebstahl beim Kunden, beharrliche Verletzung von Schutzpflichten)\n\nIII. Unzumutbarkeit der Leistung durch den Schuldner (§ 282 BGB)\n  1. Dem Gläubiger ist die Annahme der Leistung gerade durch diesen Schuldner nach umfassender Interessenabwägung nicht mehr zuzumuten\n  2. Keine Fristsetzung erforderlich (ggf. aber vorherige Abmahnung zur Begründung der Unzumutbarkeit)\n\nIV. Vertretenmüssen (§ 280 I 2, §§ 276, 278 BGB)\n  1. Vermutung des Vertretenmüssens hinsichtlich der Schutzpflichtverletzung\n\nV. Kausaler Schaden statt der Leistung (§§ 249 ff. BGB)\n  1. Positives Interesse (z. B. Mehrkosten einer Ersatzvornahme durch einen anderen Unternehmer)\n  2. Erlöschen des Primärleistungsanspruchs analog § 281 IV BGB mit dem Schadensersatzverlangen",
+      "source": "§§ 280 Abs. 1, 3, 282, 241 Abs. 2 BGB; Looschelders, Schuldrecht AT, § 27; Grüneberg, BGB, § 282"
+    },
+    {
+      "id": "sr_at_sc_07",
+      "title": "Schuldnerschutz bei der Abtretung (§§ 404, 406–410 BGB)",
+      "body": "I. Erhaltung von Einwendungen (§ 404 BGB)\n  1. Erfasst alle rechtshindernden, rechtsvernichtenden Einwendungen und Einreden\n  2. Begründet im Zeitpunkt der Abtretung: Ausreichend, wenn dem Rechtsgrund nach im Schuldverhältnis angelegt (z. B. Mangel bereits vor Entdeckung)\n  3. Abgrenzung zu § 406 BGB: Bei Aufrechnung vor Abtretung ist die Forderung schon vor Abtretung erloschen\n\nII. Aufrechnung nach Abtretung (§ 406 BGB)\n  1. Überwindet ausschließlich die fehlende Gegenseitigkeit; alle übrigen Voraussetzungen der §§ 387 ff. BGB müssen vorliegen\n  2. Aufrechnungslage bestand schon vor Abtretung: Aufrechnung uneingeschränkt zulässig\n  3. Aufrechnungslage entsteht erst nach Abtretung: Zulässig, es sei denn\n    a) Schuldner hatte bei Erwerb der Gegenforderung positive Kenntnis von der Abtretung (§ 406 Alt. 1 BGB; Ausnahme bei Gegenforderung aus bereits bestehendem eigenem Vertragsverhältnis) oder\n    b) Gegenforderung wurde erst nach Kenntnis und später als die abgetretene Forderung fällig (§ 406 Alt. 2 BGB)\n\nIII. Leistung und Rechtsgeschäfte gegenüber dem Zedenten (§ 407 BGB)\n  1. Leistung an den Zedenten oder Rechtsgeschäft über die Forderung (z. B. Erlass, Stundung, Aufrechnung nach Abtretung, Vergleich, Aufhebungsvertrag) nach Abtretung\n  2. Keine positive Kenntnis des Schuldners bei Vornahme der Leistungshandlung / des Rechtsgeschäfts (§ 407 I BGB – fahrlässige Unkenntnis schadet nicht; Beweislast beim Zessionar)\n  3. Wahlrecht des Schuldners: Berufen auf § 407 I BGB (Befreiung; Zessionar hat § 816 II BGB gegen Zedent) oder Verzicht (Zessionar behält Forderung; Schuldner hat § 812 I 1 Alt. 1 BGB gegen Zedent)\n  4. Rechtsstreit nach Abtretung: Rechtskrafterstreckung eines Urteils bei Unkenntnis bei Rechtshängigkeit (§ 407 II BGB)\n\nIV. Mehrfachabtretung (§ 408 BGB) & Abtretungsanzeige (§ 409 BGB)\n  1. Doppelabtretung (§ 408 I BGB): Schutz des § 407 BGB (und § 406 analog) zugunsten des Schuldners bei Leistung/Rechtsgeschäft ggü. dem nichtberechtigten Zweitzessionar (erweitert auf Pfändung/Legalzession in § 408 II BGB)\n  2. Abtretungsanzeige (§ 409 BGB): Zedent zeigt Abtretung an oder stellt Urkunde aus → Schuldner darf befreiend an Scheinzessionar leisten (nach h.M. selbst bei Kenntnis der Unwirksamkeit; Grenze: § 242 BGB / Verbotsgesetz / Abtretungsverbot)",
+      "source": "§§ 404, 406–410 BGB; Bitter/Linardatos, Skript Schuldrecht AT (6. Aufl. 2025), C. VIII. (S. 63–72)"
+    },
+    {
+      "id": "sr_at_sc_33",
+      "title": "Störung der Geschäftsgrundlage (§ 313 BGB)",
+      "body": "I. Anwendbarkeit (Subsidiarität!)\n  1. Keine vorrangige Sonderregelung: Vertragliche Risikoverteilung (Auslegung §§ 133, 157 BGB), Unmöglichkeit (§ 275 BGB), Mängelgewährleistung (§§ 434 ff.), Anfechtung (§§ 119 ff.) oder Kündigung (§ 314 BGB) gehen vor\n\nII. Tatsächliches (reales) Element\n  1. Schwerwiegende Veränderung von Umständen nach Vertragsschluss, die Grundlage des Vertrags geworden sind (§ 313 I BGB – große/kleine Geschäftsgrundlage) oder\n  2. Wesentliche gemeinsame Fehlvorstellungen über bestehende Umstände bei Vertragsschluss (§ 313 II BGB – beiderseitiger Motivirrtum)\n\nIII. Hypothetisches Element\n  1. Parteien hätten den Vertrag bei Kenntnis der Veränderung/Fehlvorstellung nicht oder nicht mit diesem Inhalt geschlossen\n\nIV. Normatives Element\n  1. Festhalten am unveränderten Vertrag ist einem Teil unter Berücksichtigung aller Umstände, insb. der vertraglichen oder gesetzlichen Risikoverteilung, unzumutbar\n\nV. Rechtsfolgen\n  1. Primär: Anspruch auf Vertragsanpassung (§ 313 I BGB – z. B. Preisanpassung)\n  2. Sekundär: Rücktritt (§ 313 III 1 BGB) bzw. bei Dauerschuldverhältnissen Kündigung (§ 313 III 2 BGB), wenn Anpassung nicht möglich oder unzumutbar ist",
+      "source": "§ 313 BGB; Looschelders, Schuldrecht AT, § 37; Grüneberg, BGB, § 313"
+    },
+    {
+      "id": "sr_at_sc_34",
+      "title": "Verantwortlichkeit des Schuldners für Dritte (§ 278 BGB)",
+      "body": "I. Bestehendes Schuldverhältnis (Sonderverbindung)\n  1. Vertragliches, vorvertragliches (§ 311 II BGB) oder bestehendes gesetzliches Schuldverhältnis (nicht bei bloßem deliktischem Erstkontakt → dort nur § 831 BGB!)\n\nII. Gesetzlicher Vertreter oder Erfüllungsgehilfe\n  1. Gesetzlicher Vertreter (§ 278 S. 1 Alt. 1 BGB – z. B. Eltern §§ 1626, 1629 BGB, Betreuer)\n  2. Erfüllungsgehilfe (§ 278 S. 1 Alt. 2 BGB): Wer mit dem Willen des Schuldners bei der Erfüllung einer diesem obliegenden Verbindlichkeit als dessen Hilfsperson tätig wird (Weisungsgebundenheit nicht erforderlich – auch selbstständige Subunternehmer!)\n\nIII. Handeln „in Erfüllung“ der Verbindlichkeit\n  1. Innerer sachlicher Zusammenhang zwischen dem Aufgabenbereich des Gehilfen und der schädigenden Handlung (nicht bloß „bei Gelegenheit“, z. B. Diebstahl durch Handwerker nur bei Bezug zum Auftrag str.)\n\nIV. Verschulden des Gehilfen\n  1. Vorsatz oder Fahrlässigkeit (§ 276 BGB) bezogen auf den Sorgfaltsmaßstab, der den Schuldner selbst trifft\n\nV. Rechtsfolge\n  1. Zurechnung des fremden Verschuldens wie eigenes Verschulden des Schuldners (keine Exkulpationsmöglichkeit!)\n  2. Kein Haftungsausschluss: Haftung für Vorsatz des Gehilfen kann im Voraus abbedungen werden (§ 278 S. 2 BGB – Ausnahme zu § 276 III BGB; in AGB aber Grenzen der §§ 309 Nr. 7, 307 BGB)",
+      "source": "§ 278 BGB; Looschelders, Schuldrecht AT, § 23; Grüneberg, BGB, § 278"
+    },
+    {
+      "id": "sr_at_sc_12",
+      "title": "Vertrag mit Schutzwirkung zugunsten Dritter (VSD)",
+      "body": "I. Wirksames Schuldverhältnis zwischen Schuldner und Gläubiger\n  1. Vertragliches oder vorvertragliches (§ 311 II BGB) Schuldverhältnis\n  2. Rechtsgrundlage: Gewohnheitsrechtlich anerkannt (h.M.: ergänzende Vertragsauslegung §§ 133, 157 BGB / § 328 analog; a.A.: § 242 BGB oder § 311 III 1 BGB – relevant bei Mitverschulden und Haftungsprivilegien)\n\nII. Einbeziehungsvoraussetzungen (strenge Prüfung!)\n  1. Bestimmungsgemäße Leistungsnähe des Dritten: Dritter kommt bestimmungsgemäß mit der Leistung in Berührung und ist den Gefahren ebenso ausgesetzt wie der Gläubiger (nicht bei bloß zufälligem Kontakt, z. B. Krankenhausbesucher)\n  2. Berechtigtes Einbeziehungsinteresse des Gläubigers (Gläubigernähe)\n    a) Klassisch: „Wohl-und-Wehe“-Formel / personenrechtlicher Einschlag (Familie, Arbeits-, Mietverhältnis)\n    b) Neuere Rspr.: Ausdehnung auf besonderes Einbeziehungsinteresse nach Vertragszweck (auch bei gegenläufigen Interessen, z. B. Sachverständigengutachten; im bargeldlosen Zahlungsverkehr vom BGH aufgegeben)\n  3. Erkennbarkeit für den Schuldner: Leistungsnähe und objektiv abgrenzbarer Personenkreis bei Vertragsschluss erkennbar (Kalkulierbarkeit des Haftungsrisikos; fehlt z. B. bei öffentlichem Unternehmensrating)\n  4. Schutzbedürftigkeit des Dritten: Keine eigenen gleichwertigen vertraglichen oder vorvertraglichen Ansprüche gegen Schädiger oder Dritte (deliktische Ansprüche oder parallele VSD-Ansprüche schließen Schutzbedürftigkeit nicht aus; z. B. verneint beim Untermieter wegen § 536a I BGB)\n\nIII. Pflichtverletzung, Vertretenmüssen und Schaden\n  1. Verletzung einer Schutzpflicht (§ 241 II BGB) oder vertraglichen Hauptpflicht (z. B. fehlerhaftes Gutachten)\n  2. Vertretenmüssen (§ 280 I 2 BGB – Beweislastumkehr; Zurechnung von Erfüllungsgehilfen ohne Exkulpation, § 278 BGB)\n  3. Schaden des Dritten (auch reine Vermögensschäden ersatzfähig!)\n\nIV. Rechtsfolge & Einwendungen\n  1. Eigener vertraglicher Schadensersatzanspruch des Dritten aus §§ 280 I, (241 II) BGB i.V.m. VSD (kein Primärleistungsanspruch!)\n  2. Einwendungen & Mitverschulden des Gläubigers (§ 334 BGB analog, § 254 BGB): Nach h.M. anwendbar, sofern nicht stillschweigend abbedungen (z. B. arglistig veranlasstes Gutachten)",
+      "source": "§§ 280 Abs. 1, 241 Abs. 2, 328 BGB analog; Bitter/Linardatos, Skript Schuldrecht AT (6. Aufl. 2025), F. II. (S. 110–119)"
+    },
+    {
+      "id": "sr_at_sc_35",
+      "title": "Voraussetzungen einer Sicherungszession (§ 398 BGB)",
+      "body": "I. Wirksame Sicherungsabrede (Kausalgeschäft, § 311 I BGB)\n  1. Schuldrechtliche Vereinbarung zwischen Sicherungsgeber (Zedent) und Sicherungsnehmer (Zessionar) über den Sicherungszweck, Verwertungsvoraussetzungen und Rückübertragungspflicht bei Wegfall des Sicherungszwecks\n  2. Trennungs- und Abstraktionsprinzip: Wirksamkeit der Abtretung ist grundsätzlich unabhängig von der Sicherungsabrede\n\nII. Wirksame Abtretung der Forderung (§ 398 BGB – Verfügungsgeschäft)\n  1. Einigung über den Forderungsübergang (auch als Vorausabtretung / Globalzession künftiger Forderungen möglich)\n  2. Hinreichende Bestimmtheit bzw. Bestimmbarkeit der abgetretenen Forderungen spätestens bei Entstehung\n  3. Berechtigung des Sicherungsgebers (Prioritätsgrundsatz bei Mehrfachabtretung)\n  4. Übertragbarkeit (keine Ausschlüsse nach §§ 399, 400 BGB; beachte § 354a HGB)\n\nIII. Keine Nichtigkeit der Sicherungsabtretung (§ 138 I BGB, § 307 BGB)\n  1. Keine anfängliche Übersicherung (auffälliges Missverhältnis zwischen realisierbarem Sicherungswert und gesicherter Forderung bereits bei Vertragsschluss)\n  2. Keine Knebelung des Sicherungsgebers\n  3. Keine Verleitung zum Vertragsbruch: Kollision einer Bank-Globalzession mit dem verlängerten Eigentumsvorbehalt eines Warenlieferanten (dingliche Teilverzichtsklausel erforderlich; schuldrechtliche genügt nicht)\n  4. Bei nachträglicher Übersicherung: Ermessensunabhängiger Freigabeanspruch aus der Sicherungsabrede (ab Deckungsgrenze von 110 % realisierbarem Wert / 150 % Schätzwert)\n\nIV. Rechtsfolgen (Sicherungstreuhand)\n  1. Außenverhältnis: Sicherungsnehmer wird voller Rechtsinhaber der Forderung (oft stille Zession mit Einziehungsermächtigung des Sicherungsgebers)\n  2. Innenverhältnis: Treuhänderische Bindung an die Sicherungsabrede; bei Wegfall des Sicherungszwecks Anspruch auf Rückabtretung",
+      "source": "§§ 398, 138 Abs. 1, 307 BGB; Bitter/Linardatos, Skript Schuldrecht AT (6. Aufl. 2025), C. VII. 1.–2. (S. 60–61); BGHZ 137, 212"
+    },
+    {
+      "id": "sr_at_sc_36",
+      "title": "Zurückbehaltungsrecht (§ 273 Abs. 1 BGB)",
+      "body": "I. Gegenseitigkeit der Ansprüche\n  1. Anspruch des Gläubigers gegen den Schuldner und Gegenanspruch des Schuldners gegen denselben Gläubiger\n\nII. Fälliger und durchsetzbarer Gegenanspruch des Schuldners\n  1. Wirksamer, fälliger und einredefreier Gegenanspruch (Ausnahme bei Verjährung: § 215 BGB)\n  2. Ungleichartigkeit nicht zwingend, bei Gleichartigkeit aber regelmäßig Umdeutung in Aufrechnung (§ 387 BGB)\n\nIII. Konnexität („aus demselben rechtlichen Verhältnis“)\n  1. Natürlicher und wirtschaftlicher Zusammenhang zwischen Anspruch und Gegenanspruch, sodass eine getrennte Durchsetzung gegen Treu und Glauben verstieße (weiter als das Synallagma des § 320 BGB!)\n  2. Bei Herausgabeanspruch gegen Verwendungs-/Schadensersatzanspruch: Spezialregelung des § 273 II BGB\n\nIV. Kein Ausschluss des Zurückbehaltungsrechts\n  1. Kein vertraglicher Ausschluss (in AGB Grenze des § 309 Nr. 2 lit. b BGB)\n  2. Kein gesetzlicher Ausschluss (z. B. § 175 BGB, § 393 BGB analog bei vorsätzlicher unerlaubter Handlung)\n  3. Kein Ausschluss aus Natur des Schuldverhältnisses oder Treu und Glauben (§ 242 BGB)\n\nV. Geltendmachung der Einrede & Rechtsfolgen\n  1. Dilatorische Einrede (muss erhoben werden – erst dann Ausschluss des Schuldnerverzugs!)\n  2. Verurteilung zur Leistung Zug um Zug (§ 274 I BGB)\n  3. Abwendungsbefugnis des Gläubigers durch Sicherheitsleistung (§ 273 III BGB – Unterschied zu § 320 BGB!)",
+      "source": "§§ 273, 274 BGB; Looschelders, Schuldrecht AT, § 15; Grüneberg, BGB, § 273"
+    }
+  ],
+  "definitionen": [
+    {
+      "id": "sr_at_def_001",
+      "title": "Abschlussfreiheit (vor § 311 BGB)",
+      "body": "Teil der Vertragsfreiheit (Art. 2 Abs. 1 GG): Die Freiheit jeder Person, selbst zu entscheiden, ob und mit wem sie einen Vertrag abschließt.",
+      "source": "vor § 311 BGB, Art. 2 Abs. 1 GG; Looschelders, Schuldrecht AT, § 3; Grüneberg, BGB, Einf. v. § 145"
+    },
+    {
+      "id": "sr_at_def_002",
+      "title": "Angebot, tatsächliches (§ 294 BGB)",
+      "body": "Die Leistung muss dem Gläubiger so, wie sie zu bewirken ist – also zur rechten Zeit, am rechten Ort und in der geschuldeten Art und Weise – tatsächlich angeboten werden, sodass der Gläubiger nur noch zuzugreifen braucht.",
+      "source": "§ 294 BGB; Bitter/Linardatos, Skript Schuldrecht AT (6. Aufl. 2025), B. III. 2. a) (S. 26); Grüneberg, BGB, § 294"
+    },
+    {
+      "id": "sr_at_def_003",
+      "title": "Angebot, wörtliches (§ 295 BGB)",
+      "body": "Die ausdrückliche oder konkludente Erklärung des leistungsbereiten Schuldners gegenüber dem Gläubiger, zur Leistung bereit zu sein. Es genügt ausnahmsweise, wenn der Gläubiger die Annahme zuvor verweigert hat oder eine Mitwirkungshandlung des Gläubigers (insb. Abholung bei Holschuld) erforderlich ist.",
+      "source": "§ 295 BGB; Bitter/Linardatos, Skript Schuldrecht AT (6. Aufl. 2025), B. III. 2. a) (S. 26); Grüneberg, BGB, § 295"
+    },
+    {
+      "id": "sr_at_def_004",
+      "title": "Äquivalenzinteresse",
+      "body": "Das Interesse des Gläubigers an der ordnungsgemäßen, mangelfreien Erbringung der geschuldeten Hauptleistung (Leistungsinteresse). Es wird durch Erfüllungsansprüche sowie Schadensersatz statt der Leistung geschützt.",
+      "source": "vor § 280 BGB; Looschelders, Schuldrecht AT, § 24; Grüneberg, BGB, § 280"
+    },
+    {
+      "id": "sr_at_def_005",
+      "title": "Aufwendungen (§ 284 BGB)",
+      "body": "Freiwillige Vermögensopfer, die der Gläubiger im Vertrauen auf den Erhalt der Leistung erbringt (im Unterschied zum unfreiwilligen Schaden).",
+      "source": "§ 284 BGB; Looschelders, Schuldrecht AT, § 30; Grüneberg, BGB, § 284"
+    },
+    {
+      "id": "sr_at_def_006",
+      "title": "Auswahlverschulden (§ 278 BGB)",
+      "body": "Eigenes Verschulden des Schuldners bei der Auswahl einer Hilfsperson (relevant im Deliktsrecht bei § 831 BGB; im Rahmen des § 278 BGB kommt es hingegen nicht auf ein Auswahlverschulden an, da fremdes Verschulden des Erfüllungsgehilfen ohne Exkulpationsmöglichkeit zugerechnet wird).",
+      "source": "§§ 278, 831 BGB; Looschelders, Schuldrecht AT, § 23; Grüneberg, BGB, § 278 & § 831"
+    },
+    {
+      "id": "sr_at_def_007",
+      "title": "Außergeschäftsraumvertrag (§ 312b Abs. 1 BGB)",
+      "body": "Vertrag zwischen einem Unternehmer und einem Verbraucher, der bei gleichzeitiger körperlicher Anwesenheit beider Teile an einem Ort geschlossen wird, der kein Geschäftsraum des Unternehmers ist (oder auf einem entsprechenden Angebot des Verbrauchers beruht bzw. unmittelbar nach persönlicher Ansprache außerhalb von Geschäftsräumen oder auf einer Werbefahrt geschlossen wird).",
+      "source": "§ 312b Abs. 1 BGB (Legaldefinition); Grüneberg, BGB, § 312b"
+    },
+    {
+      "id": "sr_at_def_008",
+      "title": "Dasselbe rechtliche Verhältnis (§ 273 Abs. 1 BGB)",
+      "body": "Konnexität: Ein innerlich zusammengehöriges, einheitliches Lebensverhältnis zwischen Anspruch und Gegenanspruch, das es nach Treu und Glauben (§ 242 BGB) als treuwidrig erscheinen ließe, den einen Anspruch ohne Rücksicht auf den anderen durchzusetzen.",
+      "source": "§ 273 Abs. 1 BGB; BGHZ 47, 157; Looschelders, Schuldrecht AT, § 15; Grüneberg, BGB, § 273"
+    },
+    {
+      "id": "sr_at_def_009",
+      "title": "Dauerschuldverhältnis (§ 314 Abs. 1 BGB)",
+      "body": "Ein auf einen längeren Zeitraum angelegtes Schuldverhältnis, aus dem während seiner Laufzeit ständig neue oder fortlaufende Leistungs- und Schutzpflichten entstehen (z. B. Miet-, Dienst-, Arbeits- oder Darlehensvertrag). Beendigung grundsätzlich durch Kündigung (ex nunc), nicht durch Rücktritt.",
+      "source": "§ 314 Abs. 1 BGB; Bitter/Linardatos, Skript Schuldrecht AT (6. Aufl. 2025), A. III. 4. a) (S. 7); Grüneberg, BGB, § 314"
+    },
+    {
+      "id": "sr_at_def_010",
+      "title": "Deckungsverhältnis (§ 328 BGB)",
+      "body": "Das vertragliche Rechtsverhältnis zwischen dem Versprechenden (Schuldner) und dem Versprechensempfänger, aus dem der Versprechende seine Leistungspflicht (die „Deckung“) gegenüber dem Dritten ableitet.",
+      "source": "§ 328 BGB; Bitter/Linardatos, Skript Schuldrecht AT (6. Aufl. 2025), F. I. 2. a) (S. 104); Grüneberg, BGB, Einf. v. § 328"
+    },
+    {
+      "id": "sr_at_def_011",
+      "title": "Digitale Dienstleistungen (§ 327 Abs. 2 BGB)",
+      "body": "Dienstleistungen, die dem Verbraucher die Erstellung, Verarbeitung oder Speicherung von Daten in digitaler Form oder den Zugang zu solchen Daten ermöglichen, oder die gemeinsame Nutzung bzw. sonstige Interaktion mit digital hochgeladenen oder erstellten Daten ermöglichen (§ 327 Abs. 2 S. 2 BGB; z. B. Cloud-Speicher, Streaming-Dienste, soziale Netzwerke).",
+      "source": "§ 327 Abs. 2 S. 2 BGB (Legaldefinition); Grüneberg, BGB, § 327"
+    },
+    {
+      "id": "sr_at_def_012",
+      "title": "Digitale Inhalte (§ 327 Abs. 2 BGB)",
+      "body": "Daten, die in digitaler Form erstellt und bereitgestellt werden (§ 327 Abs. 2 S. 1 BGB; z. B. Computerprogramme, Apps, E-Books, Musik- oder Videodateien).",
+      "source": "§ 327 Abs. 2 S. 1 BGB (Legaldefinition); Grüneberg, BGB, § 327"
+    },
+    {
+      "id": "sr_at_def_013",
+      "title": "Digitale Produkte (§ 327 Abs. 1 BGB)",
+      "body": "Oberbegriff des § 327 Abs. 1 S. 1 BGB für digitale Inhalte und digitale Dienstleistungen.",
+      "source": "§ 327 Abs. 1 S. 1 BGB (Legaldefinition); Grüneberg, BGB, § 327"
+    },
+    {
+      "id": "sr_at_def_014",
+      "title": "Dritter, der eine Leistung bewirkt (§ 267 BGB)",
+      "body": "Jemand, der weder Schuldner noch dessen Vertreter oder Erfüllungsgehilfe (§ 278 BGB) ist und auf eine fremde Schuld eine eigene Leistung mit nach dem objektiven Empfängerhorizont erkennbarem Fremdtilgungswillen erbringt.",
+      "source": "§ 267 BGB; Bitter/Linardatos, Skript Schuldrecht AT (6. Aufl. 2025), B. I. 2. c) (S. 14–16); Grüneberg, BGB, § 267"
+    },
+    {
+      "id": "sr_at_def_015",
+      "title": "Drittschadensliquidation",
+      "body": "Richterrechtlich entwickeltes Institut, bei dem ein Anspruchsinhaber ohne eigenen Schaden ausnahmsweise den Schaden eines Dritten (der keinen eigenen Anspruch hat) aus seiner eigenen Anspruchsgrundlage geltend machen darf, wenn die Schadensverlagerung aus Sicht des Schädigers zufällig ist.",
+      "source": "Gewohnheitsrecht / §§ 280, 823 BGB; Bitter/Linardatos, Skript Schuldrecht AT (6. Aufl. 2025), F. III. (S. 119–122); Grüneberg, BGB, Vorb. v. § 249"
+    },
+    {
+      "id": "sr_at_def_016",
+      "title": "Einziehungsermächtigung (§§ 362, 185 BGB)",
+      "body": "Die (analog § 185 Abs. 1 BGB zulässige) Ermächtigung eines Dritten durch den Gläubiger, eine fremde Forderung im eigenen Namen, aber für fremde Rechnung einzuziehen, ohne dass die Forderungsinhaberschaft auf den Dritten übergeht.",
+      "source": "§§ 362 Abs. 2, 185 Abs. 1 BGB analog; Bitter/Linardatos, Skript Schuldrecht AT (6. Aufl. 2025), C. VI. 2. (S. 58–59); Grüneberg, BGB, § 398"
+    },
+    {
+      "id": "sr_at_def_017",
+      "title": "Entgangener Gewinn (§ 252 BGB)",
+      "body": "Jeder Vermögensvorteil, der im Zeitpunkt des schädigenden Ereignisses noch nicht zum Vermögen des Geschädigten gehörte, ihm aber nach dem gewöhnlichen Lauf der Dinge oder nach den besonderen Umständen mit Wahrscheinlichkeit zugeflossen wäre (§ 252 S. 2 BGB).",
+      "source": "§ 252 S. 2 BGB (Legaldefinition); Looschelders, Schuldrecht AT, § 45; Grüneberg, BGB, § 252"
+    },
+    {
+      "id": "sr_at_def_018",
+      "title": "Erfolgsort",
+      "body": "Der Ort, an dem der geschuldete Leistungserfolg eintritt (im Unterschied zum Leistungsort, an dem der Schuldner die Leistungshandlung vorzunehmen hat; bei der Schickschuld fallen Leistungs- und Erfolgsort auseinander).",
+      "source": "§ 269 BGB; Looschelders, Schuldrecht AT, § 12; Grüneberg, BGB, § 269"
+    },
+    {
+      "id": "sr_at_def_019",
+      "title": "Erfüllbarkeit (§ 271 BGB)",
+      "body": "Der Zeitpunkt, ab dem der Schuldner die geschuldete Leistung bewirken darf und der Gläubiger sie annehmen muss (im Zweifel sofort, § 271 Abs. 1, Abs. 2 BGB).",
+      "source": "§ 271 Abs. 1, 2 BGB; Looschelders, Schuldrecht AT, § 12; Grüneberg, BGB, § 271"
+    },
+    {
+      "id": "sr_at_def_020",
+      "title": "Erfüllung (§ 362 Abs. 1 BGB)",
+      "body": "Das Bewirken der geschuldeten Leistung an den Gläubiger (Eintritt des geschuldeten Leistungserfolgs) mit der Rechtsfolge des Erlöschens des Schuldverhältnisses im engeren Sinne.",
+      "source": "§ 362 Abs. 1 BGB; Bitter/Linardatos, Skript Schuldrecht AT (6. Aufl. 2025), B. I. 2. a) (S. 10–11); Grüneberg, BGB, § 362"
+    },
+    {
+      "id": "sr_at_def_021",
+      "title": "Erfüllungsgehilfe (§ 278 BGB)",
+      "body": "Wer nach den tatsächlichen Gegebenheiten des Falles mit dem Willen des Schuldners bei der Erfüllung einer diesem obliegenden Verbindlichkeit als dessen Hilfsperson tätig wird (Weisungsgebundenheit ist nicht erforderlich).",
+      "source": "§ 278 S. 1 Alt. 2 BGB; BGHZ 13, 111; Looschelders, Schuldrecht AT, § 23; Grüneberg, BGB, § 278"
+    },
+    {
+      "id": "sr_at_def_022",
+      "title": "Erfüllungsinteresse (vor § 249 BGB)",
+      "body": "Synonym für das positive Interesse: Der Gläubiger ist wirtschaftlich so zu stellen, wie er stünde, wenn der Schuldner den Vertrag ordnungsgemäß erfüllt hätte.",
+      "source": "vor § 249 BGB; Looschelders, Schuldrecht AT, § 45; Grüneberg, BGB, Vorb. v. § 249"
+    },
+    {
+      "id": "sr_at_def_023",
+      "title": "Ersetzungsbefugnis (vor § 362 BGB)",
+      "body": "Die vertraglich vereinbarte oder gesetzlich vorgesehene (z. B. §§ 251 Abs. 2, 2170 BGB) einseitige Befugnis des Schuldners (facultas alternativa), eine allein geschuldete Leistung durch Erbringung einer anderen Leistung an Erfüllungs statt zu ersetzen (z. B. Inzahlungnahme eines Altwagens).",
+      "source": "vor § 362, § 364 Abs. 1 BGB; Bitter/Linardatos, Skript Schuldrecht AT (6. Aufl. 2025), B. II. 1. (S. 22); Grüneberg, BGB, § 262"
+    },
+    {
+      "id": "sr_at_def_024",
+      "title": "Fahrlässigkeit, einfache (§ 276 Abs. 2 BGB)",
+      "body": "Außerachtlassung der im Verkehr erforderlichen Sorgfalt (§ 276 Abs. 2 BGB) bei objektiver Vorhersehbarkeit und Vermeidbarkeit des pflichtwidrigen Erfolgs.",
+      "source": "§ 276 Abs. 2 BGB (Legaldefinition); Looschelders, Schuldrecht AT, § 23; Grüneberg, BGB, § 276"
+    },
+    {
+      "id": "sr_at_def_025",
+      "title": "Fahrlässigkeit, grobe (§ 277 BGB)",
+      "body": "Eine besonders schwere, auch subjektiv unentschuldbare Verletzung der im Verkehr erforderlichen Sorgfalt, bei der schon einfachste, ganz naheliegende Überlegungen nicht angestellt werden und das unbeachtet bleibt, was im gegebenen Fall jedem einleuchten musste.",
+      "source": "§ 277 BGB; BGHZ 10, 14; Looschelders, Schuldrecht AT, § 23; Grüneberg, BGB, § 277"
+    },
+    {
+      "id": "sr_at_def_026",
+      "title": "Fälligkeit (§ 271 BGB)",
+      "body": "Der Zeitpunkt, ab dem der Gläubiger die geschuldete Leistung vom Schuldner verlangen (und gerichtlich durchsetzen) darf (im Zweifel sofort, § 271 Abs. 1 BGB).",
+      "source": "§ 271 Abs. 1 BGB; Looschelders, Schuldrecht AT, § 12; Grüneberg, BGB, § 271"
+    },
+    {
+      "id": "sr_at_def_027",
+      "title": "Fehlen der Geschäftsgrundlage (§ 313 Abs. 2 BGB)",
+      "body": "Fall der Störung der Geschäftsgrundlage, bei dem wesentliche gemeinsame Vorstellungen beider Parteien über Umstände, die zur Grundlage des Vertrags geworden sind, bereits bei Vertragsschluss objektiv falsch waren (beiderseitiger Motivirrtum).",
+      "source": "§ 313 Abs. 2 BGB; Looschelders, Schuldrecht AT, § 37; Grüneberg, BGB, § 313"
+    },
+    {
+      "id": "sr_at_def_028",
+      "title": "Fernabsatzvertrag (§ 312c Abs. 1 BGB)",
+      "body": "Vertrag zwischen einem Unternehmer und einem Verbraucher, bei dem für die Vertragsverhandlungen und den Vertragsschluss ausschließlich Fernkommunikationsmittel (z. B. Internet, Telefon, E-Mail, Brief) verwendet werden und der Vertrag im Rahmen eines für den Fernabsatz organisierten Vertriebs- oder Dienstleistungssystems geschlossen wird.",
+      "source": "§ 312c Abs. 1 BGB (Legaldefinition); Grüneberg, BGB, § 312c"
+    },
+    {
+      "id": "sr_at_def_029",
+      "title": "Fixgeschäft, absolutes (§ 275 Abs. 1 BGB)",
+      "body": "Rechtsgeschäft, bei dem die Einhaltung der vereinbarten Leistungszeit für den Gläubiger so wesentlich ist, dass eine verspätete Leistung ihren Sinn völlig verliert und nicht mehr als Erfüllung angesehen werden kann (die Leistungszeit ist Identitätsmerkmal → bei Fristablauf tritt Unmöglichkeit nach § 275 Abs. 1 BGB ein).",
+      "source": "§ 275 Abs. 1 BGB; Looschelders, Schuldrecht AT, § 21; Grüneberg, BGB, § 275"
+    },
+    {
+      "id": "sr_at_def_030",
+      "title": "Fixgeschäft, relatives (§ 323 Abs. 2 Nr. 2 BGB)",
+      "body": "Rechtsgeschäft, bei dem die Leistung zwar nach Ablauf des vereinbarten Termins noch nachholbar ist, der Vertrag aber nach dem Parteiwillen mit der Einhaltung der Leistungszeit „stehen und fallen“ soll (Fristsetzung für Rücktritt nach § 323 Abs. 2 Nr. 2 BGB bzw. Schadensersatz entbehrlich).",
+      "source": "§ 323 Abs. 2 Nr. 2 BGB; Looschelders, Schuldrecht AT, § 33; Grüneberg, BGB, § 323"
+    },
+    {
+      "id": "sr_at_def_031",
+      "title": "Forderung (§ 387 BGB)",
+      "body": "Das schuldrechtliche Recht des Gläubigers, aufgrund eines Schuldverhältnisses vom Schuldner eine bestimmte Leistung (Tun oder Unterlassen) zu verlangen (§ 241 Abs. 1, § 194 Abs. 1 BGB).",
+      "source": "§§ 387, 241 Abs. 1, 194 Abs. 1 BGB; Bitter/Linardatos, Skript Schuldrecht AT (6. Aufl. 2025), A. III. 3. & B. IV. (S. 6, 31)"
+    },
+    {
+      "id": "sr_at_def_032",
+      "title": "Formfreiheit (vor § 241 BGB)",
+      "body": "Grundsatz des deutschen Zivilrechts, wonach Rechtsgeschäfte und Verträge grundsätzlich formlos – also auch mündlich oder konkludent – wirksam abgeschlossen werden können, sofern kein gesetzlicher oder vereinbarter Formzwang besteht.",
+      "source": "vor § 241, § 125 BGB; Repetitorium Hofmann, Skript BGB AT, Lerneinheit 4 (S. 42); Grüneberg, BGB, § 125"
+    },
+    {
+      "id": "sr_at_def_033",
+      "title": "Formzwang (vor § 241 BGB)",
+      "body": "Ausnahme vom Grundsatz der Formfreiheit: Gesetzliche (z. B. §§ 311b, 518, 766 BGB) oder rechtsgeschäftliche Anordnung einer bestimmten Form (Schriftform, Textform, notarielle Beurkundung etc.) zu Beweis-, Warn- oder Beratungszwecken; ein Verstoß führt grundsätzlich zur Nichtigkeit (§ 125 BGB).",
+      "source": "vor § 241, §§ 125–129 BGB; Repetitorium Hofmann, Skript BGB AT, Lerneinheit 4 (S. 42–43); Grüneberg, BGB, § 125"
+    },
+    {
+      "id": "sr_at_def_034",
+      "title": "Fristsetzung (§§ 281 Abs. 1, 323 Abs. 1 BGB)",
+      "body": "Die eindeutige und bestimmte Aufforderung des Gläubigers an den Schuldner, die fällige Leistung innerhalb eines bestimmten oder bestimmbaren Zeitraums zu erbringen (bzw. nachzuerfüllen). Eine zu kurz bemessene Frist setzt nach h.M. eine objektiv angemessene Frist in Gang.",
+      "source": "§§ 281 Abs. 1, 323 Abs. 1 BGB; BGH NJW 2009, 3153; Looschelders, Schuldrecht AT, § 27; Grüneberg, BGB, § 281"
+    },
+    {
+      "id": "sr_at_def_035",
+      "title": "Garantie (§ 276 Abs. 1 BGB)",
+      "body": "Die ausdrückliche oder konkludente Erklärung des Schuldners, für das Vorhandensein einer bestimmten Eigenschaft oder den Eintritt eines bestimmten Erfolgs verschuldensunabhängig einstehen zu wollen.",
+      "source": "§ 276 Abs. 1 S. 1 BGB; Looschelders, Schuldrecht AT, § 23; Grüneberg, BGB, § 276"
+    },
+    {
+      "id": "sr_at_def_036",
+      "title": "Gattung (§ 243 Abs. 1 BGB)",
+      "body": "Eine durch gemeinsame objektive Merkmale (Art, Sorte, Qualität, Maß, Zahl oder Gewicht) bestimmte Mehrheit von Sachen.",
+      "source": "§ 243 Abs. 1 BGB; Looschelders, Schuldrecht AT, § 13; Grüneberg, BGB, § 243"
+    },
+    {
+      "id": "sr_at_def_037",
+      "title": "Gattungsschuld (§ 243 Abs. 1 BGB)",
+      "body": "Ein Schuldverhältnis, bei dem der geschuldete Leistungsgegenstand nicht individuell, sondern nur nach allgemeinen Gattungsmerkmalen bestimmt ist. Der Schuldner hat eine Sache von mittlerer Art und Güte zu leisten (§ 243 Abs. 1 BGB).",
+      "source": "§ 243 Abs. 1 BGB; Looschelders, Schuldrecht AT, § 13; Grüneberg, BGB, § 243"
+    },
+    {
+      "id": "sr_at_def_038",
+      "title": "Gefälligkeit",
+      "body": "Eine rein gesellschaftliche, unentgeltliche Zusage oder Handlung ohne jeden Rechtsbindungswillen, aus der weder primäre Leistungspflichten (§ 241 Abs. 1 BGB) noch vertragliche Schutzpflichten (§ 241 Abs. 2 BGB) entstehen (z. B. Einladung zum Abendessen).",
+      "source": "vor § 241 BGB; Bitter/Linardatos, Skript Schuldrecht AT (6. Aufl. 2025), A. III. 2. (S. 5); Grüneberg, BGB, Einl. v. § 241"
+    },
+    {
+      "id": "sr_at_def_039",
+      "title": "Gefälligkeitsverhältnis (vor § 241 BGB)",
+      "body": "Ein unentgeltliches Verhältnis mit rechtsgeschäftsähnlichem Charakter ohne primäre Leistungspflicht (§ 241 Abs. 1 BGB), aus dem jedoch wegen der Bedeutung der Angelegenheit oder anvertrauter Werte vertragliche Rücksichtnahme- und Schutzpflichten (§ 241 Abs. 2 i.V.m. § 311 Abs. 2 Nr. 3 BGB) entstehen.",
+      "source": "vor § 241, §§ 241 Abs. 2, 311 Abs. 2 Nr. 3 BGB; Bitter/Linardatos, Skript Schuldrecht AT (6. Aufl. 2025), A. III. 2. (S. 5); Grüneberg, BGB, Einl. v. § 241"
+    },
+    {
+      "id": "sr_at_def_040",
+      "title": "Gefälligkeitsvertrag (vor § 241 BGB)",
+      "body": "Ein echter unentgeltlicher Vertrag mit vollem Rechtsbindungswillen, der sowohl primäre Leistungspflichten (§ 241 Abs. 1 BGB) als auch Schutzpflichten (§ 241 Abs. 2 BGB) begründet (z. B. Auftrag § 662, Leihe § 598, Schenkung § 516, unentgeltliche Verwahrung § 690 BGB).",
+      "source": "vor § 241, §§ 516, 598, 662, 690 BGB; Looschelders, Schuldrecht AT, § 5; Grüneberg, BGB, Einl. v. § 241"
+    },
+    {
+      "id": "sr_at_def_041",
+      "title": "Gegenseitiger Vertrag (§ 320 Abs. 1 BGB)",
+      "body": "Ein zweiseitig verpflichtender Vertrag, bei dem die Hauptleistungspflichten beider Parteien im Gegenseitigkeitsverhältnis (Synallagma) stehen, d. h. jede Partei leistet gerade deshalb, um die Gegenleistung zu erhalten („do ut des“).",
+      "source": "§§ 320 Abs. 1, 322 BGB; Bitter/Linardatos, Skript Schuldrecht AT (6. Aufl. 2025), A. III. 1. (S. 4); Looschelders, Schuldrecht AT, § 15"
+    },
+    {
+      "id": "sr_at_def_042",
+      "title": "Geldschuld",
+      "body": "Eine auf Verschaffung von Geld (Wertverschaffungsschuld) gerichtete Verbindlichkeit, die weder Stück- noch echte Gattungsschuld ist. Sie ist im Zweifel qualifizierte Schickschuld (§ 270 Abs. 1, Abs. 4 BGB); für sie gilt der Grundsatz „Geld hat man zu haben“ (keine Unmöglichkeit wegen Zahlungsunfähigkeit).",
+      "source": "§§ 244, 245, 270 BGB; Looschelders, Schuldrecht AT, § 13; Grüneberg, BGB, § 245 & § 270"
+    },
+    {
+      "id": "sr_at_def_043",
+      "title": "Geschäftsgrundlage, objektive (§ 313 BGB)",
+      "body": "Die Gesamtheit der Umstände und allgemeinen Verhältnisse (z. B. wirtschaftliche, politische oder rechtliche Rahmenbedingungen), deren Fortbestand objektiv erforderlich ist, damit der Vertrag nach dem Sinn und Zweck beider Parteien noch als sinnvolle Regelung bestehen kann.",
+      "source": "§ 313 Abs. 1 BGB; Looschelders, Schuldrecht AT, § 37; Grüneberg, BGB, § 313"
+    },
+    {
+      "id": "sr_at_def_044",
+      "title": "Geschäftsgrundlage, subjektive (§ 313 BGB)",
+      "body": "Die nicht zum Vertragsinhalt erhobenen, aber bei Vertragsschluss zutage getretenen gemeinsamen Vorstellungen beider Parteien (oder die dem anderen Teil erkennbaren und von ihm nicht beanstandeten Vorstellungen einer Partei) über das Vorhandensein oder den künftigen Eintritt bestimmter Umstände, auf denen der Geschäftswille aufbaut.",
+      "source": "§ 313 Abs. 1, 2 BGB; BGHZ 128, 320; Looschelders, Schuldrecht AT, § 37; Grüneberg, BGB, § 313"
+    },
+    {
+      "id": "sr_at_def_045",
+      "title": "Geschäftsgrundlage, Wegfall der (§ 313 Abs. 1 BGB)",
+      "body": "Nachträgliche, schwerwiegende Veränderung der Umstände, die zur Grundlage des Vertrags geworden sind, sodass die Parteien den Vertrag bei Kenntnis nicht oder anders geschlossen hätten und das Festhalten am unveränderten Vertrag unzumutbar ist.",
+      "source": "§ 313 Abs. 1 BGB; Looschelders, Schuldrecht AT, § 37; Grüneberg, BGB, § 313"
+    },
+    {
+      "id": "sr_at_def_046",
+      "title": "Globalzession (§ 398 BGB)",
+      "body": "Die Abtretung einer Vielzahl bestehender und/oder künftiger Forderungen (meist zur Kreditsicherung gegenüber einer Bank). Sie ist wirksam, sofern die erfassten Forderungen spätestens bei ihrer Entstehung hinreichend bestimmbar sind und kein Verstoß gegen § 138 BGB (z. B. anfängliche Übersicherung, Verleitung zum Vertragsbruch) vorliegt.",
+      "source": "§ 398 BGB; Bitter/Linardatos, Skript Schuldrecht AT (6. Aufl. 2025), C. VII. 2. (S. 60–61); Grüneberg, BGB, § 398"
+    },
+    {
+      "id": "sr_at_def_047",
+      "title": "Hauptleistungspflicht (vor § 241 BGB)",
+      "body": "Diejenigen Leistungspflichten (§ 241 Abs. 1 BGB), die das jeweilige Schuldverhältnis wesentlich prägen und seinen Vertragstyp bestimmen (z. B. beim Kaufvertrag Übereignung/Übergabe der Kaufsache und Kaufpreiszahlung).",
+      "source": "vor § 241, § 241 Abs. 1 BGB; Looschelders, Schuldrecht AT, § 1; Grüneberg, BGB, § 241"
+    },
+    {
+      "id": "sr_at_def_048",
+      "title": "Im Verkehr erforderliche Sorgfalt (§ 276 Abs. 2 BGB)",
+      "body": "Ein objektiv-abstrakter Sorgfaltsmaßstab, der sich danach bestimmt, welches Maß an Umsicht und Sorgfalt nach dem Urteil besonnener und gewissenhafter Angehöriger des jeweiligen Verkehrskreises in der konkreten Situation erforderlich ist.",
+      "source": "§ 276 Abs. 2 BGB; Looschelders, Schuldrecht AT, § 23; Grüneberg, BGB, § 276"
+    },
+    {
+      "id": "sr_at_def_049",
+      "title": "Inhaltsfreiheit (vor § 241 BGB)",
+      "body": "Teil der Vertragsfreiheit (Gestaltungsfreiheit): Die Freiheit der Parteien, den Inhalt ihrer vertraglichen Rechte und Pflichten innerhalb der gesetzlichen Grenzen (z. B. §§ 134, 138, 307 ff. BGB) frei zu gestalten.",
+      "source": "vor § 241, § 311 Abs. 1 BGB, Art. 2 Abs. 1 GG; Looschelders, Schuldrecht AT, § 3; Grüneberg, BGB, § 311"
+    },
+    {
+      "id": "sr_at_def_050",
+      "title": "Integritätsinteresse (§ 241 Abs. 2 BGB)",
+      "body": "Das Interesse des Gläubigers daran, dass seine bereits bestehenden Rechte, Rechtsgüter und sonstigen Interessen im Rahmen des Schuldverhältnisses nicht durch den Schuldner beeinträchtigt oder geschädigt werden.",
+      "source": "§ 241 Abs. 2 BGB; Looschelders, Schuldrecht AT, § 1 & § 24; Grüneberg, BGB, § 241"
+    },
+    {
+      "id": "sr_at_def_051",
+      "title": "Konfusion (vor § 241 BGB)",
+      "body": "Das nachträgliche Zusammenfallen von Forderung und Schuld (Gläubiger- und Schuldnerstellung) in derselben Person (z. B. durch Erbfall, § 1922 BGB), das grundsätzlich zum Erlöschen der Forderung führt, sofern nicht Rechte Dritter (z. B. Pfandrecht, Nießbrauch) ihren Fortbestand erfordern.",
+      "source": "vor § 241 BGB; Bitter/Linardatos, Skript Schuldrecht AT (6. Aufl. 2025), B. VII. (S. 41); Grüneberg, BGB, Vorb. v. § 362"
+    },
+    {
+      "id": "sr_at_def_052",
+      "title": "Konkretisierung (§ 243 Abs. 2 BGB)",
+      "body": "Die Beschränkung einer Gattungsschuld auf eine bestimmte, ausgewählte Sache, sobald der Schuldner das zur Leistung einer solchen Sache seinerseits Erforderliche getan hat (Holschuld: Aussonderung + Bereitstellung + Benachrichtigung; Schickschuld: Aussonderung + Übergabe an geeignete Transportperson; Bringschuld: tatsächliches Angebot am Gläubigerwohnsitz).",
+      "source": "§ 243 Abs. 2 BGB; Looschelders, Schuldrecht AT, § 13; Grüneberg, BGB, § 243"
+    },
+    {
+      "id": "sr_at_def_053",
+      "title": "Kontrahierungszwang (vor § 311 BGB)",
+      "body": "Die ausnahmsweise bestehende gesetzliche (z. B. § 22 PBefG, § 36 EnWG) oder mittelbar aus § 826 BGB (Monopolstellung bei lebenswichtigen Gütern) folgende Pflicht eines Anbieters, mit einem Interessenten einen Vertrag abzuschließen (Einschränkung der Abschlussfreiheit).",
+      "source": "vor § 311, § 826 BGB; Looschelders, Schuldrecht AT, § 3; Grüneberg, BGB, Einf. v. § 145"
+    },
+    {
+      "id": "sr_at_def_054",
+      "title": "Leistung (§ 241 Abs. 1 BGB)",
+      "body": "Das vom Schuldner aufgrund des Schuldverhältnisses geschuldete Verhalten, das in einem positiven Tun oder in einem Unterlassen (§ 241 Abs. 1 S. 2 BGB) bestehen kann.",
+      "source": "§ 241 Abs. 1 BGB (Legaldefinition); Looschelders, Schuldrecht AT, § 1; Grüneberg, BGB, § 241"
+    },
+    {
+      "id": "sr_at_def_055",
+      "title": "Leistung an Erfüllung statt (§ 364 Abs. 1 BGB)",
+      "body": "Erfüllungssurrogat: Der Schuldner bewirkt mit Einverständnis des Gläubigers eine andere als die ursprünglich geschuldete Leistung anstelle derselben mit der Folge, dass das Schuldverhältnis sofort erlischt (Verwertungs- und Mängelrisiko beim Gläubiger, § 365 BGB).",
+      "source": "§ 364 Abs. 1 BGB; Bitter/Linardatos, Skript Schuldrecht AT (6. Aufl. 2025), B. II. 1. (S. 21–22); Grüneberg, BGB, § 364"
+    },
+    {
+      "id": "sr_at_def_056",
+      "title": "Leistung erfüllungshalber (vor § 364 BGB)",
+      "body": "Der Schuldner erbringt mit Einverständnis des Gläubigers eine andere Leistung neben der ursprünglichen Forderung, damit der Gläubiger sich vorrangig aus ihr befriedigt. Die ursprüngliche Schuld ist vorübergehend gestundet und erlischt erst mit tatsächlicher Befriedigung aus der Verwertung (Verwertungsrisiko beim Schuldner).",
+      "source": "vor § 364, § 364 Abs. 2 BGB; Bitter/Linardatos, Skript Schuldrecht AT (6. Aufl. 2025), B. II. 2. (S. 23–24); Grüneberg, BGB, § 364"
+    },
+    {
+      "id": "sr_at_def_057",
+      "title": "Leistung sicherungshalber (vor § 364 BGB)",
+      "body": "Der Schuldner erbringt eine andere als die geschuldete Leistung mit der Vereinbarung, dass der Gläubiger auf den sicherungshalber hingegebenen Gegenstand (anders als bei der Leistung erfüllungshalber) erst dann zurückgreifen darf, wenn dem Schuldner die Erfüllung der ursprünglichen Verbindlichkeit endgültig nicht gelingt.",
+      "source": "vor § 364 BGB; Grüneberg, BGB, § 364; Brox/Walker, Allgemeines Schuldrecht, § 14"
+    },
+    {
+      "id": "sr_at_def_058",
+      "title": "Leistungsgefahr (§§ 275, 326 Abs. 1 BGB)",
+      "body": "Die Gefahr, im Falle des zufälligen Untergangs oder der Verschlechterung der Sache noch einmal leisten zu müssen (Sach-/Beschaffungsgefahr). Sie liegt bei der Stückschuld beim Gläubiger (§ 275 Abs. 1 BGB), bei der Gattungsschuld bis zur Konkretisierung (§ 243 Abs. 2 BGB) oder zum Annahmeverzug (§ 300 Abs. 2 BGB) beim Schuldner.",
+      "source": "§§ 275, 243 Abs. 2, 300 Abs. 2, 326 Abs. 1 BGB; Looschelders, Schuldrecht AT, § 13 & § 35; Grüneberg, BGB, § 243"
+    },
+    {
+      "id": "sr_at_def_059",
+      "title": "Leistungsort (§ 269 BGB)",
+      "body": "Erfüllungsort: Der Ort, an dem der Schuldner die geschuldete Leistungshandlung vorzunehmen hat (im Zweifel der Wohnsitz bzw. die gewerbliche Niederlassung des Schuldners zur Zeit der Entstehung des Schuldverhältnisses, § 269 Abs. 1, Abs. 2 BGB).",
+      "source": "§ 269 BGB; Looschelders, Schuldrecht AT, § 12; Grüneberg, BGB, § 269"
+    },
+    {
+      "id": "sr_at_def_060",
+      "title": "Leistungspflicht (vor § 241 BGB)",
+      "body": "Die aus § 241 Abs. 1 BGB folgende, selbstständig einklagbare Pflicht des Schuldners zur Vornahme eines bestimmten Tuns oder Unterlassens (umfasst Haupt- und Nebenleistungspflichten).",
+      "source": "vor § 241, § 241 Abs. 1 BGB; Looschelders, Schuldrecht AT, § 1; Grüneberg, BGB, § 241"
+    },
+    {
+      "id": "sr_at_def_061",
+      "title": "Mahnung (§ 286 BGB)",
+      "body": "Die an den Schuldner gerichtete, eindeutige und bestimmte Leistungsaufforderung des Gläubigers nach Eintritt der Fälligkeit, aus der klar hervorgeht, dass die Leistung nunmehr verlangt wird (geschäftsähnliche Handlung).",
+      "source": "§ 286 Abs. 1 S. 1 BGB; BGHZ 174, 77; Looschelders, Schuldrecht AT, § 26; Grüneberg, BGB, § 286"
+    },
+    {
+      "id": "sr_at_def_062",
+      "title": "Mangel (§ 327e BGB)",
+      "body": "Produktmangel bei digitalen Produkten: Liegt vor, wenn das digitale Produkt im maßgeblichen Zeitpunkt (Bereitstellung bzw. Bereitstellungszeitraum) nicht den subjektiven Anforderungen (§ 327e Abs. 2), den objektiven Anforderungen (§ 327e Abs. 3, inkl. Aktualisierungspflicht § 327f) oder den Integrationsanforderungen (§ 327e Abs. 4 BGB) entspricht.",
+      "source": "§§ 327e, 327f BGB (Legaldefinition); Grüneberg, BGB, § 327e"
+    },
+    {
+      "id": "sr_at_def_063",
+      "title": "Mangelfolgeschaden (vor § 280 Abs. 1 BGB)",
+      "body": "Ein Schaden, der infolge der Mangelhaftigkeit der Leistung an anderen, sonstigen Rechtsgütern oder am übrigen Vermögen des Gläubigers entsteht (Integritätsinteresse; ersatzfähig als Schadensersatz neben der Leistung nach § 280 Abs. 1 BGB ohne Fristsetzung).",
+      "source": "vor § 280 Abs. 1 BGB; Looschelders, Schuldrecht AT, § 24; Grüneberg, BGB, § 280"
+    },
+    {
+      "id": "sr_at_def_064",
+      "title": "Naturalrestitution (§ 249 Abs. 1 BGB)",
+      "body": "Grundsatz des Schadensersatzrechts, wonach der Ersatzpflichtige den Zustand herzustellen hat, der bestehen würde, wenn der zum Ersatz verpflichtende Umstand nicht eingetreten wäre (Wiederherstellung in Natur, ggf. Geldersatz nach § 249 Abs. 2 BGB).",
+      "source": "§ 249 Abs. 1 BGB (Legaldefinition); Looschelders, Schuldrecht AT, § 47; Grüneberg, BGB, § 249"
+    },
+    {
+      "id": "sr_at_def_065",
+      "title": "Nebenleistungspflicht (vor § 241 BGB)",
+      "body": "Eine selbstständig einklagbare Leistungspflicht (§ 241 Abs. 1 BGB), die nicht das Wesen des Vertragstyps prägt, sondern der Vorbereitung, Durchführung oder Sicherung der Hauptleistung dient (z. B. Verpackungs-, Auskunfts- oder Übergabepflicht von Papieren).",
+      "source": "vor § 241, § 241 Abs. 1 BGB; Looschelders, Schuldrecht AT, § 1; Grüneberg, BGB, § 241"
+    },
+    {
+      "id": "sr_at_def_066",
+      "title": "Nichtvermögensschaden (§ 253 Abs. 1 BGB)",
+      "body": "Immaterieller Schaden: Jede Einbuße an nicht in Geld messbaren Rechtsgütern oder Interessen (z. B. Schmerzen, entgangene Lebensfreude). Geldentschädigung kann nur in den gesetzlich bestimmten Fällen verlangt werden (§ 253 Abs. 1, Abs. 2 BGB).",
+      "source": "§ 253 Abs. 1, 2 BGB; Looschelders, Schuldrecht AT, § 48; Grüneberg, BGB, § 253"
+    },
+    {
+      "id": "sr_at_def_067",
+      "title": "Obliegenheit (vor § 241 BGB)",
+      "body": "Eine Verhaltensanforderung im eigenen Interesse, die weder einklagbar noch bei Verletzung schadensersatzbewehrt ist, deren Missachtung aber zu rechtlichen Nachteilen oder Rechtsverlusten führt (z. B. Schadensminderung nach § 254 BGB, kaufmännische Rügeobliegenheit § 377 HGB).",
+      "source": "vor § 241, § 254 BGB; Looschelders, Schuldrecht AT, § 1; Grüneberg, BGB, Einl. v. § 241"
+    },
+    {
+      "id": "sr_at_def_068",
+      "title": "Pflichtverletzung (§ 280 Abs. 1 BGB)",
+      "body": "Jedes objektiv nicht vertragsgemäße Verhalten des Schuldners bzw. jedes objektive Zurückbleiben hinter dem geschuldeten Pflichtenprogramm aus dem Schuldverhältnis (Nichterfüllung, Spätleistung, Schlechtleistung oder Verletzung einer Schutzpflicht nach § 241 Abs. 2 BGB).",
+      "source": "§ 280 Abs. 1 BGB; Looschelders, Schuldrecht AT, § 22; Grüneberg, BGB, § 280"
+    },
+    {
+      "id": "sr_at_def_069",
+      "title": "Positives Interesse (vor § 249 BGB)",
+      "body": "Erfüllungsinteresse: Der Gläubiger ist wirtschaftlich so zu stellen, wie er bei ordnungsgemäßer Erfüllung des Schuldverhältnisses gestanden hätte (einschließlich entgangenen Gewinns, § 252 BGB).",
+      "source": "vor § 249 BGB; Looschelders, Schuldrecht AT, § 45; Grüneberg, BGB, Vorb. v. § 249"
+    },
+    {
+      "id": "sr_at_def_070",
+      "title": "Primärpflicht (vor § 241 BGB)",
+      "body": "Die ursprünglich durch das Schuldverhältnis begründete Leistungspflicht (Haupt- und Nebenleistungspflichten nach § 241 Abs. 1 BGB), die auf die Erfüllung des Vertragszwecks gerichtet ist.",
+      "source": "vor § 241, § 241 Abs. 1 BGB; Looschelders, Schuldrecht AT, § 1; Grüneberg, BGB, § 241"
+    },
+    {
+      "id": "sr_at_def_071",
+      "title": "Rentabilitätsvermutung (§ 284 BGB)",
+      "body": "Widerlegbare Beweiserleichterung, wonach bei erwerbswirtschaftlichen (kommerziellen) Verträgen vermutet wird, dass im Vertrauen auf den Erhalt der Leistung getätigte Aufwendungen sich bei ordnungsgemäßer Erfüllung mindestens wieder amortisiert hätten (und daher als Nichterfüllungsschaden ersatzfähig sind; für ideelle Zwecke greift § 284 BGB).",
+      "source": "§ 284 BGB; BGHZ 99, 182; BGHZ 163, 381; Looschelders, Schuldrecht AT, § 30; Grüneberg, BGB, § 284"
+    },
+    {
+      "id": "sr_at_def_072",
+      "title": "Rücktritt (§ 346 Abs. 1 BGB)",
+      "body": "Ein einseitiges, empfangsbedürftiges Gestaltungsrecht, das ein bestehendes Schuldverhältnis im weiteren Sinne mit Wirkung ex nunc in ein Rückgewährschuldverhältnis umwandelt, in dem empfangene Leistungen zurückzugewähren und gezogene Nutzungen herauszugeben sind.",
+      "source": "§§ 346 Abs. 1, 349 BGB; Looschelders, Schuldrecht AT, § 40; Grüneberg, BGB, § 346"
+    },
+    {
+      "id": "sr_at_def_073",
+      "title": "Schaden (§ 249 BGB)",
+      "body": "Jede unfreiwillige Einbuße an materiellen (Vermögensschaden) oder immateriellen (Nichtvermögensschaden) Rechtsgütern oder Interessen (Ermittlung beim Vermögensschaden nach der Differenzhypothese: Vergleich der tatsächlichen Vermögenslage mit der hypothetischen Vermögenslage ohne das schädigende Ereignis).",
+      "source": "§ 249 BGB; BGHZ 99, 182; Looschelders, Schuldrecht AT, § 43; Grüneberg, BGB, Vorb. v. § 249"
+    },
+    {
+      "id": "sr_at_def_074",
+      "title": "Schuldnerverzug (§ 286 BGB)",
+      "body": "Die schuldhafte Nichtleistung des Schuldners trotz Fälligkeit, Durchsetzbarkeit und Möglichkeit der Leistung nach erfolgter (oder entbehrlicher) Mahnung.",
+      "source": "§ 286 BGB; Looschelders, Schuldrecht AT, § 26; Grüneberg, BGB, § 286"
+    },
+    {
+      "id": "sr_at_def_075",
+      "title": "Schuldverhältnis (§ 311 Abs. 1 BGB)",
+      "body": "Im engeren Sinne: Die einzelne konkrete Forderungsbeziehung zwischen Gläubiger und Schuldner (§ 241 Abs. 1 BGB). Im weiteren Sinne: Die gesamte rechtliche Sonderverbindung zwischen den Parteien mit allen Leistungs-, Schutzpflichten und Gestaltungsrechten.",
+      "source": "§§ 311 Abs. 1, 241 BGB; Bitter/Linardatos, Skript Schuldrecht AT (6. Aufl. 2025), A. III. 3. (S. 6); Grüneberg, BGB, Einl. v. § 241"
+    },
+    {
+      "id": "sr_at_def_076",
+      "title": "Schutzpflicht (§ 241 Abs. 2 BGB)",
+      "body": "Nicht leistungsbezogene Nebenpflicht (Rücksichtnahmepflicht), die jeden Teil eines Schuldverhältnisses verpflichtet, auf die Rechte, Rechtsgüter und Interessen des anderen Teils Rücksicht zu nehmen.",
+      "source": "§ 241 Abs. 2 BGB (Legaldefinition); Looschelders, Schuldrecht AT, § 1; Grüneberg, BGB, § 241"
+    },
+    {
+      "id": "sr_at_def_077",
+      "title": "Sekundärpflicht (vor § 241 BGB)",
+      "body": "Pflichten, die bei einer Leistungsstörung (Pflichtverletzung) an die Stelle oder neben die ursprüngliche Primärpflicht treten (insb. Schadensersatz-, Aufwendungsersatz- oder Rückgewährpflichten).",
+      "source": "vor § 241, §§ 280 ff., 346 ff. BGB; Looschelders, Schuldrecht AT, § 1; Grüneberg, BGB, § 241"
+    },
+    {
+      "id": "sr_at_def_078",
+      "title": "Sicherungszession (§ 398 BGB)",
+      "body": "Treuhänderische Abtretung einer Forderung durch den Sicherungsgeber (Zedent) an den Sicherungsnehmer (Zessionar) zu dem Zweck, eine andere Forderung des Sicherungsnehmers abzusichern (Sicherungstreuhand).",
+      "source": "§ 398 BGB; Bitter/Linardatos, Skript Schuldrecht AT (6. Aufl. 2025), C. VII. 1. (S. 60); Grüneberg, BGB, § 398"
+    },
+    {
+      "id": "sr_at_def_079",
+      "title": "Stellvertretendes Commodum (§ 285 BGB)",
+      "body": "Ein Ersatz oder Ersatzanspruch (z. B. Versicherungssumme, Deliktsanspruch, Weiterverkaufserlös), den der Schuldner infolge genau desjenigen Umstands erlangt hat, der zur Leistungsbefreiung nach § 275 Abs. 1–3 BGB geführt hat.",
+      "source": "§ 285 Abs. 1 BGB; Looschelders, Schuldrecht AT, § 31; Grüneberg, BGB, § 285"
+    },
+    {
+      "id": "sr_at_def_080",
+      "title": "Stille Sicherungszession (§ 398 BGB)",
+      "body": "Eine Sicherungsabtretung, die dem Drittschuldner zunächst nicht offengelegt wird (verbunden mit einer Einziehungsermächtigung des Zedenten), damit dessen Kreditwürdigkeit im Geschäftsverkehr nicht beeinträchtigt wird.",
+      "source": "§ 398 BGB; Bitter/Linardatos, Skript Schuldrecht AT (6. Aufl. 2025), C. VII. 1. (S. 60); Grüneberg, BGB, § 398"
+    },
+    {
+      "id": "sr_at_def_081",
+      "title": "Stückschuld (§ 243 BGB)",
+      "body": "Ein Schuldverhältnis, bei dem der geschuldete Leistungsgegenstand von vornherein nach individuellen Merkmalen konkret bestimmt ist (z. B. ein bestimmtes Gemälde oder ein konkreter Gebrauchtwagen).",
+      "source": "§ 243 BGB; Looschelders, Schuldrecht AT, § 13; Grüneberg, BGB, § 243"
+    },
+    {
+      "id": "sr_at_def_082",
+      "title": "Synallagma (vor § 320 BGB)",
+      "body": "Die rechtliche Verknüpfung von Leistung und Gegenleistung im gegenseitigen Vertrag („do ut des“): Genetisches Synallagma (Entstehung), konditionelles Synallagma (Fortbestand, § 326 BGB) und funktionelles Synallagma (Durchsetzung Zug um Zug, § 320 BGB).",
+      "source": "vor § 320, §§ 320, 326 BGB; Bitter/Linardatos, Skript Schuldrecht AT (6. Aufl. 2025), A. III. 1. (S. 4); Looschelders, Schuldrecht AT, § 15"
+    },
+    {
+      "id": "sr_at_def_083",
+      "title": "Teilbarkeit (§ 420 BGB)",
+      "body": "Eine Leistung ist teilbar, wenn sie ohne Wertminderung und ohne Beeinträchtigung ihres Leistungszwecks in gleichartige Teilleistungen zerlegt werden kann (insb. Geldschulden).",
+      "source": "§ 420 BGB; Bitter/Linardatos, Skript Schuldrecht AT (6. Aufl. 2025), D. I. 1. a) & II. 1. a) (S. 73, 85); Grüneberg, BGB, § 420"
+    },
+    {
+      "id": "sr_at_def_084",
+      "title": "Typenfreiheit (vor § 311 BGB)",
+      "body": "Ausprägung der schuldrechtlichen Vertragsfreiheit (im Gegensatz zum sachenrechtlichen Typenzwang): Die Parteien sind nicht auf die im BGB geregelten Vertragstypen beschränkt, sondern können diese abwandeln, kombinieren oder völlig neue Vertragstypen schaffen (z. B. Leasing, Franchise).",
+      "source": "vor § 311, § 311 Abs. 1 BGB; Bitter/Linardatos, Skript Schuldrecht AT (6. Aufl. 2025), A. II. (S. 1); Looschelders, Schuldrecht AT, § 3"
+    },
+    {
+      "id": "sr_at_def_085",
+      "title": "Übernahmeverschulden (§ 276 BGB)",
+      "body": "Fahrlässiges Verhalten einer Person, die eine Aufgabe oder Verpflichtung übernimmt, obwohl sie bei Anwendung der im Verkehr erforderlichen Sorgfalt hätte erkennen müssen, dass ihr die hierfür notwendigen Kenntnisse, Fähigkeiten oder Mittel fehlen.",
+      "source": "§ 276 Abs. 2 BGB; Looschelders, Schuldrecht AT, § 23; Grüneberg, BGB, § 276"
+    },
+    {
+      "id": "sr_at_def_086",
+      "title": "Übersicherung (§ 138 BGB)",
+      "body": "Ein auffälliges Missverhältnis zwischen dem realisierbaren Wert der bestellten Sicherheiten und der gesicherten Forderung. Bei anfänglicher Übersicherung führt dies zur Nichtigkeit der Sicherungsübertragung nach § 138 Abs. 1 BGB; bei nachträglicher Übersicherung besteht ein ermessensunabhängiger Freigabeanspruch (ab 110 % realisierbarem Wert / 150 % Schätzwert).",
+      "source": "§§ 138 Abs. 1, 307 BGB; BGHZ 137, 212 (GS); Bitter/Linardatos, Skript Schuldrecht AT (6. Aufl. 2025), C. IV. 2. & VII. (S. 50, 60–61)"
+    },
+    {
+      "id": "sr_at_def_087",
+      "title": "Unmöglichkeit (§ 275 Abs. 1 BGB)",
+      "body": "Die dauerhafte Nichterbringbarkeit der geschuldeten Leistung aus tatsächlichen oder rechtlichen Gründen – entweder für jedermann (objektive Unmöglichkeit) oder zumindest für den Schuldner (subjektive Unmöglichkeit / Unvermögen).",
+      "source": "§ 275 Abs. 1 BGB; Looschelders, Schuldrecht AT, § 21; Grüneberg, BGB, § 275"
+    },
+    {
+      "id": "sr_at_def_088",
+      "title": "Untergang (§ 346 Abs. 2 S. 1 Nr. 3 BGB)",
+      "body": "Die vollständige physische Vernichtung oder Zerstörung des empfangenen Gegenstands (bzw. dessen völliger Verlust, sodass die Herausgabe unmöglich ist).",
+      "source": "§ 346 Abs. 2 S. 1 Nr. 3 BGB; Looschelders, Schuldrecht AT, § 40; Grüneberg, BGB, § 346"
+    },
+    {
+      "id": "sr_at_def_089",
+      "title": "Unvollkommene Verbindlichkeit (vor § 241 BGB)",
+      "body": "Naturalobligation: Eine Verbindlichkeit, die zwar nicht gerichtlich eingeklagt werden kann, aber dennoch wirksam erfüllbar ist, sodass das Geleistete nicht nach § 812 BGB zurückgefordert werden kann (z. B. Spiel und Wette § 762 BGB, Ehemäklerlohn § 656 BGB, verjährte Forderung § 214 Abs. 2 BGB).",
+      "source": "vor § 241, §§ 214 Abs. 2, 656, 762 BGB; Looschelders, Schuldrecht AT, § 1; Grüneberg, BGB, Einl. v. § 241"
+    },
+    {
+      "id": "sr_at_def_090",
+      "title": "Valutaverhältnis (§ 328 BGB)",
+      "body": "Das Rechtsverhältnis zwischen dem Versprechensempfänger und dem begünstigten Dritten, das den wirtschaftlichen und rechtlichen Grund (causa) dafür liefert, warum der Dritte die Leistung erhalten soll (z. B. Schenkung, Unterhalt).",
+      "source": "§ 328 BGB; Bitter/Linardatos, Skript Schuldrecht AT (6. Aufl. 2025), F. I. 2. b) (S. 104); Grüneberg, BGB, Einf. v. § 328"
+    },
+    {
+      "id": "sr_at_def_091",
+      "title": "Verantwortungsfähigkeit (§ 276 Abs. 1 S. 2 BGB)",
+      "body": "Die gesetzlich vorausgesetzte persönliche Zurechnungsfähigkeit (Deliktsfähigkeit) als Bedingung für eigenes Verschulden im Schuldrecht, bestimmt durch Verweisung auf §§ 827, 828 BGB (Ausschluss bei Bewusstlosigkeit/krankhafter Geistesstörung sowie Kindern unter 7 Jahren; ab 7 Jahren Einsichtsfähigkeit maßgeblich).",
+      "source": "§ 276 Abs. 1 S. 2 i.V.m. §§ 827, 828 BGB; Looschelders, Schuldrecht AT, § 23; Grüneberg, BGB, § 276"
+    },
+    {
+      "id": "sr_at_def_092",
+      "title": "Verbrauchervertrag (§ 310 Abs. 3 BGB)",
+      "body": "Ein Vertrag zwischen einem Unternehmer (§ 14 BGB) und einem Verbraucher (§ 13 BGB).",
+      "source": "§ 310 Abs. 3 BGB (Legaldefinition); Grüneberg, BGB, § 310"
+    },
+    {
+      "id": "sr_at_def_093",
+      "title": "Verkehrssitte (§ 242 BGB)",
+      "body": "Die im Rechtsverkehr der beteiligten Verkehrskreise tatsächlich geübte, allgemein anerkannte und über einen gewissen Zeitraum verfestigte Übung bzw. Gewohnheit.",
+      "source": "§§ 242, 157 BGB; Looschelders, Schuldrecht AT, § 4; Grüneberg, BGB, § 157 & § 242"
+    },
+    {
+      "id": "sr_at_def_094",
+      "title": "Verlängerter Eigentumsvorbehalt (§§ 929 S. 1, 158 Abs. 1, 185 Abs. 1, 398 BGB)",
+      "body": "Kombination aus einfachem Eigentumsvorbehalt (§§ 449, 929 S. 1, 158 Abs. 1 BGB), Weiterveräußerungsermächtigung (§ 185 Abs. 1 BGB) und Vorausabtretung (§ 398 BGB) der künftigen Kaufpreisforderung aus dem Weiterverkauf an den Vorbehaltsverkäufer als Ersatzsicherheit.",
+      "source": "§§ 449, 929 S. 1, 158 Abs. 1, 185 Abs. 1, 398 BGB; Bitter/Linardatos, Skript Schuldrecht AT (6. Aufl. 2025), C. IV. 2. b) (S. 48)"
+    },
+    {
+      "id": "sr_at_def_095",
+      "title": "Vermögensschaden",
+      "body": "Jede unfreiwillige, in Geld messbare Einbuße am Vermögen einer Person, ermittelt durch die Differenzhypothese (Vergleich zwischen dem tatsächlichen Vermögensstand und dem hypothetischen Vermögensstand ohne das schädigende Ereignis).",
+      "source": "§§ 249–252 BGB; Looschelders, Schuldrecht AT, § 43; Grüneberg, BGB, Vorb. v. § 249"
+    },
+    {
+      "id": "sr_at_def_096",
+      "title": "Verschlechterung (§ 346 Abs. 2 S. 1 Nr. 3 BGB)",
+      "body": "Jede nachteilige Veränderung der Substanz oder Brauchbarkeit der empfangenen Sache, die über die durch die bestimmungsgemäße Ingebrauchnahme entstandene Abnutzung hinausgeht (§ 346 Abs. 2 S. 1 Nr. 3 Hs. 2 BGB).",
+      "source": "§ 346 Abs. 2 S. 1 Nr. 3 BGB; Looschelders, Schuldrecht AT, § 40; Grüneberg, BGB, § 346"
+    },
+    {
+      "id": "sr_at_def_097",
+      "title": "Vertrag zugunsten Dritter (§ 328 Abs. 1 BGB)",
+      "body": "Echter Vertrag zugunsten Dritter: Eine Abrede zwischen Versprechendem und Versprechensempfänger, durch die ein nicht am Vertrag beteiligter Dritter unmittelbar ein eigenes, originäres Forderungsrecht auf die Leistung gegen den Versprechenden erwirbt.",
+      "source": "§ 328 Abs. 1 BGB; Bitter/Linardatos, Skript Schuldrecht AT (6. Aufl. 2025), F. I. (S. 100–101); Grüneberg, BGB, § 328"
+    },
+    {
+      "id": "sr_at_def_098",
+      "title": "Vertragsanbahnung (§ 311 Abs. 2 Nr. 2 BGB)",
+      "body": "Entstehungsgrund eines vorvertraglichen Schuldverhältnisses (c.i.c.), bei dem ein Teil im Hinblick auf eine etwaige rechtsgeschäftliche Beziehung dem anderen Teil die Möglichkeit zur Einwirkung auf seine Rechte, Rechtsgüter und Interessen gewährt oder ihm diese anvertraut (z. B. Betreten eines Ladenlokals mit Kaufabsicht).",
+      "source": "§ 311 Abs. 2 Nr. 2 BGB; Looschelders, Schuldrecht AT, § 8; Grüneberg, BGB, § 311"
+    },
+    {
+      "id": "sr_at_def_099",
+      "title": "Vertragsfreiheit (vor § 311 BGB)",
+      "body": "Wichtigste Ausprägung der Privatautonomie (Art. 2 Abs. 1 GG): Umfasst die Abschlussfreiheit, Inhaltsfreiheit (inkl. Typenfreiheit), Formfreiheit und Beendigungsfreiheit.",
+      "source": "vor § 311 BGB, Art. 2 Abs. 1 GG; Looschelders, Schuldrecht AT, § 3; Grüneberg, BGB, § 311"
+    },
+    {
+      "id": "sr_at_def_100",
+      "title": "Vertragsverhandlungen (§ 311 Abs. 2 Nr. 1 BGB)",
+      "body": "Entstehungsgrund eines vorvertraglichen Schuldverhältnisses (c.i.c.) durch Aufnahme gegenseitiger Kontakte und Gespräche, die auf den Abschluss eines Vertrags gerichtet sind (auch ohne späteren Vertragsschluss).",
+      "source": "§ 311 Abs. 2 Nr. 1 BGB; Looschelders, Schuldrecht AT, § 8; Grüneberg, BGB, § 311"
+    },
+    {
+      "id": "sr_at_def_101",
+      "title": "Vertretenmüssen (§ 276 Abs. 1 BGB)",
+      "body": "Die persönliche Verantwortlichkeit des Schuldners für eine Pflichtverletzung: Grundsätzlich eigenes Verschulden (Vorsatz und Fahrlässigkeit, § 276 Abs. 1 S. 1 BGB), Zurechnung fremden Verschuldens (§ 278 BGB) oder verschuldensunabhängige Haftung kraft Garantie oder Übernahme eines Beschaffungsrisikos.",
+      "source": "§ 276 Abs. 1, § 278 BGB; Looschelders, Schuldrecht AT, § 23; Grüneberg, BGB, § 276"
+    },
+    {
+      "id": "sr_at_def_102",
+      "title": "Verzögerungsschaden (§ 280 Abs. 2 BGB)",
+      "body": "Jeder Schaden, der dem Gläubiger gerade durch die verspätete Erbringung der (noch möglichen und weiterhin geschuldeten) Leistung entsteht und neben dem Erfüllungsanspruch unter den zusätzlichen Voraussetzungen des Schuldnerverzugs (§ 286 BGB) ersetzt verlangt werden kann.",
+      "source": "§§ 280 Abs. 1, 2, 286 BGB; Looschelders, Schuldrecht AT, § 26; Grüneberg, BGB, § 280 & § 286"
+    },
+    {
+      "id": "sr_at_def_103",
+      "title": "Verzug (§ 286 BGB)",
+      "body": "Die vom Schuldner zu vertretende Verzögerung einer fälligen, durchsetzbaren und noch möglichen Leistung trotz Mahnung (oder deren Entbehrlichkeit nach § 286 Abs. 2, Abs. 3 BGB).",
+      "source": "§ 286 BGB; Looschelders, Schuldrecht AT, § 26; Grüneberg, BGB, § 286"
+    },
+    {
+      "id": "sr_at_def_104",
+      "title": "Vorsatz (§ 276 Abs. 1 BGB)",
+      "body": "Das Wissen und Wollen des pflichtwidrigen Erfolgs im Bewusstsein der Rechtswidrigkeit (im Zivilrecht gilt die Vorsatztheorie; bedingter Vorsatz / dolus eventualis genügt).",
+      "source": "§ 276 Abs. 1 S. 1 BGB; BGHZ 118, 201; Looschelders, Schuldrecht AT, § 23; Grüneberg, BGB, § 276"
+    },
+    {
+      "id": "sr_at_def_105",
+      "title": "Wahlschuld (§ 262 BGB)",
+      "body": "Ein Schuldverhältnis, bei dem mehrere verschiedene Leistungen in der Weise geschuldet werden, dass der Schuldner nur eine von ihnen zu bewirken hat (das Wahlrecht steht im Zweifel dem Schuldner zu, § 262 BGB; Abgrenzung zur Ersetzungsbefugnis).",
+      "source": "§ 262 BGB (Legaldefinition); Looschelders, Schuldrecht AT, § 13; Grüneberg, BGB, § 262"
+    },
+    {
+      "id": "sr_at_def_106",
+      "title": "Widerruf einer Willenserklärung (§ 130 Abs. 1 S. 2 BGB)",
+      "body": "Eine empfangsbedürftige Erklärung, durch die der Erklärende das Wirksamwerden einer bereits abgegebenen Willenserklärung unter Abwesenden verhindert, indem der Widerruf dem Empfänger vorher oder gleichzeitig zugeht.",
+      "source": "§ 130 Abs. 1 S. 2 BGB; Repetitorium Hofmann, Skript BGB AT, Lerneinheit 1 (S. 14); Grüneberg, BGB, § 130"
+    },
+    {
+      "id": "sr_at_def_107",
+      "title": "Widerruf eines schwebend unwirksamen Vertrags (§ 109 BGB)",
+      "body": "Einseitiges Lösungsrecht des gutgläubigen Vertragspartners eines beschränkt Geschäftsfähigen bis zur Genehmigung des Vertrags durch den gesetzlichen Vertreter (entsprechend bei vollmachtloser Vertretung, § 178 BGB).",
+      "source": "§ 109 BGB (vgl. § 178 BGB); Repetitorium Hofmann, Skript BGB AT, Lerneinheit 2 (S. 19); Grüneberg, BGB, § 109"
+    },
+    {
+      "id": "sr_at_def_108",
+      "title": "Widerruf eines Verbrauchervertrags (§ 355 Abs. 1 S. 1 BGB)",
+      "body": "Einseitiges, grundsätzlich fristgebundenes (14 Tage) Gestaltungsrecht des Verbrauchers, sich ohne Angabe von Gründen von einem wirksamen Verbrauchervertrag (z. B. Fernabsatz- oder Außergeschäftsraumvertrag) zu lösen und ihn in ein Rückgewährschuldverhältnis umzuwandeln.",
+      "source": "§ 355 Abs. 1 S. 1 BGB; Looschelders, Schuldrecht AT, § 42; Grüneberg, BGB, § 355"
+    },
+    {
+      "id": "sr_at_def_109",
+      "title": "Zedent, Zessionar (§ 398 BGB)",
+      "body": "Zedent ist der bisherige Gläubiger (Altgläubiger), der die Forderung abtritt; Zessionar ist der neue Gläubiger (Neugläubiger), auf den die Forderung durch den Abtretungsvertrag übergeht.",
+      "source": "§ 398 BGB; Bitter/Linardatos, Skript Schuldrecht AT (6. Aufl. 2025), C. II. 1. (S. 43); Grüneberg, BGB, § 398"
+    },
+    {
+      "id": "sr_at_def_110",
+      "title": "Zweckerreichung (§ 275 Abs. 1 BGB)",
+      "body": "Fall der Unmöglichkeit, bei dem der vom Schuldner geschuldete Leistungserfolg bereits anderweitig ohne Zutun des Schuldners eingetreten ist (z. B. das freizuschleppende Schiff kommt durch die Flut von selbst wieder frei).",
+      "source": "§ 275 Abs. 1 BGB; Looschelders, Schuldrecht AT, § 21; Grüneberg, BGB, § 275"
+    },
+    {
+      "id": "sr_at_def_111",
+      "title": "Zweckfortfall (§ 275 Abs. 1 BGB)",
+      "body": "Fall der Unmöglichkeit, bei dem das Leistungssubstrat, an dem die Leistung vorgenommen werden sollte, weggefallen ist (z. B. der zu behandelnde Patient verstirbt vor der Operation oder das zu reparierende Auto brennt ab).",
+      "source": "§ 275 Abs. 1 BGB; Looschelders, Schuldrecht AT, § 21; Grüneberg, BGB, § 275"
+    },
+    {
+      "id": "sr_at_def_112",
+      "title": "Zweckstörung (§ 275 Abs. 1 BGB)",
+      "body": "Der geschuldete Leistungserfolg wäre zwar noch möglich, der vom Gläubiger verfolgte Verwendungszweck wird jedoch vereitelt (z. B. Absage eines Konzerts nach Buchung eines Hotelzimmers). Grundsätzlich keine Unmöglichkeit nach § 275 Abs. 1 BGB (Verwendungsrisiko beim Gläubiger; ggf. § 313 BGB).",
+      "source": "§ 275 Abs. 1, § 313 BGB; Looschelders, Schuldrecht AT, § 21 & § 37; Grüneberg, BGB, § 275"
+    }
+  ],
+  "streits": [
+    {
+      "id": "sr_at_st_01",
+      "title": "Rechtsnatur der Erfüllung (§ 362 I BGB)",
+      "body": "Problem: Genügt für das Erlöschen der Schuld das rein tatsächliche Bewirken des Leistungserfolgs, oder bedarf es eines subjektiven bzw. rechtsgeschäftlichen Elements?\n\n1. Vertragstheorie (historisch):\nNeben der Leistungshandlung ist ein auf Aufhebung des Schuldverhältnisses gerichteter Erfüllungsvertrag erforderlich.\n\n2. Zweckvereinbarungstheorie:\nErforderlich ist neben der Leistung eine rechtsgeschäftliche Einigung über den Leistungszweck.\n\n3. Theorie der finalen Leistungsbewirkung:\nErforderlich ist eine einseitige Zweck-/Tilgungsbestimmung des Leistenden (Willenserklärung oder geschäftsähnliche Handlung). Argument: Gleichlauf mit dem bereicherungsrechtlichen Leistungsbegriff (§ 812 I 1 Alt. 1 BGB) und § 366 I BGB.\n\n4. Theorie der realen Leistungsbewirkung (h.M. & BGH):\nDer Erfüllungstatbestand ist in § 362 I BGB abschließend geregelt; maßgeblich ist allein der objektive Eintritt des Leistungserfolgs. Argument: Wortlaut des § 362 I BGB (anders als § 311 I) und § 366 II BGB. Korrekturbedürftige Fälle (z. B. Irrtum, Minderjährigkeit) löst der BGH dennoch über die Regeln des BGB AT.",
+      "source": "§ 362 Abs. 1 BGB; BGHZ 106, 163; Bitter/Linardatos, Skript Schuldrecht AT (6. Aufl. 2025), B. I. 2. b) (S. 11–13)"
+    },
+    {
+      "id": "sr_at_st_02",
+      "title": "Rechtsnatur und Anfechtbarkeit der Tilgungsbestimmung (§ 366 I BGB)",
+      "body": "Problem: Kann eine irrtums- oder täuschungsbedingte Tilgungsbestimmung nach § 142 I BGB angefochten werden?\n\n1. Ansicht 1 (Willenserklärung):\nDie Tilgungsbestimmung ist eine echte Willenserklärung und daher direkt nach §§ 142 I, 119 ff. BGB anfechtbar.\n\n2. Ansicht 2 (Rechtsgeschäftsähnliche Handlung):\nSie dient primär der Vertragsabwicklung, die Rechtsfolge tritt kraft Gesetzes ein; jedoch sind die Vorschriften über Willenserklärungen analog anwendbar.\n\nErgebnis: Beide Ansichten bejahen die Anfechtbarkeit (direkt oder analog). Nach wirksamer ex-tunc-Anfechtung gilt mangels unverzüglicher Nachholung die gesetzliche Reihenfolge des § 366 II BGB.",
+      "source": "§§ 366 Abs. 1, 119, 142 BGB; Bitter/Linardatos, Skript Schuldrecht AT (6. Aufl. 2025), B. I. 2. d) (S. 17–19)"
+    },
+    {
+      "id": "sr_at_st_03",
+      "title": "Einordnung der Kreditkarten- und ec-Kartenzahlung (§ 364 I vs. II BGB)",
+      "body": "Problem: Erfolgt die Zahlung per Kreditkarte oder ec-Karte (POS mit PIN) erfüllungshalber (§ 364 II BGB) oder an Erfüllungs statt (§ 364 I BGB)?\n\n1. Herrschende Meinung:\nLeistung erfüllungshalber (§ 364 II BGB analog). Das Vertragsunternehmen muss sich vorrangig an den Kartenherausgeber halten; erst mit Zahlung erlischt die ursprüngliche Forderung.\n\n2. Gegenansicht (u. a. Brechtel):\nLeistung an Erfüllungs statt (§ 364 I BGB), weil der Gläubiger das Insolvenzrisiko der von ihm akzeptierten Zahlungsdienstleister tragen soll.\n\nZudem umstritten: Ist die Zahlungszusage des Kartenherausgebers ein abstraktes Schuldversprechen (§ 780 BGB, h.M.) oder eine Garantie (u. a. Bitter)?",
+      "source": "§§ 364 Abs. 1, 2, 780 BGB; BGHZ 152, 75; Bitter/Linardatos, Skript Schuldrecht AT (6. Aufl. 2025), B. II. 2. (S. 23–24)"
+    },
+    {
+      "id": "sr_at_st_04",
+      "title": "Aufrechnung bei beiderseitiger vorsätzlicher unerlaubter Handlung (§ 393 BGB)",
+      "body": "Problem: Gilt das Aufrechnungsverbot des § 393 BGB auch dann, wenn sowohl die Haupt- als auch die Gegenforderung aus einer vorsätzlichen unerlaubten Handlung (insb. aus einem einheitlichen Lebensvorgang wie einer Prügelei) stammen?\n\n1. Mindermeinung:\nTeleologische Reduktion des § 393 BGB bei einheitlichem Lebensverhältnis, da hier nicht die Gefahr einer planmäßigen „sanktionslosen Privatrache“ bestehe.\n\n2. Rechtsprechung (BGH) & h.M.:\nKeine Ausnahme! Der klare Wortlaut des § 393 BGB lässt eine solche Einschränkung nicht zu; zudem droht erhebliche Rechtsunsicherheit bei der Abgrenzung des „einheitlichen Lebensvorgangs“.",
+      "source": "§ 393 BGB; BGHZ 95, 109; Bitter/Linardatos, Skript Schuldrecht AT (6. Aufl. 2025), B. IV. 2. c) (S. 36)"
+    },
+    {
+      "id": "sr_at_st_05",
+      "title": "Kondiktionsgegenstand bei fehlendem Rechtsgrund eines Erlasses (§ 397 I BGB)",
+      "body": "Problem: Was genau ist nach § 812 I 1 Alt. 1 BGB kondizierbar, wenn das dem abstrakten Erlassvertrag zugrunde liegende Kausalgeschäft unwirksam ist?\n\n1. Ansicht 1:\nKondiziert wird der Erlassvertrag selbst (bzw. dessen Aufhebung).\n\n2. Ansicht 2:\nKondiziert wird die erlangte Befreiung von der Schuld (Wiederbegründung der Forderung).\n\nErgebnis: Im Ergebnis kann der Gläubiger nach beiden Ansichten wieder Erfüllung der ursprünglichen Forderung verlangen.",
+      "source": "§§ 397 Abs. 1, 812 Abs. 1 S. 1 Alt. 1 BGB; Bitter/Linardatos, Skript Schuldrecht AT (6. Aufl. 2025), B. V. (S. 39)"
+    },
+    {
+      "id": "sr_at_st_06",
+      "title": "Vorausabtretung künftiger Forderungen: Direkterwerb vs. Durchgangserwerb",
+      "body": "Problem: Entsteht eine im Voraus abgetretene künftige Forderung unmittelbar beim Zessionar (Direkterwerb) oder für eine juristische Sekunde beim Zedenten (Durchgangserwerb – Gefahr der Belastung mit Rechten Dritter)?\n\nHerrschende Meinung (Differenzierung nach Rechtsgrund):\n1. Rechtsgrund besteht bei Abtretung bereits (z. B. bestehender Mietvertrag): Direkterwerb beim Zessionar, da bereits eine gesicherte Rechtsposition übertragen wird.\n2. Rechtsgrund besteht noch nicht (z. B. erst künftig abzuschließende Kaufverträge): Durchgangserwerb durch das Vermögen des Zedenten (Offenkundigkeitsprinzip, § 164 I BGB).",
+      "source": "§ 398 BGB; BGHZ 30, 238; Bitter/Linardatos, Skript Schuldrecht AT (6. Aufl. 2025), C. IV. 2. b) (S. 48–49)"
+    },
+    {
+      "id": "sr_at_st_07",
+      "title": "Abtretung von Honorarforderungen (§ 203 StGB) vs. Bankgeheimnis",
+      "body": "Problem: Führt ein Verstoß gegen Verschwiegenheitspflichten zur Nichtigkeit der Forderungsabtretung nach § 134 BGB?\n\n1. Berufsgeheimnisträger (§ 203 StGB – Ärzte, Rechtsanwälte):\nNichtig nach § 134 BGB i.V.m. § 203 StGB (wegen Auskunftspflicht nach § 402 BGB), sofern keine Einwilligung des Patienten/Mandanten vorliegt oder die Abtretung innerhalb derselben Berufsgruppe erfolgt (z. B. § 49b IV 1 BRAO).\n\n2. Kreditverkäufe durch Banken (Bankgeheimnis):\nLaut BGH begründet das Bankgeheimnis kein dinglich wirkendes gesetzliches oder konkludentes Abtretungsverbot; die Abtretung ist wirksam (ggf. aber Schadensersatz oder Kündigungsrecht im Innenverhältnis).",
+      "source": "§§ 134, 398, 402 BGB, § 203 StGB; BGHZ 115, 123 & BGHZ 171, 180; Bitter/Linardatos, Skript Schuldrecht AT (6. Aufl. 2025), C. IV. 2. c) (S. 49–50)"
+    },
+    {
+      "id": "sr_at_st_08",
+      "title": "Genehmigung einer gegen § 399 Alt. 2 BGB verstoßenden Abtretung",
+      "body": "Problem: Wirkt die nachträgliche Zustimmung des Schuldners zu einer entgegen einem vertraglichen Abtretungsverbot (§ 399 Alt. 2 BGB) erfolgten Abtretung rückwirkend (ex tunc) oder nur für die Zukunft (ex nunc)?\n\n1. Herrschende Meinung (BGH):\nKeine einseitige Genehmigung; die Erklärung des Schuldners ist Angebot zum Abschluss eines Änderungsvertrags (§ 311 I BGB) zur Aufhebung des Abtretungsverbots. Die Heilung wirkt nur ex nunc.\n\n2. Gegenansicht:\nAnaloge Anwendung von §§ 185 II 1 Alt. 1, 184 I BGB → einseitige Genehmigung mit Rückwirkung (ex tunc).",
+      "source": "§§ 399 Alt. 2, 185 Abs. 2, 311 Abs. 1 BGB; BGHZ 40, 156; Bitter/Linardatos, Skript Schuldrecht AT (6. Aufl. 2025), C. IV. 4. b) (S. 55)"
+    },
+    {
+      "id": "sr_at_st_09",
+      "title": "Übergang von Gestaltungsrechten und nicht-akzessorischen Sicherheiten bei Abtretung (§ 401 BGB)",
+      "body": "Problem: Welche Neben- und Gestaltungsrechte gehen bei einer Forderungsabtretung nach § 401 BGB auf den Zessionar über?\n\n1. Sicherheiten:\nNur akzessorische Sicherheiten (Hypothek, Pfandrecht, Bürgschaft) gehen kraft Gesetzes über. Für nicht-akzessorische Sicherheiten (Grundschuld, Sicherungseigentum) gilt § 401 BGB auch nicht analog; es besteht aber eine schuldrechtliche Übertragungspflicht aus dem Kausalgeschäft.\n\n2. Gestaltungsrechte (h.M.):\nForderungsbezogene Hilfsrechte (z. B. Nachfristsetzung §§ 281, 323 BGB, Fälligkeitskündigung § 488 III BGB) gehen nach § 401 I BGB über. Vertragsbezogene Gestaltungsrechte (Rücktritt, Anfechtung, Beendigungskündigung) verbleiben beim Zedenten (Ausübung nur mit Zustimmung des Zessionars; Ausnahme bei Widerrufsrecht § 495 BGB, wenn zugleich der Rückgewähranspruch abgetreten wird).",
+      "source": "§ 401 BGB; Bitter/Linardatos, Skript Schuldrecht AT (6. Aufl. 2025), C. V. 2. (S. 57–58)"
+    },
+    {
+      "id": "sr_at_st_10",
+      "title": "Schutz bei Abtretungsanzeige (§ 409 BGB) – Rechtsnatur & Bösgläubigkeit",
+      "body": "Problem: Schützt § 409 BGB auch den Schuldner, der positiv weiß, dass die vom Zedenten angezeigte Abtretung unwirksam ist?\n\n1. Herrschende Meinung (BGH):\nGutgläubigkeit ist nicht erforderlich; § 409 BGB schützt den Schuldner auch bei positiver Kenntnis der Unwirksamkeit, damit er im Prozess nicht die Unwirksamkeit beweisen muss. Grenzen: Rechtsmissbrauch (§ 242 BGB bei Kollusion oder offenkundiger Rechtslage), Verstoß gegen gesetzliches Verbot (§ 134 BGB) oder Abtretungsverbot.\n\n2. Mindermeinung:\n§ 409 BGB sei bloße Rechtsscheinhaftung und schütze daher nur den gutgläubigen Schuldner.",
+      "source": "§§ 409, 242 BGB; BGHZ 163, 59; Bitter/Linardatos, Skript Schuldrecht AT (6. Aufl. 2025), C. VIII. 5. (S. 71–72)"
+    },
+    {
+      "id": "sr_at_st_11",
+      "title": "Gleichstufigkeit als ungeschriebene Voraussetzung der Gesamtschuld (§ 421 BGB)",
+      "body": "Problem: Reichen die vier geschriebenen Merkmale des § 421 BGB aus, oder bedarf es zusätzlich der „Gleichstufigkeit“ der Verpflichtungen?\n\n1. Herrschende Meinung (BGH):\nGleichstufigkeit ist ungeschriebene Voraussetzung. Es darf keinen bloß primär Verpflichteten und einen nur subsidiär Haftenden geben (z. B. Bürge/Hauptschuldner mit Legalzession § 774 I BGB → sog. unechte Gesamtschuld).\n\n2. Teile der Literatur (z. B. S. Meier, Boecken/v. Sonntag):\nLehnen das Kriterium der Gleichstufigkeit als überflüssig bzw. unscharf ab und lösen Rangfragen im Innenverhältnis über § 426 I 1 BGB („soweit nicht ein anderes bestimmt ist“).",
+      "source": "§§ 421, 426 BGB; BGHZ 59, 97; Bitter/Linardatos, Skript Schuldrecht AT (6. Aufl. 2025), D. I. 2. a) (S. 75–77)"
+    },
+    {
+      "id": "sr_at_st_12",
+      "title": "Gestörte Gesamtschuld (gesetzliche und vertragliche Haftungsprivilegien)",
+      "body": "Problem: Wie wird der Schaden verteilt, wenn ein Mitschädiger (S1) gegenüber dem Geschädigten (G) gesetzlich oder vertraglich haftungsprivilegiert ist und G den nicht privilegierten Zweitschädiger (S2) in Anspruch nimmt?\n\n1. Lösung 1 – Anspruchskürzung zulasten des G (kein Regress des S2):\nAnspruch des G gegen S2 wird sogleich um die interne Quote des S1 gekürzt. Angewendet von der Rspr. bei §§ 104, 105 SGB VII (Arbeitsunfall) und von der h.L. bei vertraglicher Haftungsprivilegierung.\n\n2. Lösung 2 – Volle Haftung des S2 ohne Regress:\nS2 haftet voll und erhält keinen Regress gegen S1. Angewendet vom BGH bei § 1664 I BGB (Familie als Haftungs- und Schicksalsgemeinschaft).\n\n3. Lösung 3 – Volle Haftung des S2 mit fingierter Gesamtschuld („Regresskreisel“):\nS2 haftet voll, nimmt aber über eine fingierte Gesamtschuld nach § 426 I 1 BGB Regress bei S1, der seinerseits Regress bei G nimmt. Angewendet vom BGH bei vertraglicher Haftungsprivilegierung (Vorteil: Streit über Umfang der Klausel bleibt im Zweipersonenverhältnis S1–G).",
+      "source": "§§ 421, 426, 1664 BGB, §§ 104 f. SGB VII; BGHZ 61, 51 & BGHZ 103, 338; Bitter/Linardatos, Skript Schuldrecht AT (6. Aufl. 2025), D. I. 2. d) (S. 81–83)"
+    },
+    {
+      "id": "sr_at_st_13",
+      "title": "Gläubigerstellung von Ehegatten nach § 1357 I BGB",
+      "body": "Problem: Werden Ehegatten bei Geschäften zur angemessenen Deckung des Lebensbedarfs (§ 1357 I BGB) Gesamtgläubiger (§ 428 BGB) oder Mitgläubiger (§ 432 BGB)?\n\n1. Herrschende Meinung:\nGesamtgläubigerschaft (§ 428 BGB). Das enge Vertrauensverhältnis unter Ehegatten rechtfertigt es, dass der Schuldner mit befreiender Wirkung an nur einen Ehegatten leisten kann.\n\n2. Mindermeinung:\nMitgläubigerschaft (§ 432 BGB), sodass der Schuldner nur an beide gemeinschaftlich leisten darf.",
+      "source": "§§ 1357 Abs. 1, 428, 432 BGB; Bitter/Linardatos, Skript Schuldrecht AT (6. Aufl. 2025), D. II. 2. a) (S. 86–87)"
+    },
+    {
+      "id": "sr_at_st_14",
+      "title": "Dogmatik des § 415 BGB (Verfügungs- vs. Angebotstheorie) & Täuschung des Übernehmers",
+      "body": "Problem: Wie kommt die Schuldübernahme nach § 415 BGB dogmatisch zustande, und kann der vom Altschuldner arglistig getäuschte Übernehmer nach § 123 I oder nur nach § 123 II 1 BGB anfechten?\n\n1. Verfügungstheorie (h.M. & BGH):\nSchuldner und Übernehmer verfügen als Nichtberechtigte (§ 185 BGB) über die Forderung; Gläubiger genehmigt (§ 415 I 1). Folge bei Täuschung durch den Altschuldner: Altschuldner ist Vertragspartei (nicht Dritter), daher Anfechtung nach § 123 I BGB auch bei Gutgläubigkeit des Gläubigers (Anfechtungsgegner: Altschuldner).\n\n2. Angebotstheorie:\nMitteilung nach § 415 I 2 BGB ist Angebot auf Vertrag nach § 414 BGB, Genehmigung ist Annahme. Folge: Altschuldner ist „Dritter“ i.S.v. § 123 II 1 BGB → Anfechtung nur bei Bösgläubigkeit des Gläubigers (Argument: Zufällige Wahl zwischen § 414 und § 415 dürfe nicht über Schutz des Gläubigers entscheiden).\n\n(Bei § 414 BGB ist der Altschuldner regelmäßig Dritter nach § 123 II 1 BGB, außer er stand im „Lager“ des Gläubigers.)",
+      "source": "§§ 414, 415, 123 BGB; BGHZ 31, 321; Bitter/Linardatos, Skript Schuldrecht AT (6. Aufl. 2025), E. II. 2. & III. 2. c) (S. 93–98)"
+    },
+    {
+      "id": "sr_at_st_15",
+      "title": "Arglistige Täuschung des Gläubigers bei der Schuldübernahme",
+      "body": "Problem: Unter welchen Voraussetzungen kann der über die Bonität des Übernehmers arglistig getäuschte Gläubiger die Schuldübernahme (§ 414) bzw. seine Genehmigung (§ 415) nach § 123 BGB anfechten?\n\n1. Täuschung durch den Übernehmer:\nObwohl der Übernehmer Vertragspartner (§ 414) bzw. Empfänger ist, wird der Altschuldner durch die Schuldbefreiung unmittelbar begünstigt → Wertung des § 123 II 2 BGB: Anfechtung nur, wenn der Altschuldner die Täuschung kannte oder kennen musste (Anfechtung bei § 415 nach h.M. gegenüber beiden).\n\n2. Täuschung durch den Altschuldner:\nTeleologische Reduktion des § 123 II 1 BGB: Da der Übernehmer durch die Schuldübernahme keinen Vorteil, sondern eine Belastung erlangt und die Anfechtung ihm nur nützt, kann der Gläubiger auch bei Gutgläubigkeit des Übernehmers anfechten.",
+      "source": "§§ 414, 415, 123 Abs. 2 BGB; Bitter/Linardatos, Skript Schuldrecht AT (6. Aufl. 2025), E. III. 2. c) (S. 97–98)"
+    },
+    {
+      "id": "sr_at_st_16",
+      "title": "Vertrag zugunsten Dritter auf den Todesfall (§ 331 BGB vs. § 2301 BGB)",
+      "body": "Problem: Muss bei einer Schenkung auf den Todesfall über einen Vertrag zugunsten Dritter (§ 331 BGB, z. B. Sparbuch zugunsten des Enkels) im Valutaverhältnis die strenge erbrechtliche Form des § 2301 I BGB eingehalten werden?\n\n1. Mindermeinung:\n§ 2301 I BGB gilt im Valutaverhältnis, um eine Umgehung erbrechtlicher Formvorschriften zu verhindern. Mangels Vollzugs zu Lebzeiten (§ 2301 II) ist die Schenkung formnichtig; Erben können den Anspruch nach § 812 I 1 Alt. 1 BGB kondizieren.\n\n2. Herrschende Meinung (BGH):\n§ 331 BGB verdrängt § 2301 BGB als Sondervorschrift. Im Valutaverhältnis gilt nur § 518 I BGB, dessen Formmangel mit dem Erwerb des Anspruchs bei Tod (§ 331 I) nach § 518 II BGB geheilt wird (sofern das Schenkungsangebot bis dahin nicht – ggf. testamentarisch – widerrufen wurde).",
+      "source": "§§ 331, 2301, 518 Abs. 2 BGB; BGHZ 41, 95; Bitter/Linardatos, Skript Schuldrecht AT (6. Aufl. 2025), F. I. 2. b) (S. 105–106)"
+    },
+    {
+      "id": "sr_at_st_17",
+      "title": "Verfügung zugunsten Dritter analog § 328 I BGB",
+      "body": "Problem: Kann analog § 328 I BGB unmittelbar zugunsten eines nicht beteiligten Dritten verfügt werden (z. B. Eigentumsübertragung oder Forderungsabtretung zugunsten Dritter)?\n\n1. Herrschende Meinung (BGH):\nUnzulässig. Bei Sachenrechten steht der Publizitätsgrundsatz (z. B. Übergabe § 929) entgegen; bei Forderungen genüge der Umweg über Erlass (§ 397) und Neubegründung (§ 328 I) oder Handeln als Vertreter ohne Vertretungsmacht mit Genehmigung.\n\n2. Gegenansicht (Teil der Literatur):\nZulässig zumindest bei schuldrechtlichen Verfügungen (Abtretung), da kein Publizitätsakt erforderlich ist und beim Umweg über Erlass/Neubegründung Sicherheiten (§ 401 BGB) verloren gingen und insolvenzrechtliche Nachteile drohten.",
+      "source": "§ 328 Abs. 1 BGB analog; BGHZ 41, 95; Bitter/Linardatos, Skript Schuldrecht AT (6. Aufl. 2025), F. I. 4. (S. 109–110)"
+    },
+    {
+      "id": "sr_at_st_18",
+      "title": "Rechtsgrundlage des Vertrags mit Schutzwirkung zugunsten Dritter (VSD) & Gutachterhaftung",
+      "body": "Problem: Woraus ergibt sich die Einbeziehung Dritter in den Schutzbereich eines Vertrags, und auf welcher Grundlage haften Sachverständige für fehlerhafte Gutachten gegenüber Dritten?\n\n1. Rechtsgrundlage des VSD:\na) Vertragskonzept (BGH & h.M.): Ergänzende Vertragsauslegung (§§ 133, 157 BGB) bzw. § 328 BGB analog. Konsequenz: § 334 BGB analog greift → Mitverschulden des Gläubigers (§ 254) und vertragliche Haftungsprivilegien wirken grundsätzlich auch zulasten des Dritten.\nb) Institutionelles Konzept (Teile der Lit.): Richterliche Rechtsfortbildung aus § 242 BGB oder Ausprägung des § 311 III 1 BGB. Konsequenz: Kein zwingender Zusammenhang zu § 334 BGB → tendenziell kein Abzug fremden Mitverschuldens.\n\n2. Gutachterhaftung gegenüber Dritten:\na) BGH: Vertrag mit Schutzwirkung zugunsten Dritter (aus dem Werkvertrag mit dem Verkäufer; Einbeziehungsinteresse ggf. entbehrlich bei absehbarem Personenkreis).\nb) Gegenansicht: Vorvertragliche Vertrauenshaftung des Dritten aus § 311 III BGB (Inanspruchnahme besonderen Vertrauens in die Sachkunde).",
+      "source": "§§ 280 Abs. 1, 241 Abs. 2, 311 Abs. 3, 328 analog, 334 BGB; BGHZ 127, 378; Bitter/Linardatos, Skript Schuldrecht AT (6. Aufl. 2025), F. II. 2.–3. (S. 112–118)"
+    },
+    {
+      "id": "sr_at_st_19",
+      "title": "Drittschadensliquidation vs. alternative Konzepte (normativer Schaden & wirtschaftliche Rechtsträgerschaft)",
+      "body": "Problem: Ist bei deliktischen Schädigungen in Fällen obligatorischer Gefahrentlastung (z. B. Schenkung, Versendungskauf) tatsächlich ein fremder Schaden zu liquidieren, oder besteht ein eigener bzw. deliktischer Anspruch?\n\n1. Herrschende Meinung (Drittschadensliquidation):\nDer formelle Eigentümer liquidiert den konkreten Schaden des gefahrtragenden Dritten (inkl. spezifischer Drittschäden wie entgangenem Weiterverkaufsgewinn des Dritten).\n\n2. Lehre vom normativen Schaden (Selb, Hagen, Büdenbender):\nDie interne Gefahrentlastung entlastet den Schädiger wertend nicht (wie bei einer Versicherung / versagter Vorteilsausgleich). Der Eigentümer hat daher einen eigenen normativen Schaden (spezifische Drittschäden sind aber nicht ersatzfähig).\n\n3. Wirtschaftliche Rechtsträgerschaft (u. a. Bitter):\nKlare Trennung zwischen vertraglicher Einbeziehung von Drittinteressen und deliktischem Schutz: Bei Auseinanderfallen von Eigentum und Gefahrtragung liegt eine Treuhand vor, bei der der „wirtschaftliche“ Rechtsträger deliktisch geschützt wird.",
+      "source": "DSL / normativer Schaden / wirtschaftliche Rechtsträgerschaft; Bitter/Linardatos, Skript Schuldrecht AT (6. Aufl. 2025), F. III. 3. (S. 127–129)"
     }
   ]
 };
@@ -412,24 +1485,122 @@
 
   function seedBgbAtContent() {
     if (!state.meta) state.meta = {};
-    if (state.meta.seededBgbAtV1) return false;
+    if (state.meta.seededBgbAtV2) return false;
     const bgbId = findBgbAtSubjectId();
     const d = ensureSubjectData(bgbId);
     let changed = false;
     ['schemata', 'definitionen', 'streits'].forEach((key) => {
       const existing = d[key] || [];
-      const existingIds = new Set(existing.map((x) => x.id));
-      const existingTitles = new Set(existing.map((x) => (x.title || '').trim().toLowerCase()));
+      const byId = new Map(existing.map((x) => [x.id, x]));
+      const byTitle = new Map(existing.map((x) => [(x.title || '').trim().toLowerCase(), x]));
       for (const item of BGB_AT_SEED[key]) {
-        if (!existingIds.has(item.id) && !existingTitles.has(item.title.trim().toLowerCase())) {
+        const match = byId.get(item.id) || byTitle.get(item.title.trim().toLowerCase());
+        if (!match) {
           existing.push({ ...item });
+          changed = true;
+        } else if (!match.source && item.source) {
+          match.source = item.source;
           changed = true;
         }
       }
       d[key] = existing;
     });
-    state.meta.seededBgbAtV1 = true;
+    state.meta.seededBgbAtV2 = true;
     return changed;
+  }
+
+  function findSchuldrechtAtSubjectId() {
+    const found = allSubjects().find((s) => {
+      const t = (s.title || '').toLowerCase().trim();
+      return t === 'schuldrecht at' || t.includes('schuldrecht at') || t.includes('schuldrecht allgemeiner teil');
+    });
+    return found ? found.id : 'schuldrecht_at';
+  }
+
+  function seedSchuldrechtAtContent() {
+    if (!state.meta) state.meta = {};
+    if (state.meta.seededSchuldrechtAtV4) return false;
+    const srId = findSchuldrechtAtSubjectId();
+    const d = ensureSubjectData(srId);
+    let changed = false;
+    // Vorgefertigte Schuldrecht-AT-Definitionen inkl. Quellen aktualisieren (eigene Definitionen bleiben erhalten)
+    const userDefs = (d.definitionen || []).filter((x) => !String(x.id || '').startsWith('sr_at_def_'));
+    const userTitles = new Set(userDefs.map((x) => (x.title || '').trim().toLowerCase()));
+    d.definitionen = [
+      ...SCHULDRECHT_AT_SEED.definitionen.filter((item) => !userTitles.has(item.title.trim().toLowerCase())).map((item) => ({ ...item })),
+      ...userDefs
+    ];
+    changed = true;
+    ['schemata', 'streits'].forEach((key) => {
+      const existing = d[key] || [];
+      const byId = new Map(existing.map((x) => [x.id, x]));
+      const byTitle = new Map(existing.map((x) => [(x.title || '').trim().toLowerCase(), x]));
+      for (const item of SCHULDRECHT_AT_SEED[key]) {
+        const match = byId.get(item.id) || byTitle.get(item.title.trim().toLowerCase());
+        if (!match) {
+          existing.push({ ...item });
+          changed = true;
+        } else if (!match.source && item.source) {
+          match.source = item.source;
+          changed = true;
+        }
+      }
+      d[key] = existing;
+    });
+    state.meta.seededSchuldrechtAtV4 = true;
+    return changed;
+  }
+
+  function formatSchemaBody(raw) {
+    if (!raw) return '';
+    const lineRe = /^(\s*)((?:I|II|III|IV|V|VI|VII|VIII|IX|X)\.|\d+\.|[a-z]\)|[a-z]{2}\)|\(\d+\)|\([a-z]\))\s+(.*)$/;
+
+    function levelOf(marker) {
+      if (/^(?:I|II|III|IV|V|VI|VII|VIII|IX|X)\.$/.test(marker)) return 'l1';
+      if (/^\d+\.$/.test(marker)) return 'l2';
+      if (/^[a-z]\)$/.test(marker)) return 'l3';
+      if (/^[a-z]{2}\)$/.test(marker)) return 'l4';
+      if (/^\(\d+\)$/.test(marker)) return 'l5';
+      return 'l6';
+    }
+
+    function splitHeadAndNote(text) {
+      // Find earliest separator (: , → , – ) or explanatory parenthesis not starting with § / Art.
+      let cut = -1;
+      for (const sep of [': ', ' → ', ' – ']) {
+        const idx = text.indexOf(sep);
+        if (idx !== -1 && (cut === -1 || idx < cut)) cut = idx;
+      }
+      // Check parentheses before cut (or anywhere if no cut)
+      const searchEnd = cut === -1 ? text.length : cut;
+      const sub = text.slice(0, searchEnd);
+      const parenRe = /\s+\(([^)]*)\)/g;
+      let m;
+      while ((m = parenRe.exec(sub)) !== null) {
+        const inner = m[1].trim();
+        // Keep short statutory references like (§ 362 I BGB) or (Art. 2 I GG) as part of the bold heading
+        const isPureCitation = /^(?:§§?|Art\.)\s*[0-9a-zA-Z.,\s–\-f/]+(?:BGB|HGB|ZPO|StGB|GG|InsO|UmwG|SGB|VVG|BRAO|HintG)?$/.test(inner);
+        if (!isPureCitation) {
+          cut = m.index;
+          break;
+        }
+      }
+      if (cut === -1) return { head: text, note: '' };
+      return { head: text.slice(0, cut), note: text.slice(cut) };
+    }
+
+    return String(raw).split('\n').map((line) => {
+      if (!line.trim()) return '<div class="sc-gap"></div>';
+      const match = line.match(lineRe);
+      if (!match) {
+        return `<div class="sc-line sc-free"><span class="sc-note">${esc(line.trim())}</span></div>`;
+      }
+      const marker = match[2];
+      const rest = match[3];
+      const lvl = levelOf(marker);
+      const { head, note } = splitHeadAndNote(rest);
+      return `<div class="sc-line sc-${lvl}"><span class="sc-num">${esc(marker)}</span> <strong class="sc-title">${esc(head)}</strong>${note ? `<span class="sc-note">${esc(note)}</span>` : ''}</div>`;
+    }).join('');
   }
 
   function save() { window.RLSync.saveStateDebounced(state, 700); }
@@ -974,8 +2145,9 @@
       <div class="entry-list">
         ${list.length ? list.map((e) => `<div class="entry-card">
           <div class="entry-head"><h4>${esc(e.title)}</h4></div>
-          ${e.body ? `<div class="entry-body">${esc(e.body)}</div>` : ''}
+          ${e.body ? (tab === 'schemata' ? `<div class="entry-body schema-body">${formatSchemaBody(e.body)}</div>` : `<div class="entry-body">${esc(e.body)}</div>`) : ''}
           ${e.image ? `<img class="entry-img" src="${e.image}" alt="${esc(e.title)}">` : ''}
+          ${e.source ? `<div class="entry-source"><span class="entry-source-label">Quelle:</span> ${esc(e.source)}</div>` : ''}
           <div class="entry-actions">
             <button class="pill-btn" data-edit-entry="${esc(e.id)}">Bearbeiten</button>
             <button class="pill-btn" data-to-card="${esc(e.id)}">→ Als Karteikarte</button>
@@ -1358,6 +2530,7 @@
       <h3>${existing ? (isCard ? 'Karteikarte bearbeiten' : 'Eintrag bearbeiten') : (isCard ? 'Neue Karteikarte' : 'Neuer Eintrag')}</h3>
       <div class="field"><label>${isCard ? 'Vorderseite (Frage)' : 'Titel'}</label><input id="enTitle" value="${esc(existing ? (isCard ? existing.front : existing.title) : '')}"></div>
       <div class="field"><label>${isCard ? 'Rückseite (Antwort)' : 'Inhalt / Prüfungsaufbau'}</label><textarea id="enBody" rows="6">${esc(existing ? (isCard ? existing.back : existing.body) : '')}</textarea></div>
+      ${!isCard ? `<div class="field"><label>Quelle (z. B. §-Norm, Skript, Lehrbuch, BGH)</label><input id="enSource" value="${esc(existing?.source || '')}" placeholder="z. B. § 280 BGB; Looschelders, Schuldrecht AT"></div>` : ''}
       <div class="modal-actions">
         <button class="ghost-btn" id="enCancel">Abbrechen</button>
         <button class="primary-btn" id="enSave">Speichern</button>
@@ -1368,13 +2541,14 @@
     document.getElementById('enSave').onclick = () => {
       const t = document.getElementById('enTitle').value.trim();
       const b = document.getElementById('enBody').value.trim();
+      const s = isCard ? '' : (document.getElementById('enSource')?.value.trim() || '');
       if (!t) return;
       if (existing) {
         if (isCard) { existing.front = t; existing.back = b; }
-        else { existing.title = t; existing.body = b; }
+        else { existing.title = t; existing.body = b; existing.source = s; }
       } else {
         if (isCard) d.karteikarten.push({ id: 'kk_' + Date.now(), front: t, back: b, status: 'neu' });
-        else d[tab].push({ id: 'en_' + Date.now(), title: t, body: b });
+        else d[tab].push({ id: 'en_' + Date.now(), title: t, body: b, source: s });
       }
       save(); modal.classList.add('hidden'); render();
     };
@@ -1464,12 +2638,14 @@
   async function init() {
     bindGlobalUI();
     seedBgbAtContent();
+    seedSchuldrechtAtContent();
     render();
     const loaded = await window.RLSync.loadState();
     if (loaded) {
       state = { ...createEmptyState(), ...loaded };
-      const added = seedBgbAtContent();
-      if (added) window.RLSync.saveStateNow(state);
+      const addedBgb = seedBgbAtContent();
+      const addedSr = seedSchuldrechtAtContent();
+      if (addedBgb || addedSr) window.RLSync.saveStateNow(state);
       render();
     } else {
       window.RLSync.saveStateNow(state);

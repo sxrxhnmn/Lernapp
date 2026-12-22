@@ -797,6 +797,21 @@ input[type="checkbox"] {
   background: #FFFFFF;
   box-shadow: var(--shadow-sm);
 }
+.entry-source {
+  margin-top: 12px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: rgba(79, 110, 87, 0.06);
+  border-left: 3px solid var(--sage);
+  font-size: 13px;
+  line-height: 1.48;
+  color: var(--muted);
+}
+.entry-source-label {
+  font-weight: 700;
+  color: var(--matcha-dark);
+  margin-right: 4px;
+}
 .entry-actions {
   display: flex;
   gap: 8px;
@@ -2383,4 +2398,89 @@ html, body {
   left: 0;
   pointer-events: none;
   display: block;
+}
+
+/* =====================================================================
+ * Schemata-Gliederung: Ebenen fett & klar von Zusatzinformationen getrennt
+ * ===================================================================== */
+.schema-body {
+  white-space: normal;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 12px;
+}
+.sc-gap {
+  height: 8px;
+}
+.sc-line {
+  line-height: 1.5;
+  font-family: var(--font-ui);
+}
+.sc-num {
+  font-weight: 700;
+  color: var(--accent);
+  margin-right: 3px;
+}
+.sc-title {
+  font-weight: 700;
+  color: var(--ink);
+}
+.sc-note {
+  font-weight: 400;
+  color: var(--muted);
+  font-size: 0.94em;
+}
+.sc-l1 {
+  font-size: 15.5px;
+  padding-left: 0;
+  margin-top: 4px;
+}
+.sc-l1 .sc-num,
+.sc-l1 .sc-title {
+  color: var(--accent-deep);
+  font-weight: 700;
+}
+.sc-l2 {
+  font-size: 14.5px;
+  padding-left: 16px;
+}
+.sc-l3 {
+  font-size: 14px;
+  padding-left: 34px;
+}
+.sc-l3 .sc-title {
+  font-weight: 600;
+}
+.sc-l4 {
+  font-size: 13.5px;
+  padding-left: 52px;
+}
+.sc-l4 .sc-title {
+  font-weight: 600;
+}
+.sc-l5 {
+  font-size: 13.2px;
+  padding-left: 70px;
+}
+.sc-l5 .sc-title {
+  font-weight: 600;
+}
+.sc-l6 {
+  font-size: 13px;
+  padding-left: 88px;
+}
+.sc-l6 .sc-title {
+  font-weight: 600;
+}
+.sc-free {
+  padding-left: 16px;
+  font-size: 13.5px;
+}
+@media (max-width: 640px) {
+  .sc-l2 { padding-left: 10px; }
+  .sc-l3 { padding-left: 22px; }
+  .sc-l4 { padding-left: 34px; }
+  .sc-l5 { padding-left: 46px; }
+  .sc-l6 { padding-left: 58px; }
 }
