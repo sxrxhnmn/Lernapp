@@ -47,7 +47,25 @@
   function allSubjects() { return [...window.RL_SUBJECTS, ...(state.customSubjects || [])]; }
   function getArea(id) { return allAreas().find((a) => a.id === id); }
   function getSubject(id) { return allSubjects().find((s) => s.id === id); }
+  const COVER_THEMES = [
+    { id: 'salbei', label: 'Salbei' },
+    { id: 'tannengrun', label: 'Tannengrün' },
+    { id: 'leinen', label: 'Hafer-Leinen' },
+    { id: 'terrakotta', label: 'Altrosa' },
+    { id: 'schiefer', label: 'Schieferblau' }
+  ];
+
+  function defaultCoverForSubject(id) {
+    const sub = getSubject(id);
+    if (!sub) return 'salbei';
+    if (sub.areaId === 'strafrecht') return 'terrakotta';
+    if (sub.areaId === 'oeffentliches') return 'schiefer';
+    if (sub.areaId === 'schwerpunkt') return 'leinen';
+    return 'salbei';
+  }
+
   function ensureSubjectData(id) {
+    const sub = getSubject(id);
     if (!state.data[id]) {
       state.data[id] = {
         karteikarten: [], schemata: [], definitionen: [], streits: [],
@@ -55,7 +73,8 @@
         files: [],
         notebooks: [{
           id: 'nb_' + id,
-          title: 'Hauptnotizbuch',
+          title: sub ? sub.title : 'Notizbuch',
+          cover: defaultCoverForSubject(id),
           pages: [{ id: 'p_1', template: 'liniert_karo', size: 'a4_p', strokes: [], texts: [] }]
         }]
       };
@@ -155,16 +174,11 @@
     const roman = ['I', 'II', 'III', 'IV', 'V', 'VI'];
 
     main.innerHTML = `
-      <section class="editorial-hero">
-        <div class="hero-kicker">${esc(todayPretty)} · Erstes Juristisches Staatsexamen</div>
-        <div class="hero-row">
-          <div>
-            <h1 class="hero-title">Ratio Legis</h1>
-            <p class="hero-sub">Dein ruhiger Arbeitsplatz für Zivilrecht, Strafrecht, Öffentliches Recht & Schwerpunkt.</p>
-          </div>
-          <div class="hero-ornament" aria-hidden="true">§</div>
-        </div>
-      </section>
+      <div class="home-date-bar">
+        <span class="home-date-text">${esc(todayPretty)}</span>
+        <span class="home-date-sep">·</span>
+        <span class="home-date-sub">Erstes Juristisches Staatsexamen</span>
+      </div>
 
       ${renderCountdownHtml()}
 
@@ -715,38 +729,136 @@
     });
   }
 
+  function openNotebookMetaModal(d, existing = null) {
+    const sub = getSubject(view.subjectId);
+    const modal = document.getElementById('genericModal');
+    let chosenCover = existing?.cover || defaultCoverForSubject(view.subjectId);
+    const initialTitle = existing ? (existing.title === 'Hauptnotizbuch' && sub ? sub.title : existing.title) : '';
+
+    const renderModal = () => {
+      modal.innerHTML = `<div class="modal-card">
+        <h3>${existing ? 'Notizbuch anpassen' : 'Neues Notizbuch'}</h3>
+        <div class="field">
+          <label>Titel auf dem Umschlag</label>
+          <input id="nbMetaTitle" value="${esc(initialTitle)}" placeholder="z. B. ${esc(sub ? sub.title + ' – Vorlesung' : 'Mein Notizbuch')}">
+        </div>
+        <div class="field">
+          <label>Umschlagfarbe</label>
+          <div class="cover-picker-row">
+            ${COVER_THEMES.map((c) => `
+              <button type="button" class="cover-swatch cover-swatch-${c.id} ${chosenCover === c.id ? 'active' : ''}" data-pick-cover="${c.id}" title="${c.label}">
+                <span>${c.label}</span>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button class="ghost-btn" id="nbMetaCancel">Abbrechen</button>
+          <button class="primary-btn" id="nbMetaSave">Speichern</button>
+        </div>
+      </div>`;
+
+      modal.querySelectorAll('[data-pick-cover]').forEach((b) => {
+        b.onclick = () => {
+          const curVal = document.getElementById('nbMetaTitle')?.value || '';
+          chosenCover = b.dataset.pickCover;
+          renderModal();
+          const inp = document.getElementById('nbMetaTitle');
+          if (inp) inp.value = curVal;
+        };
+      });
+      document.getElementById('nbMetaCancel').onclick = () => modal.classList.add('hidden');
+      document.getElementById('nbMetaSave').onclick = () => {
+        const title = document.getElementById('nbMetaTitle').value.trim() || (sub ? sub.title : 'Notizbuch');
+        if (existing) {
+          existing.title = title;
+          existing.cover = chosenCover;
+        } else {
+          d.notebooks.push({
+            id: 'nb_' + Date.now(),
+            title,
+            cover: chosenCover,
+            pages: [{ id: 'p_1', template: 'liniert_karo', size: 'a4_p', strokes: [], texts: [] }]
+          });
+        }
+        save();
+        modal.classList.add('hidden');
+        render();
+      };
+    };
+
+    modal.classList.remove('hidden');
+    renderModal();
+  }
+
   function renderNotebooksTab(box, d) {
+    const sub = getSubject(view.subjectId);
+    const area = sub ? getArea(sub.areaId) : null;
+
     box.innerHTML = `
       <div class="panel-head">
         <div>
-          <div class="panel-kicker">Handschrift</div>
-          <h2>Notizbücher (${d.notebooks.length})</h2>
+          <div class="panel-kicker">Handschrift · Tippe auf einen Umschlag zum Öffnen</div>
+          <h2>Notizbücher</h2>
         </div>
         <button class="primary-btn" id="newNbBtn">+ Neues Notizbuch</button>
       </div>
-      <div class="entry-list">
-        ${d.notebooks.map((nb) => `<div class="entry-card">
-          <div class="entry-head"><h4>${esc(nb.title)}</h4><span class="cd-badge">${nb.pages.length} Seiten</span></div>
-          <div class="entry-actions">
-            <button class="primary-btn" data-open-nb="${esc(nb.id)}">Öffnen (Vollbild)</button>
-            <button class="ghost-btn" data-del-nb="${esc(nb.id)}">Löschen</button>
-          </div>
-        </div>`).join('')}
+      <div class="nb-shelf-grid">
+        ${d.notebooks.map((nb, idx) => {
+          const displayTitle = (nb.title === 'Hauptnotizbuch' && sub) ? sub.title : (nb.title || (sub ? sub.title : 'Notizbuch'));
+          const cover = nb.cover || COVER_THEMES[idx % COVER_THEMES.length].id || defaultCoverForSubject(view.subjectId);
+          const pageCount = nb.pages?.length || 1;
+          return `
+            <div class="nb-book-item">
+              <div class="nb-book-cover nb-cover-${esc(cover)}" data-open-nb="${esc(nb.id)}" role="button" tabindex="0" aria-label="${esc(displayTitle)} öffnen">
+                <div class="nb-book-spine"></div>
+                <div class="nb-book-band"></div>
+                <div class="nb-book-actions">
+                  <button type="button" class="nb-book-act-btn" data-edit-nb="${esc(nb.id)}" title="Titel & Umschlag ändern" aria-label="Bearbeiten">✎</button>
+                  ${d.notebooks.length > 1 ? `<button type="button" class="nb-book-act-btn nb-book-del" data-del-nb="${esc(nb.id)}" title="Notizbuch löschen" aria-label="Löschen">×</button>` : ''}
+                </div>
+                <div class="nb-book-plate">
+                  <div class="nb-book-kicker">${esc(area ? area.title : 'Ratio Legis')}</div>
+                  <div class="nb-book-title">${esc(displayTitle)}</div>
+                  <div class="nb-book-rule"></div>
+                  <div class="nb-book-pages">${pageCount} ${pageCount === 1 ? 'Seite' : 'Seiten'}</div>
+                </div>
+                <div class="nb-book-seal">§</div>
+              </div>
+              <div class="nb-book-caption">${esc(displayTitle)}</div>
+            </div>
+          `;
+        }).join('')}
+
+        <button class="nb-book-new" id="newNbCoverBtn" type="button">
+          <span class="nb-book-new-plus">+</span>
+          <span>Neues Notizbuch</span>
+        </button>
       </div>
     `;
-    document.getElementById('newNbBtn').onclick = () => {
-      const title = prompt('Titel des neuen Notizbuchs:') || 'Neues Notizbuch';
-      d.notebooks.push({ id: 'nb_' + Date.now(), title, pages: [{ id: 'p_1', template: 'liniert_karo', size: 'a4_p', strokes: [], texts: [] }] });
-      save(); render();
-    };
-    box.querySelectorAll('[data-open-nb]').forEach((b) => {
-      b.onclick = () => {
-        const nb = d.notebooks.find((x) => x.id === b.dataset.openNb);
-        if (nb) openNotebook(nb, d);
+
+    document.getElementById('newNbBtn').onclick = () => openNotebookMetaModal(d);
+    document.getElementById('newNbCoverBtn').onclick = () => openNotebookMetaModal(d);
+
+    box.querySelectorAll('[data-open-nb]').forEach((el) => {
+      el.onclick = () => {
+        const nb = d.notebooks.find((x) => x.id === el.dataset.openNb);
+        if (nb) {
+          if (nb.title === 'Hauptnotizbuch' && sub) nb.title = sub.title;
+          openNotebook(nb, d);
+        }
+      };
+    });
+    box.querySelectorAll('[data-edit-nb]').forEach((b) => {
+      b.onclick = (ev) => {
+        ev.stopPropagation();
+        const nb = d.notebooks.find((x) => x.id === b.dataset.editNb);
+        if (nb) openNotebookMetaModal(d, nb);
       };
     });
     box.querySelectorAll('[data-del-nb]').forEach((b) => {
-      b.onclick = () => {
+      b.onclick = (ev) => {
+        ev.stopPropagation();
         if (d.notebooks.length <= 1) return;
         d.notebooks = d.notebooks.filter((x) => x.id !== b.dataset.delNb);
         save(); render();

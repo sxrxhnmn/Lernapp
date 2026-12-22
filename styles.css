@@ -1924,3 +1924,381 @@ input[type="checkbox"] {
   align-items: center;
   gap: 6px;
 }
+
+/* =====================================================================
+ * Tactile Stationery & Editorial Depth Upgrade (Matcha-Latte & Salbei)
+ * ===================================================================== */
+html, body {
+  background-color: #EFECE3;
+  background-image:
+    radial-gradient(ellipse 85% 45% at 12% 0%, rgba(154, 181, 159, 0.28) 0%, transparent 62%),
+    radial-gradient(ellipse 75% 40% at 92% 8%, rgba(196, 178, 162, 0.22) 0%, transparent 58%),
+    radial-gradient(rgba(58, 76, 62, 0.055) 1px, transparent 1px),
+    linear-gradient(180deg, #F4F1E8 0%, #EAE6DA 100%);
+  background-size: 100% 100%, 100% 100%, 22px 22px, 100% 100%;
+  background-attachment: fixed;
+}
+
+.app-header {
+  background: rgba(252, 250, 244, 0.88);
+  border-bottom: 1px solid rgba(55, 78, 61, 0.14);
+  box-shadow: 0 4px 20px rgba(28, 40, 30, 0.04);
+}
+
+/* Ruhige Datumszeile statt Tannengrün-Erklärbox */
+.home-date-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  margin-bottom: 20px;
+  border-radius: 999px;
+  background: rgba(252, 251, 247, 0.85);
+  border: 1px solid rgba(63, 94, 72, 0.16);
+  box-shadow: 0 2px 8px rgba(24, 34, 26, 0.04);
+  font-family: var(--font-ui);
+  font-size: 12px;
+}
+.home-date-text { font-weight: 600; color: var(--accent-deep); }
+.home-date-sep { color: var(--muted); }
+.home-date-sub { color: var(--muted); letter-spacing: 0.02em; }
+
+/* Plastischere Hauptrechtsgebiets-Karten mit Buchleinen-Struktur & doppeltem Rahmen */
+.area-card {
+  background-image:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.46) 0%, rgba(255, 255, 255, 0) 55%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(35, 42, 36, 0.015) 0px,
+      rgba(35, 42, 36, 0.015) 1px,
+      transparent 1px,
+      transparent 4px
+    );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.72),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.35),
+    0 4px 12px rgba(28, 40, 30, 0.06),
+    0 14px 30px rgba(28, 40, 30, 0.06);
+}
+.area-card:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    0 10px 24px rgba(28, 40, 30, 0.1),
+    0 22px 44px rgba(28, 40, 30, 0.08);
+}
+
+/* Panels & Teilgebiets-Karten mit feiner Editorial-Kante */
+.panel {
+  background: linear-gradient(180deg, #FDFCF9 0%, #FAF8F2 100%);
+  border: 1px solid #D9DDD4;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 2px 8px rgba(24, 34, 26, 0.04),
+    0 14px 34px rgba(24, 34, 26, 0.06);
+}
+.subject-card {
+  background: linear-gradient(180deg, #FDFCF9 0%, #F9F7F0 100%);
+  border: 1px solid #D9DDD4;
+  border-left: 3.5px solid #B6C7B9;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 3px 10px rgba(24, 34, 26, 0.045);
+}
+.subject-card:hover {
+  border-color: var(--accent);
+  border-left-color: var(--accent);
+  background: linear-gradient(180deg, #F6FAF5 0%, #EEF4EC 100%);
+}
+.ws-card {
+  background: linear-gradient(180deg, #FDFCF9 0%, #F8F6EF 100%);
+  border: 1px solid #D9DDD4;
+}
+
+/* =====================================================================
+ * GoodNotes-5 Buchumschlag-Regal im Reiter „Notizbuch“
+ * ===================================================================== */
+.nb-shelf-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(172px, 1fr));
+  gap: 26px 22px;
+  padding: 8px 4px 12px;
+}
+.nb-book-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.nb-book-cover {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4.05;
+  border-radius: 5px 15px 15px 5px;
+  cursor: pointer;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 20px 16px 20px 26px;
+  box-shadow:
+    -2px 0 0 rgba(0, 0, 0, 0.14) inset,
+    0 1px 0 rgba(255, 255, 255, 0.35) inset,
+    3px 4px 0 #F4F1E8,
+    4px 5px 0 #D5D2C6,
+    0 14px 28px rgba(22, 32, 24, 0.22);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+}
+.nb-book-cover:hover {
+  transform: translateY(-6px) rotate(-0.6deg);
+  box-shadow:
+    -2px 0 0 rgba(0, 0, 0, 0.14) inset,
+    0 1px 0 rgba(255, 255, 255, 0.4) inset,
+    4px 6px 0 #F4F1E8,
+    5px 7px 0 #CFCBC0,
+    0 22px 38px rgba(22, 32, 24, 0.28);
+}
+.nb-book-cover:active {
+  transform: translateY(-2px) scale(0.985);
+}
+
+/* Buchleinen-Struktur & 5 Umschlagfarben */
+.nb-cover-salbei {
+  background:
+    repeating-linear-gradient(45deg, rgba(255,255,255,0.03) 0 2px, transparent 2px 5px),
+    linear-gradient(150deg, #74927B 0%, #52705A 100%);
+}
+.nb-cover-tannengrun {
+  background:
+    repeating-linear-gradient(45deg, rgba(255,255,255,0.03) 0 2px, transparent 2px 5px),
+    linear-gradient(150deg, #355440 0%, #1E3326 100%);
+}
+.nb-cover-leinen {
+  background:
+    repeating-linear-gradient(45deg, rgba(35,42,36,0.025) 0 2px, transparent 2px 5px),
+    linear-gradient(150deg, #DFD8C8 0%, #C7BFA9 100%);
+}
+.nb-cover-terrakotta {
+  background:
+    repeating-linear-gradient(45deg, rgba(255,255,255,0.035) 0 2px, transparent 2px 5px),
+    linear-gradient(150deg, #B48583 0%, #8E6260 100%);
+}
+.nb-cover-schiefer {
+  background:
+    repeating-linear-gradient(45deg, rgba(255,255,255,0.035) 0 2px, transparent 2px 5px),
+    linear-gradient(150deg, #758EA6 0%, #526B82 100%);
+}
+
+/* Buchrücken links */
+.nb-book-spine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 18px;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.28) 0%,
+    rgba(255, 255, 255, 0.16) 45%,
+    rgba(0, 0, 0, 0.18) 85%,
+    rgba(255, 255, 255, 0.12) 100%
+  );
+  border-right: 1px solid rgba(0, 0, 0, 0.16);
+}
+
+/* Elastisches Verschlussband rechts (Moleskine/Leuchtturm-Stil) */
+.nb-book-band {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 14px;
+  width: 9px;
+  background: rgba(20, 28, 22, 0.22);
+  box-shadow: -1px 0 2px rgba(0, 0, 0, 0.18), 1px 0 0 rgba(255, 255, 255, 0.15);
+}
+
+/* Geprägtes Etikett auf dem Umschlag */
+.nb-book-plate {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  background: #FCFBF6;
+  border: 1px solid rgba(35, 42, 36, 0.14);
+  border-radius: 8px;
+  padding: 14px 12px;
+  text-align: center;
+  box-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.14),
+    inset 0 0 0 3px #FCFBF6,
+    inset 0 0 0 4px rgba(63, 94, 72, 0.22);
+}
+.nb-book-kicker {
+  font-family: var(--font-ui);
+  font-size: 9.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent-soft);
+  margin-bottom: 5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.nb-book-title {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.12;
+  color: var(--ink);
+  word-break: break-word;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.nb-book-rule {
+  width: 28px;
+  height: 1.5px;
+  background: rgba(63, 94, 72, 0.35);
+  margin: 8px auto 7px;
+  border-radius: 99px;
+}
+.nb-book-pages {
+  font-family: var(--font-ui);
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+/* Dezentes §-Prägesiegel unten */
+.nb-book-seal {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-35%);
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.35);
+  pointer-events: none;
+}
+.nb-cover-leinen .nb-book-seal { color: rgba(35, 42, 36, 0.22); }
+
+/* Kleine Aktions-Icons oben rechts am Umschlag (Bearbeiten / Löschen) */
+.nb-book-actions {
+  position: absolute;
+  top: 9px;
+  right: 9px;
+  z-index: 4;
+  display: flex;
+  gap: 4px;
+}
+.nb-book-act-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(28, 38, 30, 0.45);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  color: #FFFFFF;
+  font-size: 13px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  transition: background 0.14s ease, transform 0.12s ease;
+}
+.nb-book-act-btn:hover { background: rgba(28, 38, 30, 0.78); transform: scale(1.06); }
+.nb-book-del:hover { background: #B03A2E; }
+
+.nb-book-caption {
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  text-align: center;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* „+ Neues Notizbuch“ Karte im Buchformat */
+.nb-book-new {
+  width: 100%;
+  aspect-ratio: 3 / 4.05;
+  border-radius: 5px 15px 15px 5px;
+  border: 2px dashed #BCC6BA;
+  background: rgba(252, 251, 247, 0.65);
+  color: var(--accent);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.18s ease;
+}
+.nb-book-new:hover {
+  border-color: var(--accent);
+  background: var(--surface-soft);
+  transform: translateY(-4px);
+}
+.nb-book-new-plus {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--surface-soft);
+  color: var(--accent-deep);
+  font-size: 24px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+}
+
+/* Umschlagfarben-Auswahl im Modal */
+.cover-picker-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+.cover-swatch {
+  height: 46px;
+  border-radius: 10px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 4px;
+  font-size: 10px;
+  font-weight: 600;
+  color: #FFFFFF;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.cover-swatch:hover { transform: translateY(-1px); }
+.cover-swatch.active {
+  border-color: #FFFFFF;
+  box-shadow: 0 0 0 2.5px var(--accent);
+}
+.cover-swatch-salbei { background: linear-gradient(150deg, #74927B, #52705A); }
+.cover-swatch-tannengrun { background: linear-gradient(150deg, #355440, #1E3326); }
+.cover-swatch-leinen { background: linear-gradient(150deg, #DFD8C8, #C7BFA9); color: #232A24; text-shadow: none; }
+.cover-swatch-terrakotta { background: linear-gradient(150deg, #B48583, #8E6260); }
+.cover-swatch-schiefer { background: linear-gradient(150deg, #758EA6, #526B82); }
+
+/* Scharfe Textdarstellung im Notizbuch-Textlayer */
+#nbTextLayer {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+.nb-textbox-content {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}

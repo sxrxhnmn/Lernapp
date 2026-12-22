@@ -197,14 +197,35 @@ window.RLNotebook = (function () {
     return true;
   }
 
+  function updateTextLayerLayout() {
+    if (!textLayer) return;
+    const dim = pageDim();
+    // KEIN CSS scale() -> Safari rendert Vektorschrift bei jedem Zoom (50%–700%) gestochen scharf!
+    textLayer.style.transform = 'none';
+    textLayer.style.left = `${panX}px`;
+    textLayer.style.top = `${panY}px`;
+    textLayer.style.width = `${dim.w * zoom}px`;
+    textLayer.style.height = `${dim.h * zoom}px`;
+    textLayer.style.overflow = 'hidden';
+
+    const p = curPage();
+    const map = new Map(p.texts.map((t) => [t.id, t]));
+    textLayer.querySelectorAll('.nb-textbox').forEach((box) => {
+      const t = map.get(box.dataset.boxId);
+      if (!t) return;
+      box.style.left = `${t.x * zoom}px`;
+      box.style.top = `${t.y * zoom}px`;
+      box.style.fontSize = `${(t.size || defaultFontSize) * zoom}px`;
+      box.style.padding = `${Math.max(2, 4 * zoom)}px ${Math.max(3, 6 * zoom)}px`;
+    });
+  }
+
   function renderCameraNow() {
     cameraRaf = null;
     if (!ensureCanvasSize()) return;
     clampCamera();
     if (stage) stage.style.transform = 'none';
-    if (textLayer) {
-      textLayer.style.transform = `translate3d(${panX}px, ${panY}px, 0) scale(${zoom})`;
-    }
+    updateTextLayerLayout();
     redrawMainCanvas();
     if (activeStroke || lassoPath || cropRect) redrawLiveCanvas();
     const zEl = document.getElementById('nbZoomLabel');
@@ -709,6 +730,9 @@ window.RLNotebook = (function () {
 
   function finishTextEditing() {
     if (!editingTextId && !selectedTextId) return false;
+    if (document.activeElement && textLayer && textLayer.contains(document.activeElement)) {
+      try { document.activeElement.blur(); } catch {}
+    }
     cleanupEmptyTextBoxes();
     selectedTextId = null;
     editingTextId = null;
@@ -717,22 +741,46 @@ window.RLNotebook = (function () {
     return true;
   }
 
+  function createTextBoxAt(clientX, clientY) {
+    const raw = screenToWorld(clientX, clientY);
+    const dim = pageDim();
+    if (raw.x < 0 || raw.x > dim.w || raw.y < 0 || raw.y > dim.h) return false;
+    pushUndo();
+    const t = {
+      id: 't_' + Date.now(),
+      x: clamp(raw.x, 4, dim.w - 80),
+      y: clamp(raw.y, 4, dim.h - 32),
+      text: '',
+      font: defaultFont,
+      size: defaultFontSize,
+      color: getTextColor()
+    };
+    curPage().texts.push(t);
+    selectedTextId = t.id;
+    editingTextId = t.id;
+    renderTextLayer();
+    focusText(t.id);
+    scheduleSave(200);
+    return true;
+  }
+
   function renderTextLayer() {
     if (!textLayer) return;
     const p = curPage();
     textLayer.innerHTML = '';
-    textLayer.style.transform = `translate3d(${panX}px, ${panY}px, 0) scale(${zoom})`;
 
     for (const t of p.texts) {
       const isEditing = editingTextId === t.id;
       const isSelected = selectedTextId === t.id && !isEditing;
       const box = document.createElement('div');
+      box.dataset.boxId = t.id;
       box.className = 'nb-textbox' + (isSelected ? ' selected' : '') + (isEditing ? ' editing' : '');
-      box.style.left = `${t.x}px`;
-      box.style.top = `${t.y}px`;
+      box.style.left = `${t.x * zoom}px`;
+      box.style.top = `${t.y * zoom}px`;
       box.style.color = t.color || getTextColor();
       box.style.fontFamily = `'${t.font || defaultFont}', 'Bubblegum Sans', sans-serif`;
-      box.style.fontSize = `${t.size || defaultFontSize}px`;
+      box.style.fontSize = `${(t.size || defaultFontSize) * zoom}px`;
+      box.style.padding = `${Math.max(2, 4 * zoom)}px ${Math.max(3, 6 * zoom)}px`;
 
       if (isSelected) {
         const mini = document.createElement('div');
@@ -783,6 +831,7 @@ window.RLNotebook = (function () {
       box.appendChild(content);
 
       let dragState = null;
+      box.addEventListener('touchstart', (ev) => { ev.stopPropagation(); }, { passive: true });
       box.onpointerdown = (ev) => {
         if (editingTextId === t.id) {
           ev.stopPropagation();
@@ -806,8 +855,8 @@ window.RLNotebook = (function () {
         const dim = pageDim();
         t.x = clamp(dragState.ox + (ev.clientX - dragState.x) / zoom, 0, dim.w - 40);
         t.y = clamp(dragState.oy + (ev.clientY - dragState.y) / zoom, 0, dim.h - 24);
-        box.style.left = `${t.x}px`;
-        box.style.top = `${t.y}px`;
+        box.style.left = `${t.x * zoom}px`;
+        box.style.top = `${t.y * zoom}px`;
       };
       box.onpointerup = () => {
         if (dragState) { dragState = null; scheduleSave(200); }
@@ -822,6 +871,7 @@ window.RLNotebook = (function () {
 
       textLayer.appendChild(box);
     }
+    updateTextLayerLayout();
   }
 
   function focusText(id) {
@@ -947,11 +997,18 @@ window.RLNotebook = (function () {
       }
       if (touchPan && fingers.length === 0) {
         const wasTap = !touchPan.moved;
+        const tapX = touchPan.x, tapY = touchPan.y;
         touchPan = null;
         isTouchGesturing = false;
         if (wasTap) {
-          // 1-Finger-Tipp neben Textfeld beendet Bearbeitung auch im Pencil-Modus
-          if (editingTextId || selectedTextId) finishTextEditing();
+          hideAllPopovers();
+          if (editingTextId || selectedTextId) {
+            // 1. Tipp daneben -> Textfeld schließen & Rand ausblenden
+            finishTextEditing();
+          } else if (tool === 'text') {
+            // 2. Tipp (kein Textfeld mehr offen) -> neues Textfeld öffnen
+            createTextBoxAt(tapX, tapY);
+          }
         } else {
           startMomentum();
         }
@@ -1148,22 +1205,7 @@ window.RLNotebook = (function () {
 
       // 2. Tipp (wenn kein Textfeld mehr aktiv ist) -> neues Textfeld öffnen
       if (tool === 'text') {
-        pushUndo();
-        const t = {
-          id: 't_' + Date.now(),
-          x: clamp(pt.x, 4, dim.w - 80),
-          y: clamp(pt.y, 4, dim.h - 32),
-          text: '',
-          font: defaultFont,
-          size: defaultFontSize,
-          color: getTextColor()
-        };
-        curPage().texts.push(t);
-        selectedTextId = t.id;
-        editingTextId = t.id;
-        renderTextLayer();
-        focusText(t.id);
-        scheduleSave(200);
+        createTextBoxAt(e.clientX, e.clientY);
         return;
       }
 
