@@ -50,7 +50,11 @@ window.RLNotebook = (function () {
   let pageIndex = 0;
 
   // DOM & Contexts
-  let viewport, stage, mainCanvas, liveCanvas, textLayer, mainCtx, liveCtx;
+  let viewport, stage, mainCanvas, crispCanvas, liveCanvas, textLayer, mainCtx, crispCtx, liveCtx;
+  let backingScale = 2.4;
+  let crispTimer = null;
+  let crispVisible = false;
+  const smoothCache = new WeakMap();
 
   // Werkzeuge & Stil
   let tool = 'pen'; // pen | eraser | highlighter | shape | lasso | text | crop | laser
@@ -145,7 +149,10 @@ window.RLNotebook = (function () {
   }
 
   /* =====================================================================
-   * 1. Kamera & Live-Vektor-Zoom (kein Abschneiden, kein Springen)
+   * 1. 120Hz Pure-GPU-Zoom (Full-Page Backing + Crisp High-Zoom Overlay)
+   *    - Während Pinch/Scroll: NUR CSS translate3d + scale -> 0 ms Lag,
+   *      kein Abschneiden, weil #nbMainCanvas immer das ganze Blatt enthält.
+   *    - Nach dem Loslassen bei hohem Zoom (>180 %): Vektor-Crisp-Overlay.
    * ===================================================================== */
   function getMinZoom() {
     if (!viewport) return 0.5;
@@ -172,35 +179,100 @@ window.RLNotebook = (function () {
     if (!Number.isFinite(panY)) panY = 0;
   }
 
-  function ensureCanvasSize() {
-    if (!viewport || !mainCanvas || !liveCanvas) return false;
+  function ensureViewportCanvases() {
+    if (!viewport || !liveCanvas || !crispCanvas) return false;
     const vw = viewport.clientWidth;
     const vh = viewport.clientHeight;
     if (vw < 10 || vh < 10) return false;
-
     const dpr = getDpr();
     const pw = Math.round(vw * dpr);
     const ph = Math.round(vh * dpr);
 
-    if (mainCanvas.width !== pw || mainCanvas.height !== ph) {
-      mainCanvas.width = pw;
-      mainCanvas.height = ph;
-      mainCanvas.style.width = `${vw}px`;
-      mainCanvas.style.height = `${vh}px`;
-    }
     if (liveCanvas.width !== pw || liveCanvas.height !== ph) {
       liveCanvas.width = pw;
       liveCanvas.height = ph;
       liveCanvas.style.width = `${vw}px`;
       liveCanvas.style.height = `${vh}px`;
     }
+    if (crispCanvas.width !== pw || crispCanvas.height !== ph) {
+      crispCanvas.width = pw;
+      crispCanvas.height = ph;
+      crispCanvas.style.width = `${vw}px`;
+      crispCanvas.style.height = `${vh}px`;
+    }
     return true;
+  }
+
+  function ensureMainBackingSize() {
+    if (!stage || !mainCanvas) return false;
+    const dim = pageDim();
+    backingScale = clamp(2200 / Math.max(dim.w, dim.h), 1.5, 2.5);
+    const bw = Math.round(dim.w * backingScale);
+    const bh = Math.round(dim.h * backingScale);
+
+    stage.style.width = `${dim.w}px`;
+    stage.style.height = `${dim.h}px`;
+    if (mainCanvas.width !== bw || mainCanvas.height !== bh) {
+      mainCanvas.width = bw;
+      mainCanvas.height = bh;
+    }
+    return true;
+  }
+
+  function hideCrispOverlay() {
+    clearTimeout(crispTimer);
+    if (crispVisible && crispCanvas) {
+      crispCanvas.style.opacity = '0';
+      crispVisible = false;
+    }
+  }
+
+  function scheduleCrispOverlay(delay = 110) {
+    clearTimeout(crispTimer);
+    if (zoom <= 1.8) {
+      hideCrispOverlay();
+      return;
+    }
+    crispTimer = setTimeout(() => {
+      if (touchPinch || touchPan || momentumRaf || isDrawing) return;
+      renderCrispOverlayNow();
+    }, delay);
+  }
+
+  function renderCrispOverlayNow() {
+    if (!crispCtx || !crispCanvas || !ensureViewportCanvases()) return;
+    if (zoom <= 1.8) {
+      hideCrispOverlay();
+      return;
+    }
+    const dpr = getDpr();
+    const p = curPage();
+    const dim = pageDim();
+    crispCtx.save();
+    crispCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    crispCtx.clearRect(0, 0, viewport.clientWidth, viewport.clientHeight);
+    crispCtx.translate(panX, panY);
+    crispCtx.scale(zoom, zoom);
+
+    crispCtx.beginPath();
+    crispCtx.rect(0, 0, dim.w, dim.h);
+    crispCtx.clip();
+
+    drawTemplate(crispCtx, p, dim);
+    for (const st of p.strokes) {
+      drawStrokePath(crispCtx, st, selectedIds.has(st.id));
+    }
+    const selBox = getSelectionBounds();
+    if (selBox) drawSelectionBox(crispCtx, selBox);
+
+    crispCtx.restore();
+    crispCanvas.style.opacity = '1';
+    crispVisible = true;
   }
 
   function updateTextLayerLayout() {
     if (!textLayer) return;
     const dim = pageDim();
-    // KEIN CSS scale() -> Safari rendert Vektorschrift bei jedem Zoom (50%–700%) gestochen scharf!
     textLayer.style.transform = 'none';
     textLayer.style.left = `${panX}px`;
     textLayer.style.top = `${panY}px`;
@@ -209,6 +281,7 @@ window.RLNotebook = (function () {
     textLayer.style.overflow = 'hidden';
 
     const p = curPage();
+    if (!p.texts.length) return;
     const map = new Map(p.texts.map((t) => [t.id, t]));
     textLayer.querySelectorAll('.nb-textbox').forEach((box) => {
       const t = map.get(box.dataset.boxId);
@@ -220,21 +293,32 @@ window.RLNotebook = (function () {
     });
   }
 
-  function renderCameraNow() {
+  // Ultraleichtes 120Hz-GPU-Update (KEIN Canvas-Redraw während der Geste!)
+  function applyGpuCameraNow() {
     cameraRaf = null;
-    if (!ensureCanvasSize()) return;
+    if (!stage || !viewport) return;
     clampCamera();
-    if (stage) stage.style.transform = 'none';
+    stage.style.transform = `translate3d(${panX}px, ${panY}px, 0) scale(${zoom})`;
     updateTextLayerLayout();
-    redrawMainCanvas();
-    if (activeStroke || lassoPath || cropRect) redrawLiveCanvas();
     const zEl = document.getElementById('nbZoomLabel');
     if (zEl) zEl.textContent = `${Math.round(zoom * 100)}%`;
   }
 
   function requestCameraRender() {
+    hideCrispOverlay();
     if (cameraRaf) return;
-    cameraRaf = requestAnimationFrame(renderCameraNow);
+    cameraRaf = requestAnimationFrame(applyGpuCameraNow);
+  }
+
+  function renderCameraNow() {
+    ensureMainBackingSize();
+    ensureViewportCanvases();
+    applyGpuCameraNow();
+    if (zoom > 1.8 && !touchPinch && !touchPan && !momentumRaf) {
+      renderCrispOverlayNow();
+    } else {
+      hideCrispOverlay();
+    }
   }
 
   function zoomAt(factor, clientX, clientY) {
@@ -248,6 +332,7 @@ window.RLNotebook = (function () {
     panX = sx - wx * zoom;
     panY = sy - wy * zoom;
     requestCameraRender();
+    scheduleCrispOverlay(120);
   }
 
   function fitPageToViewport() {
@@ -256,9 +341,13 @@ window.RLNotebook = (function () {
       requestAnimationFrame(fitPageToViewport);
       return;
     }
+    ensureMainBackingSize();
+    ensureViewportCanvases();
     zoom = getMinZoom();
     clampCamera();
-    renderCameraNow();
+    redrawMainCanvas();
+    applyGpuCameraNow();
+    hideCrispOverlay();
   }
 
   function screenToWorld(clientX, clientY) {
@@ -276,17 +365,25 @@ window.RLNotebook = (function () {
   function startMomentum() {
     stopMomentum();
     const step = () => {
-      if (Math.hypot(velX, velY) < 0.3) { momentumRaf = null; return; }
+      if (Math.hypot(velX, velY) < 0.3) {
+        momentumRaf = null;
+        scheduleCrispOverlay(60);
+        return;
+      }
       const prevX = panX, prevY = panY;
       panX += velX;
       panY += velY;
       clampCamera();
       if (Math.abs(panX - prevX) < 0.05) velX = 0;
       if (Math.abs(panY - prevY) < 0.05) velY = 0;
-      velX *= 0.88;
-      velY *= 0.88;
-      renderCameraNow();
-      if (Math.hypot(velX, velY) < 0.3) { momentumRaf = null; return; }
+      velX *= 0.89;
+      velY *= 0.89;
+      applyGpuCameraNow();
+      if (Math.hypot(velX, velY) < 0.3) {
+        momentumRaf = null;
+        scheduleCrispOverlay(60);
+        return;
+      }
       momentumRaf = requestAnimationFrame(step);
     };
     momentumRaf = requestAnimationFrame(step);
@@ -430,7 +527,12 @@ window.RLNotebook = (function () {
       return;
     }
 
-    const smooth = smoothPoints(st.pts);
+    let smooth = smoothCache.get(st);
+    if (!smooth || smooth._srcLen !== st.pts.length) {
+      smooth = smoothPoints(st.pts);
+      smooth._srcLen = st.pts.length;
+      smoothCache.set(st, smooth);
+    }
     if (st.penKind === 'fountain' && st.tool === 'pen') {
       for (let i = 1; i < smooth.length - 1; i++) {
         const prev = smooth[i - 1], curr = smooth[i], next = smooth[i + 1];
@@ -477,23 +579,24 @@ window.RLNotebook = (function () {
     return { minX: minX - pad, minY: minY - pad, maxX: maxX + pad, maxY: maxY + pad };
   }
 
+  function drawSelectionBox(ctx, selBox) {
+    ctx.save();
+    ctx.strokeStyle = '#4F6E57';
+    ctx.fillStyle = 'rgba(79, 110, 87, 0.06)';
+    ctx.setLineDash([5, 4]);
+    ctx.lineWidth = 1.4;
+    ctx.fillRect(selBox.minX, selBox.minY, selBox.maxX - selBox.minX, selBox.maxY - selBox.minY);
+    ctx.strokeRect(selBox.minX, selBox.minY, selBox.maxX - selBox.minX, selBox.maxY - selBox.minY);
+    ctx.restore();
+  }
+
   function redrawMainCanvas() {
-    if (!mainCtx || !mainCanvas) return;
-    const dpr = getDpr();
+    if (!mainCtx || !mainCanvas || !ensureMainBackingSize()) return;
     const p = curPage();
     const dim = pageDim();
     mainCtx.save();
-    mainCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    mainCtx.clearRect(0, 0, viewport.clientWidth, viewport.clientHeight);
-    mainCtx.translate(panX, panY);
-    mainCtx.scale(zoom, zoom);
-
-    mainCtx.shadowColor = 'rgba(22, 32, 24, 0.14)';
-    mainCtx.shadowBlur = 20;
-    mainCtx.shadowOffsetY = 6;
-    mainCtx.fillStyle = '#FFFFFF';
-    mainCtx.fillRect(0, 0, dim.w, dim.h);
-    mainCtx.shadowColor = 'transparent';
+    mainCtx.setTransform(backingScale, 0, 0, backingScale, 0, 0);
+    mainCtx.clearRect(0, 0, dim.w, dim.h);
 
     drawTemplate(mainCtx, p, dim);
 
@@ -505,33 +608,36 @@ window.RLNotebook = (function () {
       drawStrokePath(mainCtx, st, selectedIds.has(st.id));
     }
     const selBox = getSelectionBounds();
-    if (selBox) {
-      mainCtx.save();
-      mainCtx.strokeStyle = '#4F6E57';
-      mainCtx.fillStyle = 'rgba(79, 110, 87, 0.06)';
-      mainCtx.setLineDash([5 / zoom, 4 / zoom]);
-      mainCtx.lineWidth = 1.4 / zoom;
-      mainCtx.fillRect(selBox.minX, selBox.minY, selBox.maxX - selBox.minX, selBox.maxY - selBox.minY);
-      mainCtx.strokeRect(selBox.minX, selBox.minY, selBox.maxX - selBox.minX, selBox.maxY - selBox.minY);
-      mainCtx.restore();
-    }
+    if (selBox) drawSelectionBox(mainCtx, selBox);
     mainCtx.restore();
     mainCtx.restore();
+
+    if (crispVisible) renderCrispOverlayNow();
   }
 
   function drawSingleStrokeToMain(st) {
     if (!mainCtx || !mainCanvas || !st) return;
-    const dpr = getDpr();
     const dim = pageDim();
     mainCtx.save();
-    mainCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    mainCtx.translate(panX, panY);
-    mainCtx.scale(zoom, zoom);
+    mainCtx.setTransform(backingScale, 0, 0, backingScale, 0, 0);
     mainCtx.beginPath();
     mainCtx.rect(0, 0, dim.w, dim.h);
     mainCtx.clip();
     drawStrokePath(mainCtx, st, false);
     mainCtx.restore();
+
+    if (crispVisible && crispCtx && crispCanvas) {
+      const dpr = getDpr();
+      crispCtx.save();
+      crispCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      crispCtx.translate(panX, panY);
+      crispCtx.scale(zoom, zoom);
+      crispCtx.beginPath();
+      crispCtx.rect(0, 0, dim.w, dim.h);
+      crispCtx.clip();
+      drawStrokePath(crispCtx, st, false);
+      crispCtx.restore();
+    }
   }
 
   function redrawLiveCanvas() {
@@ -914,7 +1020,9 @@ window.RLNotebook = (function () {
     // --- 2-Finger-Pinch-Zoom & 1-Finger-Scroll direkt über TouchEvents (100 % stabil auf iPadOS) ---
     viewport.addEventListener('touchstart', (e) => {
       if (e.target && e.target.closest && (e.target.closest('.nb-textbox') || e.target.closest('.nb-floating-bar'))) return;
-      const fingers = [...e.touches].filter((t) => t.touchType !== 'stylus' && !isPalmTouch(t));
+      const nonStylus = [...e.touches].filter((t) => t.touchType !== 'stylus');
+      // Bei 2+ Fingern keinen Finger wegen radiusX verwerfen (verhindert Hängen beim Pinch-Zoom!)
+      const fingers = nonStylus.length >= 2 ? nonStylus : nonStylus.filter((t) => !isPalmTouch(t));
 
       if (fingers.length >= 2) {
         e.preventDefault();
@@ -951,7 +1059,9 @@ window.RLNotebook = (function () {
 
     viewport.addEventListener('touchmove', (e) => {
       if (e.target && e.target.closest && (e.target.closest('.nb-textbox') || e.target.closest('.nb-floating-bar'))) return;
-      const fingers = [...e.touches].filter((t) => t.touchType !== 'stylus' && !isPalmTouch(t));
+      const nonStylus = [...e.touches].filter((t) => t.touchType !== 'stylus');
+      // Bei 2+ Fingern keinen Finger wegen radiusX verwerfen (verhindert Hängen beim Pinch-Zoom!)
+      const fingers = nonStylus.length >= 2 ? nonStylus : nonStylus.filter((t) => !isPalmTouch(t));
 
       if (fingers.length >= 2 && touchPinch) {
         e.preventDefault();
@@ -985,13 +1095,15 @@ window.RLNotebook = (function () {
     }, { passive: false });
 
     const onTouchEnd = (e) => {
-      const fingers = [...e.touches].filter((t) => t.touchType !== 'stylus' && !isPalmTouch(t));
+      const nonStylus = [...e.touches].filter((t) => t.touchType !== 'stylus');
+      // Bei 2+ Fingern keinen Finger wegen radiusX verwerfen (verhindert Hängen beim Pinch-Zoom!)
+      const fingers = nonStylus.length >= 2 ? nonStylus : nonStylus.filter((t) => !isPalmTouch(t));
       if (touchPinch && fingers.length < 2) {
         touchPinch = null;
         touchPan = null; // Kein Sprung beim Loslassen eines von 2 Fingern!
         if (fingers.length === 0) {
           isTouchGesturing = false;
-          requestCameraRender();
+          scheduleCrispOverlay(80);
         }
         return;
       }
@@ -1028,6 +1140,7 @@ window.RLNotebook = (function () {
         panX -= e.deltaX;
         panY -= e.deltaY;
         requestCameraRender();
+        scheduleCrispOverlay(120);
       }
     }, { passive: false });
 
@@ -2166,9 +2279,11 @@ window.RLNotebook = (function () {
     viewport = document.getElementById('nbViewport');
     stage = document.getElementById('nbStage');
     mainCanvas = document.getElementById('nbMainCanvas');
+    crispCanvas = document.getElementById('nbCrispCanvas');
     liveCanvas = document.getElementById('nbLiveCanvas');
     textLayer = document.getElementById('nbTextLayer');
     mainCtx = mainCanvas.getContext('2d');
+    crispCtx = crispCanvas.getContext('2d');
     liveCtx = liveCanvas.getContext('2d');
 
     document.getElementById('nbDocTitle').textContent = nb.title || 'Notizbuch';

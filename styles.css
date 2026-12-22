@@ -2302,3 +2302,85 @@ html, body {
   -webkit-font-smoothing: antialiased;
   text-rendering: geometricPrecision;
 }
+
+/* =====================================================================
+ * Startseiten-Architekturbild („LAW AND JUSTICE“) & 120Hz GPU-Zoom
+ * ===================================================================== */
+.home-photo-banner {
+  position: relative;
+  margin: 0 0 26px 0;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(55, 78, 61, 0.18);
+  box-shadow:
+    0 4px 14px rgba(24, 34, 26, 0.08),
+    0 18px 40px rgba(24, 34, 26, 0.11);
+  background: #DCD8CE;
+  max-height: 250px;
+}
+.home-photo-img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  object-position: center 52%;
+  display: block;
+  filter: contrast(1.03) saturate(0.92);
+}
+.home-photo-banner::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(28, 42, 31, 0.04) 45%, rgba(28, 42, 31, 0.36) 100%);
+  pointer-events: none;
+}
+.home-photo-meta {
+  position: absolute;
+  bottom: 12px;
+  right: 16px;
+  z-index: 2;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(252, 251, 247, 0.86);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  font-family: var(--font-ui);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #233B2C;
+}
+@media (max-width: 720px) {
+  .home-photo-banner, .home-photo-img { height: 170px; max-height: 170px; }
+}
+
+/* 120Hz GPU-Komposit-Stage für das Notizbuch (kein Abschneiden, kein Ruckeln) */
+#nbStage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  inset: auto;
+  background: #FFFFFF;
+  transform-origin: 0 0;
+  will-change: transform;
+  box-shadow: 0 10px 30px rgba(22, 32, 24, 0.16);
+}
+#nbMainCanvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+#nbCrispCanvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  opacity: 0;
+  display: block;
+}
+#nbLiveCanvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  display: block;
+}

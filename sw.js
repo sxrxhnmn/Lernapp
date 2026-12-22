@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ratio-legis-v14';
+const CACHE_NAME = 'ratio-legis-v15';
 const ASSETS = [
   './',
   './index.html',
