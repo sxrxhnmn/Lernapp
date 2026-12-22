@@ -34,7 +34,8 @@ window.RLNotebook = (function () {
   let pageIndex = 0;
 
   let viewport, stage, mainCanvas, liveCanvas, textLayer, mainCtx, liveCtx;
-  let tool = 'pen'; // pen | ballpoint | highlighter | eraser | shape | lasso | text | laser | crop
+  let tool = 'pen'; // pen | highlighter | eraser | shape | lasso | text | laser | crop
+  let penKind = 'ballpoint'; // ballpoint | fountain
   let penColor = '#232A24';
   let hlColor = '#E7D36C';
   let eraserMode = 'stroke'; // stroke | precision
@@ -59,11 +60,14 @@ window.RLNotebook = (function () {
   let momentumRaf = null;
   let velX = 0, velY = 0;
 
-  // Input / Palm rejection
+  // Input / Palm rejection & 240Hz Apple Pencil Capture
   let activePenId = null;
+  let drawingPointerId = null;
   let lastPenTime = 0;
   let isDrawing = false;
   let activeStroke = null;
+  let liveRaf = null;
+  let saveTimer = null;
   let shapeStart = null;
   let lassoPath = null;
   let selectedIds = new Set();
@@ -74,9 +78,22 @@ window.RLNotebook = (function () {
   let oneFingerPan = null;
   let undoStack = [];
   let redoStack = [];
-  let savedColors = ['#232A24', '#4F6E57', '#A87C7A', '#6B859E', '#3A5FCD', '#C0392B', '#E7D36C'];
-  let hsv = { h: 135, s: 0.2, v: 0.2 };
-  let isColorPicking = false;
+  const DEFAULT_PRESETS = [
+    '#232A24', '#5A625B', '#FFFFFF', '#4F6E57', '#7B9B82',
+    '#A87C7A', '#C0392B', '#D97757', '#E6A23C', '#E7D36C',
+    '#6B859E', '#3A5FCD', '#5B7DB1', '#8E6FA8', '#C47E9A',
+    '#F5DF6C', '#A8DFB8', '#F7B7B7', '#B8D4F2', '#D8C2F0'
+  ];
+  let penColorSlots = ['#232A24', '#4F6E57', '#C0392B'];
+  let activePenSlot = 0;
+  let hlColorSlots = ['#F5DF6C', '#A8DFB8', '#F7B7B7'];
+  let activeHlSlot = 0;
+  let customPresets = [];
+  let savedColors = ['#232A24', '#4F6E57', '#C0392B'];
+  let colorEditTab = 'presets'; // presets | custom
+  let editingPresetsMode = false;
+  let hsv = { h: 135, s: 0.28, v: 0.43 };
+  let isWheelDragging = false;
 
   function clamp(v, min, max) { return Math.min(max, Math.max(min, v)); }
   function fmtPt(n) { return `${Number(n).toFixed(1).replace('.', ',')} pt`; }
@@ -101,8 +118,43 @@ window.RLNotebook = (function () {
   /* ---------------------------------------------------------------------
    * Kamera & sprungfreier 700-%-Zoom (#nbStage + #nbTextLayer synchron)
    * --------------------------------------------------------------------- */
+  function getMinZoom() {
+    if (!viewport) return 0.5;
+    const dim = pageDim();
+    const vw = Math.max(1, viewport.clientWidth);
+    const vh = Math.max(1, viewport.clientHeight);
+    return clamp(Math.min(vw / dim.w, vh / dim.h), 0.25, 4.0);
+  }
+
+  function clampCamera() {
+    if (!viewport) return;
+    const dim = pageDim();
+    const vw = Math.max(1, viewport.clientWidth);
+    const vh = Math.max(1, viewport.clientHeight);
+    const minZ = getMinZoom();
+    if (!Number.isFinite(zoom) || zoom <= 0) zoom = minZ;
+    zoom = clamp(zoom, minZ, 7.0);
+    const pw = dim.w * zoom;
+    const ph = dim.h * zoom;
+
+    // Strikt am Blattrand begrenzen: kein Hinausscrollen über die Blattkanten
+    if (pw <= vw) {
+      panX = (vw - pw) / 2;
+    } else {
+      panX = clamp(panX, vw - pw, 0);
+    }
+    if (ph <= vh) {
+      panY = (vh - ph) / 2;
+    } else {
+      panY = clamp(panY, vh - ph, 0);
+    }
+    if (!Number.isFinite(panX)) panX = 0;
+    if (!Number.isFinite(panY)) panY = 0;
+  }
+
   function applyStagePreviewTransform() {
     if (!stage) return;
+    clampCamera();
     const scale = zoom / (renderZoom || 1);
     const tx = panX - renderPanX * scale;
     const ty = panY - renderPanY * scale;
@@ -144,6 +196,7 @@ window.RLNotebook = (function () {
       liveCanvas.style.height = `${vh}px`;
     }
 
+    clampCamera();
     renderZoom = zoom;
     renderPanX = panX;
     renderPanY = panY;
@@ -164,7 +217,7 @@ window.RLNotebook = (function () {
     const sy = clientY - rect.top;
     const wx = (sx - panX) / zoom;
     const wy = (sy - panY) / zoom;
-    zoom = clamp(zoom * factor, 0.5, 7.0);
+    zoom = clamp(zoom * factor, getMinZoom(), 7.0);
     panX = sx - wx * zoom;
     panY = sy - wy * zoom;
     applyStagePreviewTransform();
@@ -173,12 +226,8 @@ window.RLNotebook = (function () {
 
   function fitPageToViewport() {
     if (!viewport) return;
-    const dim = pageDim();
-    const vw = viewport.clientWidth;
-    const vh = viewport.clientHeight;
-    zoom = clamp(Math.min((vw - 40) / dim.w, (vh - 40) / dim.h), 0.5, 2.0);
-    panX = (vw - dim.w * zoom) / 2;
-    panY = Math.max(16, (vh - dim.h * zoom) / 2);
+    zoom = getMinZoom();
+    clampCamera();
     commitCameraNow();
   }
 
@@ -322,9 +371,14 @@ window.RLNotebook = (function () {
     mainCtx.shadowColor = 'transparent';
 
     drawTemplate(mainCtx, p, dim);
+    mainCtx.save();
+    mainCtx.beginPath();
+    mainCtx.rect(0, 0, dim.w, dim.h);
+    mainCtx.clip();
     for (const st of p.strokes) {
       drawStrokePath(mainCtx, st, selectedIds.has(st.id));
     }
+    mainCtx.restore();
     mainCtx.restore();
   }
 
@@ -334,8 +388,12 @@ window.RLNotebook = (function () {
     liveCtx.save();
     liveCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
     liveCtx.clearRect(0, 0, viewport.clientWidth, viewport.clientHeight);
+    const dim = pageDim();
     liveCtx.translate(renderPanX, renderPanY);
     liveCtx.scale(renderZoom, renderZoom);
+    liveCtx.beginPath();
+    liveCtx.rect(0, 0, dim.w, dim.h);
+    liveCtx.clip();
 
     if (activeStroke) drawStrokePath(liveCtx, activeStroke, false);
     if (lassoPath && lassoPath.length > 1) {
@@ -361,6 +419,45 @@ window.RLNotebook = (function () {
       liveCtx.restore();
     }
     liveCtx.restore();
+  }
+
+  function scheduleLiveRedraw() {
+    if (liveRaf) return;
+    liveRaf = requestAnimationFrame(() => {
+      liveRaf = null;
+      redrawLiveCanvas();
+    });
+  }
+
+  function drawSingleStrokeToMain(st) {
+    if (!mainCtx || !mainCanvas || !st) return;
+    const dpr = getDpr();
+    const dim = pageDim();
+    mainCtx.save();
+    mainCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    mainCtx.translate(renderPanX, renderPanY);
+    mainCtx.scale(renderZoom, renderZoom);
+    mainCtx.beginPath();
+    mainCtx.rect(0, 0, dim.w, dim.h);
+    mainCtx.clip();
+    drawStrokePath(mainCtx, st, false);
+    mainCtx.restore();
+  }
+
+  function scheduleSave(delay = 350) {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(() => {
+      saveTimer = null;
+      if (hooks.onSave) hooks.onSave();
+    }, delay);
+  }
+
+  function flushSave() {
+    if (saveTimer) {
+      clearTimeout(saveTimer);
+      saveTimer = null;
+      if (hooks.onSave) hooks.onSave();
+    }
   }
 
   function pushUndo() {
@@ -422,11 +519,16 @@ window.RLNotebook = (function () {
     stopMomentum();
     const step = () => {
       if (Math.hypot(velX, velY) < 0.25) { momentumRaf = null; commitCameraNow(); return; }
+      const prevX = panX, prevY = panY;
       panX += velX;
       panY += velY;
-      velX *= 0.92;
-      velY *= 0.92;
+      clampCamera();
+      if (Math.abs(panX - prevX) < 0.05) velX = 0;
+      if (Math.abs(panY - prevY) < 0.05) velY = 0;
+      velX *= 0.90;
+      velY *= 0.90;
       applyStagePreviewTransform();
+      if (Math.hypot(velX, velY) < 0.25) { momentumRaf = null; commitCameraNow(); return; }
       momentumRaf = requestAnimationFrame(step);
     };
     momentumRaf = requestAnimationFrame(step);
@@ -558,14 +660,14 @@ window.RLNotebook = (function () {
     }, { passive: false });
     viewport.addEventListener('gesturechange', (e) => {
       e.preventDefault();
-      if (gestureBaseZoom === null || pointers.size >= 2) return;
+      if (gestureBaseZoom === null || pointers.size > 0) return;
       const wx = (gestureMidX - gestureBasePanX) / gestureBaseZoom;
       const wy = (gestureMidY - gestureBasePanY) / gestureBaseZoom;
-      zoom = clamp(gestureBaseZoom * (e.scale || 1), 0.5, 7.0);
+      zoom = clamp(gestureBaseZoom * (e.scale || 1), getMinZoom(), 7.0);
       panX = gestureMidX - wx * zoom;
       panY = gestureMidY - wy * zoom;
       applyStagePreviewTransform();
-      scheduleCommit(80);
+      scheduleCommit(120);
     }, { passive: false });
     viewport.addEventListener('gestureend', (e) => {
       e.preventDefault();
@@ -585,117 +687,57 @@ window.RLNotebook = (function () {
       }
     }, { passive: false });
 
-    viewport.addEventListener('pointerdown', (e) => {
-      stopMomentum();
-      if (isPalm(e)) return;
-      if (e.pointerType === 'touch') {
-        pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-        try { viewport.setPointerCapture(e.pointerId); } catch {}
-        if (pointers.size === 2) {
-          const [a, b] = [...pointers.values()];
-          const dist = Math.hypot(b.x - a.x, b.y - a.y) || 1;
-          const mid = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
-          const rect = viewport.getBoundingClientRect();
-          pinchStart = {
-            dist, zoom,
-            wx: (mid.x - rect.left - panX) / zoom,
-            wy: (mid.y - rect.top - panY) / zoom
-          };
-          oneFingerPan = null;
-          isDrawing = false;
-          return;
-        }
-        if (pencilOnly) {
-          oneFingerPan = { x: e.clientX, y: e.clientY, px: panX, py: panY, t: performance.now() };
-          velX = 0; velY = 0;
-          return;
-        }
-      }
+    // Verhindert Safari-Verzögerungen / Scribble-Abfangen bei schnellen Apple-Pencil-Strichen
+    viewport.addEventListener('touchstart', (e) => {
+      if (e.target && e.target.closest && e.target.closest('.nb-textbox')) return;
+      if (e.cancelable) e.preventDefault();
+    }, { passive: false });
+    viewport.addEventListener('touchmove', (e) => {
+      if (e.target && e.target.closest && e.target.closest('.nb-textbox')) return;
+      if (e.cancelable) e.preventDefault();
+    }, { passive: false });
 
-      if (editingTextId || selectedTextId) {
-        selectedTextId = null; editingTextId = null; renderTextLayer();
-        if (tool !== 'text') return;
-      }
-
-      const pt = screenToWorld(e.clientX, e.clientY);
-      if (tool === 'text') {
-        pushUndo();
-        const t = { id: 't_' + Date.now(), x: pt.x, y: pt.y, text: '', font: defaultFont, size: 22, color: penColor };
-        curPage().texts.push(t);
-        selectedTextId = t.id;
-        editingTextId = t.id;
-        renderTextLayer();
-        focusText(t.id);
-        hooks.onSave();
-        return;
-      }
-
-      try { viewport.setPointerCapture(e.pointerId); } catch {}
-      isDrawing = true;
-
-      if (tool === 'pen' || tool === 'ballpoint' || tool === 'highlighter' || tool === 'laser') {
-        if (tool !== 'laser') pushUndo();
-        activeStroke = {
-          id: 's_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-          tool,
-          kind: 'free',
-          color: tool === 'highlighter' ? hlColor : (tool === 'laser' ? '#D9534F' : penColor),
-          width: tool === 'highlighter' ? Math.max(10, currentWidth * 3.5) : currentWidth,
-          isBallpoint: tool === 'ballpoint',
-          pts: [pt]
-        };
-      } else if (tool === 'shape') {
-        pushUndo();
-        shapeStart = pt;
-        activeStroke = { id: 'sh_' + Date.now(), tool: 'pen', kind: 'shape', shapeType, color: penColor, width: currentWidth, pts: [pt, pt] };
-      } else if (tool === 'eraser') {
-        pushUndo();
-        eraseAt(pt);
-      } else if (tool === 'lasso') {
-        if (selectedIds.size) {
-          dragLassoStart = pt;
-        } else {
-          lassoPath = [pt];
-        }
-      } else if (tool === 'crop') {
-        cropRect = { x: pt.x, y: pt.y, w: 0, h: 0, sx: pt.x, sy: pt.y };
-      }
-      redrawLiveCanvas();
-    });
-
-    viewport.addEventListener('pointermove', (e) => {
-      if (e.pointerType === 'touch') {
-        if (pointers.has(e.pointerId)) pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-        if (pointers.size === 2 && pinchStart) {
-          const [a, b] = [...pointers.values()];
-          const dist = Math.hypot(b.x - a.x, b.y - a.y) || 1;
-          const mid = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
-          const rect = viewport.getBoundingClientRect();
-          zoom = clamp(pinchStart.zoom * (dist / pinchStart.dist), 0.5, 7.0);
-          panX = (mid.x - rect.left) - pinchStart.wx * zoom;
-          panY = (mid.y - rect.top) - pinchStart.wy * zoom;
-          applyStagePreviewTransform();
-          scheduleCommit(90);
-          return;
-        }
-        if (oneFingerPan && pencilOnly) {
-          const now = performance.now();
-          const nx = oneFingerPan.px + (e.clientX - oneFingerPan.x);
-          const ny = oneFingerPan.py + (e.clientY - oneFingerPan.y);
-          velX = (nx - panX) * 0.7;
-          velY = (ny - panY) * 0.7;
-          panX = nx; panY = ny;
-          oneFingerPan.t = now;
-          applyStagePreviewTransform();
-          return;
-        }
-      }
-
+    function commitActiveStrokeNow() {
       if (!isDrawing) return;
-      const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
-      for (const ce of evs) {
-        const pt = screenToWorld(ce.clientX, ce.clientY);
-        if (activeStroke && (tool === 'pen' || tool === 'ballpoint' || tool === 'highlighter' || tool === 'laser')) {
+      isDrawing = false;
+      drawingPointerId = null;
+
+      if (activeStroke && tool !== 'laser') {
+        curPage().strokes.push(activeStroke);
+        // Direkt auf das Haupt-Canvas zeichnen (kein Voll-Redraw bei schnellem Schreiben!)
+        drawSingleStrokeToMain(activeStroke);
+        scheduleSave(350);
+      } else if (tool === 'lasso') {
+        if (lassoPath && lassoPath.length > 2) {
+          selectedIds = new Set();
+          for (const st of curPage().strokes) {
+            if (st.pts.some((q) => pointInPoly(q, lassoPath))) selectedIds.add(st.id);
+          }
+          redrawMainCanvas();
+        }
+        dragLassoStart = null;
+        lassoPath = null;
+      } else if (tool === 'crop' && cropRect && cropRect.w > 12 && cropRect.h > 12) {
+        const img = renderCropDataUrl(cropRect);
+        cropRect = null;
+        redrawLiveCanvas();
+        hooks.onExportImage(img);
+      }
+      activeStroke = null;
+      shapeStart = null;
+      cropRect = null;
+      if (liveRaf) { cancelAnimationFrame(liveRaf); liveRaf = null; }
+      redrawLiveCanvas();
+    }
+
+    function appendDrawingEvent(ev) {
+      const evs = ev.getCoalescedEvents ? ev.getCoalescedEvents() : [ev];
+      const list = evs && evs.length ? evs : [ev];
+      const dim = pageDim();
+      for (const ce of list) {
+        const raw = screenToWorld(ce.clientX, ce.clientY);
+        const pt = { x: clamp(raw.x, 0, dim.w), y: clamp(raw.y, 0, dim.h) };
+        if (activeStroke && (tool === 'pen' || tool === 'highlighter' || tool === 'laser')) {
           activeStroke.pts.push(pt);
         } else if (activeStroke && tool === 'shape') {
           activeStroke.pts = [shapeStart, pt];
@@ -717,7 +759,143 @@ window.RLNotebook = (function () {
           cropRect.h = Math.abs(pt.y - cropRect.sy);
         }
       }
-      redrawLiveCanvas();
+      scheduleLiveRedraw();
+    }
+
+    viewport.addEventListener('pointerdown', (e) => {
+      document.querySelectorAll('.nb-popover').forEach((p) => p.classList.add('hidden'));
+      stopMomentum();
+      if (isPalm(e)) return;
+      if (e.pointerType === 'touch') {
+        // Während der Apple Pencil aktiv schreibt, keine Touch-Gesten starten
+        if (isDrawing && activePenId !== null) return;
+        pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        try { viewport.setPointerCapture(e.pointerId); } catch {}
+        if (pointers.size === 2) {
+          const [a, b] = [...pointers.values()];
+          const dist = Math.hypot(b.x - a.x, b.y - a.y) || 1;
+          const mid = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+          const rect = viewport.getBoundingClientRect();
+          pinchStart = {
+            dist, zoom,
+            wx: (mid.x - rect.left - panX) / zoom,
+            wy: (mid.y - rect.top - panY) / zoom
+          };
+          oneFingerPan = null;
+          return;
+        }
+        if (pencilOnly) {
+          oneFingerPan = { x: e.clientX, y: e.clientY, px: panX, py: panY, t: performance.now() };
+          velX = 0; velY = 0;
+          return;
+        }
+      }
+
+      // Falls ein vorheriger schneller Strich noch offen war, sofort sauber abschließen
+      if (isDrawing) {
+        commitActiveStrokeNow();
+      }
+      // Falls noch ein Zoom-Commit anstand, jetzt sofort synchronisieren, damit Koordinaten exakt stimmen
+      if (zoom !== renderZoom || panX !== renderPanX || panY !== renderPanY) {
+        clearTimeout(commitTimer);
+        commitCameraNow();
+      }
+
+      if (editingTextId || selectedTextId) {
+        selectedTextId = null; editingTextId = null; renderTextLayer();
+        if (tool !== 'text') return;
+      }
+
+      const pt = screenToWorld(e.clientX, e.clientY);
+      const dim = pageDim();
+      const insidePage = pt.x >= 0 && pt.x <= dim.w && pt.y >= 0 && pt.y <= dim.h;
+      if (!insidePage && (tool === 'pen' || tool === 'highlighter' || tool === 'shape' || tool === 'text' || tool === 'laser')) {
+        return;
+      }
+      if (tool === 'text') {
+        pushUndo();
+        const t = { id: 't_' + Date.now(), x: pt.x, y: pt.y, text: '', font: defaultFont, size: 22, color: penColor };
+        curPage().texts.push(t);
+        selectedTextId = t.id;
+        editingTextId = t.id;
+        renderTextLayer();
+        focusText(t.id);
+        hooks.onSave();
+        return;
+      }
+
+      try { viewport.setPointerCapture(e.pointerId); } catch {}
+      isDrawing = true;
+      drawingPointerId = e.pointerId;
+
+      if (tool === 'pen' || tool === 'highlighter' || tool === 'laser') {
+        if (tool !== 'laser') pushUndo();
+        activeStroke = {
+          id: 's_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          tool,
+          kind: 'free',
+          color: tool === 'highlighter' ? hlColor : (tool === 'laser' ? '#D9534F' : penColor),
+          width: tool === 'highlighter' ? Math.max(10, currentWidth * 3.5) : currentWidth,
+          isBallpoint: penKind === 'ballpoint',
+          pts: [pt]
+        };
+      } else if (tool === 'shape') {
+        pushUndo();
+        shapeStart = pt;
+        activeStroke = { id: 'sh_' + Date.now(), tool: 'pen', kind: 'shape', shapeType, color: penColor, width: currentWidth, pts: [pt, pt] };
+      } else if (tool === 'eraser') {
+        pushUndo();
+        eraseAt(pt);
+      } else if (tool === 'lasso') {
+        if (selectedIds.size) {
+          dragLassoStart = pt;
+        } else {
+          lassoPath = [pt];
+        }
+      } else if (tool === 'crop') {
+        cropRect = { x: pt.x, y: pt.y, w: 0, h: 0, sx: pt.x, sy: pt.y };
+      }
+      scheduleLiveRedraw();
+    });
+
+    viewport.addEventListener('pointermove', (e) => {
+      if (isDrawing && e.pointerId === drawingPointerId) {
+        appendDrawingEvent(e);
+        return;
+      }
+      if (e.pointerType === 'touch') {
+        if (pointers.has(e.pointerId)) pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (pointers.size === 2 && pinchStart) {
+          const [a, b] = [...pointers.values()];
+          const dist = Math.hypot(b.x - a.x, b.y - a.y) || 1;
+          const mid = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+          const rect = viewport.getBoundingClientRect();
+          zoom = clamp(pinchStart.zoom * (dist / pinchStart.dist), getMinZoom(), 7.0);
+          panX = (mid.x - rect.left) - pinchStart.wx * zoom;
+          panY = (mid.y - rect.top) - pinchStart.wy * zoom;
+          applyStagePreviewTransform();
+          scheduleCommit(90);
+          return;
+        }
+        if (oneFingerPan && pencilOnly && pointers.size === 1) {
+          const now = performance.now();
+          const nx = oneFingerPan.px + (e.clientX - oneFingerPan.x);
+          const ny = oneFingerPan.py + (e.clientY - oneFingerPan.y);
+          velX = (nx - panX) * 0.7;
+          velY = (ny - panY) * 0.7;
+          panX = nx; panY = ny;
+          oneFingerPan.t = now;
+          applyStagePreviewTransform();
+          return;
+        }
+      }
+    });
+
+    // Roh-Updates (240Hz) falls vom Browser unterstützt
+    viewport.addEventListener('pointerrawupdate', (e) => {
+      if (isDrawing && e.pointerId === drawingPointerId) {
+        appendDrawingEvent(e);
+      }
     });
 
     const finishPointer = (e) => {
@@ -729,44 +907,35 @@ window.RLNotebook = (function () {
         pointers.delete(e.pointerId);
         if (pointers.size < 2 && pinchStart) {
           pinchStart = null;
+          gestureBaseZoom = null;
           scheduleCommit(90);
         }
         if (oneFingerPan && pencilOnly && pointers.size === 0) {
           oneFingerPan = null;
           startMomentum();
-          return;
         }
       }
-      if (!isDrawing) return;
-      isDrawing = false;
-
-      if (activeStroke && tool !== 'laser') {
-        curPage().strokes.push(activeStroke);
-        hooks.onSave();
-        redrawMainCanvas();
-      } else if (tool === 'lasso') {
-        if (lassoPath && lassoPath.length > 2) {
-          selectedIds = new Set();
-          for (const st of curPage().strokes) {
-            if (st.pts.some((q) => pointInPoly(q, lassoPath))) selectedIds.add(st.id);
-          }
-          redrawMainCanvas();
+      // KRITISCH: Nur der aktive Zeichen-Pointer darf den Strich beenden (Handballen/Touch bricht niemals den Apple Pencil ab!)
+      if (!isDrawing || e.pointerId !== drawingPointerId) return;
+      // Endpunkt bei ultrakurzen/ultraschnellen Strichen mitnehmen
+      if (activeStroke && (tool === 'pen' || tool === 'highlighter' || tool === 'laser')) {
+        const dim = pageDim();
+        const raw = screenToWorld(e.clientX, e.clientY);
+        const endPt = { x: clamp(raw.x, 0, dim.w), y: clamp(raw.y, 0, dim.h) };
+        const last = activeStroke.pts[activeStroke.pts.length - 1];
+        if (!last || Math.hypot(endPt.x - last.x, endPt.y - last.y) > 0.2) {
+          activeStroke.pts.push(endPt);
         }
-        dragLassoStart = null;
-        lassoPath = null;
-      } else if (tool === 'crop' && cropRect && cropRect.w > 12 && cropRect.h > 12) {
-        const img = renderCropDataUrl(cropRect);
-        cropRect = null;
-        redrawLiveCanvas();
-        hooks.onExportImage(img);
       }
-      activeStroke = null;
-      shapeStart = null;
-      cropRect = null;
-      redrawLiveCanvas();
+      commitActiveStrokeNow();
     };
     viewport.addEventListener('pointerup', finishPointer);
     viewport.addEventListener('pointercancel', finishPointer);
+    viewport.addEventListener('lostpointercapture', (e) => {
+      if (isDrawing && e.pointerId === drawingPointerId) {
+        commitActiveStrokeNow();
+      }
+    });
   }
 
   function renderPageDataUrl() {
@@ -824,11 +993,35 @@ window.RLNotebook = (function () {
     }
     const swWrap = document.getElementById('nbQuickColors');
     if (swWrap) {
-      swWrap.innerHTML = savedColors.slice(0, 6).map((c) =>
-        `<button class="nb-swatch ${c.toLowerCase() === penColor.toLowerCase() ? 'active' : ''}" style="background:${c}" data-color="${c}" title="${c}"></button>`
+      const isHl = tool === 'highlighter';
+      const slots = isHl ? hlColorSlots : penColorSlots;
+      const actIdx = isHl ? activeHlSlot : activePenSlot;
+      swWrap.innerHTML = slots.map((c, idx) =>
+        `<button class="nb-swatch ${idx === actIdx ? 'active' : ''}" style="background:${c}" data-cslot="${idx}" title="Slot ${idx + 1} (erneut tippen zum Ändern)"></button>`
       ).join('');
-      swWrap.querySelectorAll('[data-color]').forEach((b) => {
-        b.onclick = () => { penColor = b.dataset.color; updateToolbarUI(); };
+      swWrap.querySelectorAll('[data-cslot]').forEach((b) => {
+        b.onclick = () => {
+          const idx = Number(b.dataset.cslot);
+          if (isHl) {
+            if (activeHlSlot === idx) {
+              openColorPicker();
+            } else {
+              activeHlSlot = idx;
+              hlColor = hlColorSlots[idx];
+              saveSettings();
+              updateToolbarUI();
+            }
+          } else {
+            if (activePenSlot === idx) {
+              openColorPicker();
+            } else {
+              activePenSlot = idx;
+              penColor = penColorSlots[idx];
+              saveSettings();
+              updateToolbarUI();
+            }
+          }
+        };
       });
     }
   }
@@ -843,7 +1036,7 @@ window.RLNotebook = (function () {
   }
 
   function saveSettings() {
-    hooks.onSaveSettings({ widthSlots, applePencilMode: pencilOnly, savedColors, defaultFont, customFonts });
+    hooks.onSaveSettings({ widthSlots, applePencilMode: pencilOnly, savedColors, penColorSlots, activePenSlot, hlColorSlots, activeHlSlot, customPresets, defaultFont, customFonts, penKind });
   }
 
   function setExactWidth(v) {
@@ -855,23 +1048,37 @@ window.RLNotebook = (function () {
   }
 
   /* ---------------------------------------------------------------------
-   * Präziser 2D-HSV/RGB/HEX-Farbwähler mit Fadenkreuz & Rückwärts-Sync
+   * GoodNotes-5 Farbauswahl: 3 editierbare Slots, Voreinstellungen & Farbkreis
    * --------------------------------------------------------------------- */
+  function getActiveSlotColor() {
+    return tool === 'highlighter' ? hlColorSlots[activeHlSlot] : penColorSlots[activePenSlot];
+  }
+  function setActiveSlotColor(hex, shouldSave = false) {
+    if (!/^#[0-9a-fA-F]{6}$/.test(hex)) return;
+    const clean = hex.toUpperCase();
+    if (tool === 'highlighter') {
+      hlColorSlots[activeHlSlot] = clean;
+      hlColor = clean;
+    } else {
+      penColorSlots[activePenSlot] = clean;
+      penColor = clean;
+    }
+    updateToolbarUI();
+    if (shouldSave) saveSettings();
+  }
+
   function hsvToHex(h, s, v) {
     const f = (n) => {
       const k = (n + h / 60) % 6;
       const val = v - v * s * Math.max(Math.min(k, 4 - k, 1), 0);
       return Math.round(val * 255).toString(16).padStart(2, '0');
     };
-    return `#${f(5)}${f(3)}${f(1)}`;
+    return `#${f(5)}${f(3)}${f(1)}`.toUpperCase();
   }
   function hexToRgb(hex) {
-    const clean = hex.replace('#', '');
+    const clean = (hex || '').replace('#', '');
     if (clean.length !== 6) return { r: 35, g: 42, b: 36 };
     return { r: parseInt(clean.slice(0, 2), 16), g: parseInt(clean.slice(2, 4), 16), b: parseInt(clean.slice(4, 6), 16) };
-  }
-  function rgbToHex(r, g, b) {
-    return '#' + [r, g, b].map((n) => clamp(Math.round(n), 0, 255).toString(16).padStart(2, '0')).join('');
   }
   function rgbToHsv(r, g, b) {
     const rn = r / 255, gn = g / 255, bn = b / 255;
@@ -886,48 +1093,161 @@ window.RLNotebook = (function () {
     return { h, s, v: max };
   }
 
-  function drawSvSpectrum() {
-    const c = document.getElementById('nbSvCanvas');
-    if (!c) return;
-    const ctx = c.getContext('2d');
-    ctx.fillStyle = `hsl(${hsv.h}, 100%, 50%)`;
-    ctx.fillRect(0, 0, c.width, c.height);
-    const wg = ctx.createLinearGradient(0, 0, c.width, 0);
-    wg.addColorStop(0, '#FFF'); wg.addColorStop(1, 'transparent');
-    ctx.fillStyle = wg; ctx.fillRect(0, 0, c.width, c.height);
-    const bg = ctx.createLinearGradient(0, 0, 0, c.height);
-    bg.addColorStop(0, 'transparent'); bg.addColorStop(1, '#000');
-    ctx.fillStyle = bg; ctx.fillRect(0, 0, c.width, c.height);
+  let wheelBaseCanvas = null;
+  function buildWheelBase(size) {
+    const off = document.createElement('canvas');
+    off.width = size;
+    off.height = size;
+    const ctx = off.getContext('2d');
+    const r = size / 2;
+    const img = ctx.createImageData(size, size);
+    const data = img.data;
+    for (let y = 0; y < size; y++) {
+      for (let x = 0; x < size; x++) {
+        const dx = x - r;
+        const dy = y - r;
+        const dist = Math.hypot(dx, dy);
+        const idx = (y * size + x) * 4;
+        if (dist <= r) {
+          let deg = (Math.atan2(dy, dx) * 180) / Math.PI;
+          if (deg < 0) deg += 360;
+          const sat = Math.min(1, dist / r);
+          const f = (n) => {
+            const k = (n + deg / 60) % 6;
+            return Math.round((1 - sat * Math.max(Math.min(k, 4 - k, 1), 0)) * 255);
+          };
+          data[idx] = f(5);
+          data[idx + 1] = f(3);
+          data[idx + 2] = f(1);
+          // Sanftes Anti-Aliasing am Rand
+          data[idx + 3] = dist > r - 1.5 ? Math.max(0, Math.round((r - dist) / 1.5 * 255)) : 255;
+        }
+      }
+    }
+    ctx.putImageData(img, 0, 0);
+    return off;
+  }
 
-    // Sichtbares Auswahl-Fadenkreuz
-    const cx = hsv.s * c.width;
-    const cy = (1 - hsv.v) * c.height;
+  function drawColorWheel() {
+    const c = document.getElementById('nbWheelCanvas');
+    if (!c) return;
+    const size = c.width;
+    const r = size / 2;
+    if (!wheelBaseCanvas || wheelBaseCanvas.width !== size) {
+      wheelBaseCanvas = buildWheelBase(size);
+    }
+    const ctx = c.getContext('2d');
+    ctx.clearRect(0, 0, size, size);
+    ctx.drawImage(wheelBaseCanvas, 0, 0);
+
+    // Helligkeit direkt auf dem Rad abbilden
+    if (hsv.v < 1) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(r, r, r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(0,0,0,${(1 - hsv.v).toFixed(3)})`;
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // Auswahl-Indikator (GoodNotes-Stil)
+    const rad = (hsv.h * Math.PI) / 180;
+    const dist = clamp(hsv.s, 0, 1) * (r - 12);
+    const cx = r + Math.cos(rad) * dist;
+    const cy = r + Math.sin(rad) * dist;
+    const curHex = hsvToHex(hsv.h, hsv.s, hsv.v);
+
     ctx.save();
     ctx.beginPath();
-    ctx.arc(cx, cy, 7, 0, Math.PI * 2);
+    ctx.arc(cx, cy, 14, 0, Math.PI * 2);
+    ctx.fillStyle = curHex;
+    ctx.fill();
+    ctx.lineWidth = 5;
     ctx.strokeStyle = '#FFFFFF';
-    ctx.lineWidth = 2.5;
     ctx.stroke();
     ctx.beginPath();
-    ctx.arc(cx, cy, 8.5, 0, Math.PI * 2);
-    ctx.strokeStyle = 'rgba(0,0,0,0.45)';
-    ctx.lineWidth = 1;
+    ctx.arc(cx, cy, 16.5, 0, Math.PI * 2);
+    ctx.lineWidth = 1.5;
+    ctx.strokeStyle = 'rgba(0,0,0,0.35)';
     ctx.stroke();
     ctx.restore();
   }
 
-  function syncColorModalInputs(hex) {
-    const rgb = hexToRgb(hex);
-    const hIn = document.getElementById('nbHexInput');
-    const hueSl = document.getElementById('nbHueSlider');
-    const rN = document.getElementById('nbRNum'), gN = document.getElementById('nbGNum'), bN = document.getElementById('nbBNum');
+  function renderPresetsGrid() {
+    const grid = document.getElementById('gnPresetsGrid');
+    if (!grid) return;
+    const cur = getActiveSlotColor().toUpperCase();
+    const list = [...DEFAULT_PRESETS, ...customPresets.filter((c) => !DEFAULT_PRESETS.includes(c.toUpperCase()))];
+    grid.innerHTML = list.map((hex) => {
+      const isCustom = !DEFAULT_PRESETS.includes(hex.toUpperCase());
+      const active = hex.toUpperCase() === cur;
+      return `<button class="gn-preset-dot ${active ? 'active' : ''}" style="background:${hex}" data-preset="${hex}" title="${hex}">
+        ${editingPresetsMode && isCustom ? `<span class="gn-preset-del" data-del-preset="${hex}">×</span>` : ''}
+      </button>`;
+    }).join('');
+
+    grid.querySelectorAll('[data-del-preset]').forEach((del) => {
+      del.onclick = (ev) => {
+        ev.stopPropagation();
+        const hex = del.dataset.delPreset.toUpperCase();
+        customPresets = customPresets.filter((c) => c.toUpperCase() !== hex);
+        saveSettings();
+        renderPresetsGrid();
+      };
+    });
+    grid.querySelectorAll('[data-preset]').forEach((btn) => {
+      btn.onclick = () => {
+        const hex = btn.dataset.preset.toUpperCase();
+        const rgb = hexToRgb(hex);
+        hsv = rgbToHsv(rgb.r, rgb.g, rgb.b);
+        setActiveSlotColor(hex, true);
+        syncColorModalUI(hex);
+        renderPresetsGrid();
+      };
+    });
+  }
+
+  function syncColorModalUI(hex) {
     const pv = document.getElementById('nbColorPreview');
-    if (hIn) hIn.value = hex.toUpperCase();
-    if (hueSl) hueSl.value = Math.round(hsv.h);
-    if (rN) rN.value = rgb.r; if (gN) gN.value = rgb.g; if (bN) bN.value = rgb.b;
+    const hIn = document.getElementById('nbHexInput');
+    const bSl = document.getElementById('nbBrightSlider');
+    const title = document.getElementById('nbColorSlotTitle');
     if (pv) pv.style.background = hex;
-    const nat = document.getElementById('nbNativeColorInput');
-    if (nat && /^#[0-9a-fA-F]{6}$/.test(hex)) nat.value = hex;
+    if (hIn) hIn.value = hex.toUpperCase();
+    if (bSl) {
+      bSl.value = Math.round(hsv.v * 100);
+      const pure = hsvToHex(hsv.h, hsv.s, 1);
+      bSl.style.background = `linear-gradient(90deg, #000000, ${pure})`;
+    }
+    if (title) {
+      const isHl = tool === 'highlighter';
+      const idx = (isHl ? activeHlSlot : activePenSlot) + 1;
+      title.textContent = `${isHl ? 'Textmarker' : 'Stift'} · Slot ${idx}`;
+    }
+    drawColorWheel();
+  }
+
+  function switchColorTab(tab) {
+    colorEditTab = tab;
+    document.getElementById('gnTabPresets')?.classList.toggle('active', tab === 'presets');
+    document.getElementById('gnTabCustom')?.classList.toggle('active', tab === 'custom');
+    document.getElementById('gnPanelPresets')?.classList.toggle('hidden', tab !== 'presets');
+    document.getElementById('gnPanelCustom')?.classList.toggle('hidden', tab !== 'custom');
+    if (tab === 'custom') drawColorWheel();
+    else renderPresetsGrid();
+  }
+
+  function openColorPicker(forceTab) {
+    const cur = getActiveSlotColor();
+    const rgb = hexToRgb(cur);
+    hsv = rgbToHsv(rgb.r, rgb.g, rgb.b);
+    editingPresetsMode = false;
+    const editBtn = document.getElementById('gnEditPresetsBtn');
+    if (editBtn) editBtn.textContent = 'Voreinstellungen bearbeiten';
+    document.getElementById('nbColorModal').classList.remove('hidden');
+    syncColorModalUI(cur);
+    renderPresetsGrid();
+    switchColorTab(forceTab || 'presets');
   }
 
   /* ---------------------------------------------------------------------
@@ -972,15 +1292,28 @@ window.RLNotebook = (function () {
     viewport.dataset.bound = '1';
     bindViewportEvents();
 
+    function hideAllPopovers() {
+      document.querySelectorAll('.nb-popover').forEach((p) => p.classList.add('hidden'));
+      document.getElementById('nbColorModal')?.classList.add('hidden');
+    }
+
     document.getElementById('nbCloseBtn').onclick = () => {
+      stopMomentum();
+      clearTimeout(commitTimer);
+      isDrawing = false;
+      activeStroke = null;
+      selectedTextId = null;
+      editingTextId = null;
+      flushSave();
+      hideAllPopovers();
       document.getElementById('nbOverlay').classList.add('hidden');
       hooks.onClose();
     };
     document.querySelectorAll('[data-nb-tool]').forEach((b) => {
       b.onclick = () => {
         const next = b.dataset.nbTool;
-        if (tool === next && (next === 'pen' || next === 'ballpoint' || next === 'eraser' || next === 'shape' || next === 'text')) {
-          togglePopover((next === 'pen' || next === 'ballpoint') ? 'nbPenPop' : next === 'eraser' ? 'nbEraserPop' : next === 'shape' ? 'nbShapePop' : 'nbFontPop');
+        if (tool === next && (next === 'pen' || next === 'eraser' || next === 'shape' || next === 'text')) {
+          togglePopover(next === 'pen' ? 'nbPenPop' : next === 'eraser' ? 'nbEraserPop' : next === 'shape' ? 'nbShapePop' : 'nbFontPop');
         } else {
           tool = next;
           selectedIds.clear();
@@ -1020,7 +1353,7 @@ window.RLNotebook = (function () {
     };
     document.getElementById('nbFitBtn').onclick = fitPageToViewport;
 
-    document.getElementById('nbPrevPage').onclick = () => { if (pageIndex > 0) { pageIndex--; renderTextLayer(); redrawMainCanvas(); updateToolbarUI(); } };
+    document.getElementById('nbPrevPage').onclick = () => { flushSave(); if (pageIndex > 0) { pageIndex--; fitPageToViewport(); renderTextLayer(); updateToolbarUI(); } };
     document.getElementById('nbNextPage').onclick = () => {
       if (pageIndex < nbRef.pages.length - 1) pageIndex++;
       else {
@@ -1059,66 +1392,94 @@ window.RLNotebook = (function () {
     document.getElementById('nbWidthMinus').onclick = () => setExactWidth(currentWidth - 0.1);
     document.getElementById('nbWidthPlus').onclick = () => setExactWidth(currentWidth + 0.1);
 
+    // Pen kind selector (Kugelschreiber / Füller)
+    const pkSel = document.getElementById('nbPenKindSel');
+    if (pkSel) {
+      pkSel.value = penKind;
+      pkSel.onchange = (e) => { penKind = e.target.value; saveSettings(); };
+    }
+
     // Eraser / Shape
     document.getElementById('nbEraserMode').onchange = (e) => { eraserMode = e.target.value; };
     document.getElementById('nbShapeType').onchange = (e) => { shapeType = e.target.value; };
 
-    // Free Color Picker
-    const openColor = () => {
-      const rgb = hexToRgb(penColor);
-      hsv = rgbToHsv(rgb.r, rgb.g, rgb.b);
-      document.getElementById('nbColorModal').classList.remove('hidden');
-      drawSvSpectrum();
-      syncColorModalInputs(penColor);
+    // GoodNotes-5 Farbauswahl (Voreinstellungen & Farbkreis)
+    document.getElementById('nbOpenColorBtn').onclick = () => openColorPicker('presets');
+    document.getElementById('nbPenColorBtn').onclick = () => {
+      document.getElementById('nbPenPop').classList.add('hidden');
+      openColorPicker('presets');
     };
-    document.getElementById('nbOpenColorBtn').onclick = openColor;
-    document.getElementById('nbPenColorBtn').onclick = openColor;
-    document.getElementById('nbColorCloseBtn').onclick = () => document.getElementById('nbColorModal').classList.add('hidden');
-    document.getElementById('nbHueSlider').oninput = (e) => {
-      hsv.h = Number(e.target.value);
-      penColor = hsvToHex(hsv.h, hsv.s, hsv.v);
-      drawSvSpectrum();
-      syncColorModalInputs(penColor);
+    document.getElementById('nbColorCloseBtn').onclick = () => {
+      document.getElementById('nbColorModal').classList.add('hidden');
+      saveSettings();
     };
-    const sv = document.getElementById('nbSvCanvas');
-    const pickSv = (e) => {
-      const r = sv.getBoundingClientRect();
-      hsv.s = clamp((e.clientX - r.left) / r.width, 0, 1);
-      hsv.v = 1 - clamp((e.clientY - r.top) / r.height, 0, 1);
-      penColor = hsvToHex(hsv.h, hsv.s, hsv.v);
-      drawSvSpectrum();
-      syncColorModalInputs(penColor);
+    document.getElementById('nbColorModal').onclick = (e) => {
+      if (e.target.id === 'nbColorModal') {
+        document.getElementById('nbColorModal').classList.add('hidden');
+        saveSettings();
+      }
     };
-    sv.onpointerdown = (e) => { isColorPicking = true; try { sv.setPointerCapture(e.pointerId); } catch {} pickSv(e); };
-    sv.onpointermove = (e) => { if (isColorPicking) pickSv(e); };
-    sv.onpointerup = () => { isColorPicking = false; };
+    document.getElementById('gnTabPresets').onclick = () => switchColorTab('presets');
+    document.getElementById('gnTabCustom').onclick = () => switchColorTab('custom');
+    document.getElementById('gnGoCustomBtn').onclick = () => switchColorTab('custom');
+    document.getElementById('gnEditPresetsBtn').onclick = () => {
+      editingPresetsMode = !editingPresetsMode;
+      document.getElementById('gnEditPresetsBtn').textContent = editingPresetsMode ? 'Fertig' : 'Voreinstellungen bearbeiten';
+      renderPresetsGrid();
+    };
+
+    const wheel = document.getElementById('nbWheelCanvas');
+    const pickWheel = (e) => {
+      const rect = wheel.getBoundingClientRect();
+      const cx = rect.width / 2;
+      const cy = rect.height / 2;
+      const dx = (e.clientX - rect.left) - cx;
+      const dy = (e.clientY - rect.top) - cy;
+      let deg = (Math.atan2(dy, dx) * 180) / Math.PI;
+      if (deg < 0) deg += 360;
+      hsv.h = deg;
+      hsv.s = clamp(Math.hypot(dx, dy) / cx, 0, 1);
+      if (hsv.v < 0.05) hsv.v = 1;
+      const hex = hsvToHex(hsv.h, hsv.s, hsv.v);
+      setActiveSlotColor(hex, false);
+      syncColorModalUI(hex);
+    };
+    wheel.onpointerdown = (e) => {
+      isWheelDragging = true;
+      try { wheel.setPointerCapture(e.pointerId); } catch {}
+      pickWheel(e);
+    };
+    wheel.onpointermove = (e) => { if (isWheelDragging) pickWheel(e); };
+    wheel.onpointerup = () => {
+      if (isWheelDragging) { isWheelDragging = false; saveSettings(); }
+    };
+    wheel.onpointercancel = () => { isWheelDragging = false; };
+
+    document.getElementById('nbBrightSlider').oninput = (e) => {
+      hsv.v = clamp(Number(e.target.value) / 100, 0, 1);
+      const hex = hsvToHex(hsv.h, hsv.s, hsv.v);
+      setActiveSlotColor(hex, false);
+      syncColorModalUI(hex);
+    };
+    document.getElementById('nbBrightSlider').onchange = () => saveSettings();
+
     document.getElementById('nbHexInput').onchange = (e) => {
       let val = e.target.value.trim();
       if (!val.startsWith('#')) val = '#' + val;
       if (/^#[0-9a-fA-F]{6}$/.test(val)) {
-        penColor = val;
         const rgb = hexToRgb(val);
         hsv = rgbToHsv(rgb.r, rgb.g, rgb.b);
-        drawSvSpectrum();
-        syncColorModalInputs(penColor);
+        setActiveSlotColor(val, true);
+        syncColorModalUI(val);
       }
     };
-    ['nbRNum', 'nbGNum', 'nbBNum'].forEach((id) => {
-      document.getElementById(id).oninput = () => {
-        const r = clamp(Number(document.getElementById('nbRNum').value) || 0, 0, 255);
-        const g = clamp(Number(document.getElementById('nbGNum').value) || 0, 0, 255);
-        const b = clamp(Number(document.getElementById('nbBNum').value) || 0, 0, 255);
-        penColor = rgbToHex(r, g, b);
-        hsv = rgbToHsv(r, g, b);
-        drawSvSpectrum();
-        syncColorModalInputs(penColor);
-      };
-    });
-    document.getElementById('nbSaveColorBtn').onclick = () => {
-      savedColors = [penColor, ...savedColors.filter((c) => c.toLowerCase() !== penColor.toLowerCase())].slice(0, 12);
-      updateToolbarUI();
-      saveSettings();
-      document.getElementById('nbColorModal').classList.add('hidden');
+    document.getElementById('gnAddPresetBtn').onclick = () => {
+      const hex = getActiveSlotColor().toUpperCase();
+      if (!DEFAULT_PRESETS.includes(hex) && !customPresets.includes(hex)) {
+        customPresets.push(hex);
+        saveSettings();
+      }
+      switchColorTab('presets');
     };
 
     // Font selector + iFont + dauerhafter Geräte-Datei-Import
@@ -1185,7 +1546,15 @@ window.RLNotebook = (function () {
       if (Array.isArray(settings.widthSlots)) widthSlots = settings.widthSlots;
       if (typeof settings.applePencilMode === 'boolean') pencilOnly = settings.applePencilMode;
       if (Array.isArray(settings.savedColors)) savedColors = settings.savedColors;
+      if (Array.isArray(settings.penColorSlots) && settings.penColorSlots.length === 3) penColorSlots = [...settings.penColorSlots];
+      if (typeof settings.activePenSlot === 'number') activePenSlot = clamp(settings.activePenSlot, 0, 2);
+      if (Array.isArray(settings.hlColorSlots) && settings.hlColorSlots.length === 3) hlColorSlots = [...settings.hlColorSlots];
+      if (typeof settings.activeHlSlot === 'number') activeHlSlot = clamp(settings.activeHlSlot, 0, 2);
+      if (Array.isArray(settings.customPresets)) customPresets = [...settings.customPresets];
+      penColor = penColorSlots[activePenSlot] || '#232A24';
+      hlColor = hlColorSlots[activeHlSlot] || '#F5DF6C';
       if (settings.defaultFont) defaultFont = settings.defaultFont;
+      if (settings.penKind) penKind = settings.penKind;
       if (Array.isArray(settings.customFonts)) customFonts = settings.customFonts;
     }
     currentWidth = widthSlots[activeSlot] || 1.5;
@@ -1199,6 +1568,8 @@ window.RLNotebook = (function () {
     liveCtx = liveCanvas.getContext('2d');
 
     document.getElementById('nbDocTitle').textContent = nb.title || 'Notizbuch';
+    document.querySelectorAll('.nb-popover').forEach((p) => p.classList.add('hidden'));
+    document.getElementById('nbColorModal')?.classList.add('hidden');
     document.getElementById('nbOverlay').classList.remove('hidden');
     bindStaticControls();
     ensureCustomFontsLoaded().then(() => { refreshFontSelect(); renderTextLayer(); });
