@@ -5897,6 +5897,7 @@
             <span class="ws-count">${t.count}</span>
           </div>
           <h4>${esc(t.label)}</h4>
+          <div class="ws-script-rule" aria-hidden="true"><span>✦</span></div>
         </button>`).join('')}
       </div>
       <div class="panel" id="wsContent"></div>
