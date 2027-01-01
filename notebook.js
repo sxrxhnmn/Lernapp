@@ -29,7 +29,7 @@ window.RLNotebook = (function () {
     { id: 'cornell', label: 'Cornell-Notiz' }
   ];
   const DEFAULT_PRESETS = [
-    '#232A24', '#5A625B', '#FFFFFF', '#4F6E57', '#7B9B82',
+    '#29171B', '#7C646A', '#FFFFFF', '#7A1C2E', '#9E3B4E',
     '#A87C7A', '#C0392B', '#D97757', '#E6A23C', '#E7D36C',
     '#6B859E', '#3A5FCD', '#5B7DB1', '#8E6FA8', '#C47E9A',
     '#F5DF6C', '#A8DFB8', '#F7B7B7', '#B8D4F2', '#D8C2F0'
@@ -67,11 +67,11 @@ window.RLNotebook = (function () {
   let pencilOnly = true;
 
   // GoodNotes-5 Farbslots (getrennt für Stift, Textmarker & Textfeld)
-  let penColorSlots = ['#232A24', '#4F6E57', '#C0392B'];
+  let penColorSlots = ['#29171B', '#7A1C2E', '#C0392B'];
   let activePenSlot = 0;
   let hlColorSlots = ['#F5DF6C', '#A8DFB8', '#F7B7B7'];
   let activeHlSlot = 0;
-  let textColorSlots = ['#232A24', '#4F6E57', '#C0392B'];
+  let textColorSlots = ['#29171B', '#7A1C2E', '#C0392B'];
   let activeTextSlot = 0;
   let colorTargetOverride = null; // null (folgt aktivem Tool) | 'text'
   let customPresets = [];
@@ -122,9 +122,9 @@ window.RLNotebook = (function () {
   function clamp(v, min, max) { return Math.min(max, Math.max(min, v)); }
   function fmtPt(n) { return `${Number(n).toFixed(1).replace('.', ',')} pt`; }
   function getDpr() { return Math.min(window.devicePixelRatio || 1, 3); }
-  function getPenColor() { return penColorSlots[activePenSlot] || '#232A24'; }
+  function getPenColor() { return penColorSlots[activePenSlot] || '#29171B'; }
   function getHlColor() { return hlColorSlots[activeHlSlot] || '#F5DF6C'; }
-  function getTextColor() { return textColorSlots[activeTextSlot] || '#232A24'; }
+  function getTextColor() { return textColorSlots[activeTextSlot] || '#29171B'; }
 
   function getEffectiveColorMode() {
     if (colorTargetOverride === 'text') return 'text';
@@ -395,8 +395,8 @@ window.RLNotebook = (function () {
   function drawTemplate(ctx, p, dim) {
     ctx.fillStyle = '#FFFFFF';
     ctx.fillRect(0, 0, dim.w, dim.h);
-    ctx.strokeStyle = '#E5EBE6';
-    ctx.fillStyle = '#C6D1C8';
+    ctx.strokeStyle = '#F2E7E9';
+    ctx.fillStyle = '#E2D0D4';
     ctx.lineWidth = 0.75;
 
     if (p.template === 'liniert_karo') {
@@ -429,7 +429,7 @@ window.RLNotebook = (function () {
         }
       }
     } else if (p.template === 'cornell') {
-      ctx.strokeStyle = '#D2DDD5';
+      ctx.strokeStyle = '#E8D9DC';
       ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.moveTo(140, 0); ctx.lineTo(140, dim.h - 110);
@@ -487,7 +487,7 @@ window.RLNotebook = (function () {
     const isHl = st.tool === 'highlighter';
     ctx.globalAlpha = isHl ? 0.34 : 1;
     if (isHl) ctx.globalCompositeOperation = 'multiply';
-    const col = isSelected ? '#4F6E57' : st.color;
+    const col = isSelected ? '#7A1C2E' : st.color;
     ctx.strokeStyle = col;
     ctx.fillStyle = col;
     ctx.lineWidth = st.width;
@@ -581,7 +581,7 @@ window.RLNotebook = (function () {
 
   function drawSelectionBox(ctx, selBox) {
     ctx.save();
-    ctx.strokeStyle = '#4F6E57';
+    ctx.strokeStyle = '#7A1C2E';
     ctx.fillStyle = 'rgba(79, 110, 87, 0.06)';
     ctx.setLineDash([5, 4]);
     ctx.lineWidth = 1.4;
@@ -656,7 +656,7 @@ window.RLNotebook = (function () {
     if (activeStroke) drawStrokePath(liveCtx, activeStroke, false);
     if (lassoPath && lassoPath.length > 1) {
       liveCtx.save();
-      liveCtx.strokeStyle = '#4F6E57';
+      liveCtx.strokeStyle = '#7A1C2E';
       liveCtx.fillStyle = 'rgba(79, 110, 87, 0.08)';
       liveCtx.setLineDash([5 / zoom, 4 / zoom]);
       liveCtx.lineWidth = 1.4 / zoom;
@@ -671,7 +671,7 @@ window.RLNotebook = (function () {
     if (cropRect) {
       liveCtx.save();
       liveCtx.fillStyle = 'rgba(79, 110, 87, 0.14)';
-      liveCtx.strokeStyle = '#4F6E57';
+      liveCtx.strokeStyle = '#7A1C2E';
       liveCtx.setLineDash([6 / zoom, 4 / zoom]);
       liveCtx.lineWidth = 1.6 / zoom;
       liveCtx.fillRect(cropRect.x, cropRect.y, cropRect.w, cropRect.h);
@@ -1428,7 +1428,7 @@ window.RLNotebook = (function () {
     drawTemplate(ctx, p, dim);
     for (const st of p.strokes) drawStrokePath(ctx, st, false);
     for (const t of p.texts) {
-      ctx.fillStyle = t.color || '#232A24';
+      ctx.fillStyle = t.color || '#29171B';
       ctx.font = `${t.size || defaultFontSize}px '${t.font || defaultFont}', 'Bubblegum Sans', sans-serif`;
       ctx.fillText(t.text || '', t.x + 6, t.y + (t.size || defaultFontSize) + 4);
     }
