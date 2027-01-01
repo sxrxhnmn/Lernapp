@@ -2491,161 +2491,387 @@ html, body {
 }
 
 /* =====================================================================
- * Ausdrucksstarkes Burgunderrot & Cremeweiß — Karten, Untergebiete & Header
+ * Harmonisches Cremeweiß & Burgunderrot Editorial-Design (Homepage-Finish)
+ * Hinweis: Unterrechtsgebiete (.subject-card) bleiben unverändert burgunderrot!
  * ===================================================================== */
 
-/* 1. Edle Burgunderrot-Kopfzeile */
+:root {
+  --bg: #FAF7F0;
+  --surface: #FFFDF9;
+  --surface-tint: #FBF8F2;
+  --surface-hover: #F6EEF0;
+  --surface-soft: #F3E8EA;
+  --accent: #681A2B;
+  --accent-hover: #521321;
+  --accent-deep: #440E1A;
+  --accent-soft: #8C4655;
+  --ink: #2A1C1F;
+  --ink-soft: #4F3A3F;
+  --muted: #826E72;
+  --border: #EAE1D8;
+  --border-strong: #DAC8C2;
+  --font-script: 'Pinyon Script', 'Cormorant Garamond', cursive;
+}
+
+/* Wirklich reines, ruhiges Cremeweiß als Hintergrund (ohne Muster/Flecken) */
+html, body {
+  background: #FAF7F0 !important;
+  background-color: #FAF7F0 !important;
+  background-image: none !important;
+  color: var(--ink);
+}
+
+/* 1. Luftige, elegante Editorial-Kopfzeile in Cremeweiß (wie im Referenzbild) */
 .app-header {
-  background: linear-gradient(100deg, #470D19 0%, #6A1527 52%, #520F1D 100%) !important;
-  backdrop-filter: blur(20px) saturate(150%);
-  -webkit-backdrop-filter: blur(20px) saturate(150%);
-  border-bottom: 1px solid rgba(255, 240, 232, 0.16) !important;
-  box-shadow: 0 8px 28px rgba(56, 10, 20, 0.22), inset 0 -1px 0 rgba(255, 245, 240, 0.08) !important;
-  padding: 14px 32px;
+  background: rgba(250, 247, 240, 0.94) !important;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(104, 26, 43, 0.13) !important;
+  box-shadow: none !important;
+  padding: 13px 32px !important;
 }
 .app-header .brand-btn {
-  color: #FFFBF5;
+  color: #561423;
+  gap: 10px;
 }
 .app-header .brand-title {
-  color: #FFFBF5;
-  letter-spacing: -0.015em;
-  text-shadow: 0 1px 10px rgba(32, 4, 10, 0.25);
+  font-family: var(--font-display);
+  font-size: 23px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: #561423;
+  text-shadow: none;
 }
 .app-header .brand-badge {
-  background: linear-gradient(155deg, #FFFDF9 0%, #F4E6DC 100%) !important;
-  color: #5E1222 !important;
-  border: 1px solid rgba(255, 255, 255, 0.6);
-  box-shadow: 0 4px 12px rgba(32, 4, 10, 0.28), inset 0 1px 0 #FFFFFF !important;
+  width: 31px;
+  height: 31px;
+  border-radius: 50%;
+  background: transparent !important;
+  color: #681A2B !important;
+  border: 1.25px solid rgba(104, 26, 43, 0.42);
+  font-size: 17px;
+  font-weight: 600;
+  box-shadow: none !important;
 }
 .app-header .back-btn,
 .app-header .pill-btn {
-  background: rgba(255, 250, 245, 0.12);
-  border: 1px solid rgba(255, 245, 240, 0.22);
-  color: #FFFBF5;
+  background: transparent;
+  border: 1px solid rgba(104, 26, 43, 0.18);
+  color: #561423;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  padding: 6px 13px;
   box-shadow: none;
 }
 .app-header .back-btn:hover,
 .app-header .pill-btn:hover {
-  background: rgba(255, 250, 245, 0.22);
-  border-color: rgba(255, 245, 240, 0.4);
-  color: #FFFFFF;
+  background: #F4EAEC;
+  border-color: rgba(104, 26, 43, 0.36);
+  color: #440E1A;
 }
 .app-header .storage-pill {
-  background: rgba(255, 250, 245, 0.1);
-  border: 1px solid rgba(255, 245, 240, 0.18);
-  color: rgba(255, 246, 240, 0.9);
+  background: transparent;
+  border: 1px solid rgba(104, 26, 43, 0.14);
+  color: #826E72;
+  font-size: 11.5px;
+  font-weight: 500;
+  padding: 6px 12px;
 }
 .app-header .sync-pill.ok {
-  background: rgba(255, 250, 245, 0.2);
-  border-color: rgba(255, 245, 240, 0.38);
-  color: #FFFDF9;
+  background: #F5EBED;
+  border-color: rgba(104, 26, 43, 0.25);
+  color: #561423;
 }
 .app-header .sync-pill.err {
-  background: rgba(255, 195, 190, 0.22);
-  border-color: rgba(255, 195, 190, 0.45);
-  color: #FFE6E3;
+  background: #FAEEEB;
+  border-color: #E2BEBA;
+  color: #8A3A36;
 }
 .app-header .search-input {
-  background: rgba(255, 250, 245, 0.13);
-  border: 1px solid rgba(255, 245, 240, 0.24);
-  color: #FFFBF5;
+  background: #FFFDF9;
+  border: 1px solid rgba(104, 26, 43, 0.16);
+  color: var(--ink);
+  font-size: 13px;
+  padding: 8px 16px;
 }
 .app-header .search-input::placeholder {
-  color: rgba(255, 242, 236, 0.68);
+  color: #9A878B;
 }
 .app-header .search-input:focus {
-  background: #FFFDF9;
-  border-color: #FFFDF9;
-  color: #241518;
-  box-shadow: 0 0 0 3.5px rgba(255, 245, 240, 0.24), 0 8px 22px rgba(32, 4, 10, 0.22);
-}
-.app-header .search-input:focus::placeholder {
-  color: #8E767C;
+  background: #FFFFFF;
+  border-color: #681A2B;
+  box-shadow: 0 0 0 3px rgba(104, 26, 43, 0.09);
 }
 
-/* 2. Hauptrechtsgebiete (.area-card) — sattes Burgunderrot, ohne Buchrücken oben, weiche ästhetische Form */
+/* 2. Zarte Editorial-Leiste über dem Bild (Datum & Motto) */
+.home-top-whisper {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 12px;
+  padding: 0 2px;
+}
+.home-whisper-date {
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #8A767A;
+}
+.home-whisper-quote {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 16px;
+  color: #7A5C62;
+}
+@media (max-width: 640px) {
+  .home-top-whisper { flex-direction: column; gap: 2px; align-items: center; text-align: center; }
+}
+
+/* 3. Homepage Foto-Banner im Editorial-Stil (wie WELCOME-Banner im Bild) */
+.home-photo-banner {
+  position: relative;
+  margin: 0 0 34px 0;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid #E8DFD5;
+  box-shadow: 0 12px 32px rgba(42, 20, 25, 0.09);
+  background: #EDE6DC;
+  height: 255px;
+  max-height: 255px;
+}
+.home-photo-img {
+  width: 100%;
+  height: 255px;
+  object-fit: cover;
+  object-position: center 50%;
+  display: block;
+  filter: contrast(0.98) saturate(0.84) brightness(0.82);
+}
+.home-photo-banner::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 75% 70% at 50% 52%, rgba(44, 12, 20, 0.42) 0%, rgba(44, 12, 20, 0.22) 100%);
+  pointer-events: none;
+}
+.home-photo-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+  color: #FFFDF9;
+}
+.home-banner-title {
+  font-family: var(--font-display);
+  font-size: 36px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  line-height: 1.1;
+  color: #FFFDF9;
+  text-shadow: 0 2px 18px rgba(24, 6, 10, 0.45);
+}
+.home-banner-star {
+  font-size: 13px;
+  color: rgba(255, 248, 240, 0.85);
+  margin: 7px 0 6px;
+}
+.home-banner-sub {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 19px;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  color: rgba(255, 251, 245, 0.94);
+  text-shadow: 0 1px 12px rgba(24, 6, 10, 0.45);
+}
+@media (max-width: 720px) {
+  .home-photo-banner, .home-photo-img { height: 185px; max-height: 185px; }
+  .home-banner-title { font-size: 24px; letter-spacing: 0.16em; }
+  .home-banner-sub { font-size: 15.5px; }
+}
+
+/* 4. Geschwungene Editorial-Überschrift (wie „Explore“ + — ✦ — im Bild) */
+.editorial-script-head {
+  text-align: center;
+  margin: 4px 0 26px;
+}
+.editorial-script-head-sm {
+  margin: 34px 0 22px;
+}
+.editorial-script-title {
+  font-family: var(--font-script) !important;
+  font-size: 50px !important;
+  font-weight: 400 !important;
+  line-height: 1.05 !important;
+  letter-spacing: 0.01em !important;
+  color: #5E1525 !important;
+  margin: 0 0 6px 0 !important;
+}
+.editorial-script-rule {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  max-width: 200px;
+  margin: 0 auto;
+  color: #8C4655;
+  font-size: 11px;
+}
+.editorial-script-rule::before,
+.editorial-script-rule::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(104, 26, 43, 0.32), transparent);
+}
+@media (max-width: 640px) {
+  .editorial-script-title { font-size: 40px !important; }
+}
+
+/* 5. Die 4 Rechtsgebiete im harmonischen Ordner-Stil (wie die Folder im Bild, in edlem Burgunderrot) */
 .areas-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
   gap: 20px;
+  margin-bottom: 18px;
+}
+@media (max-width: 1020px) {
+  .areas-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 580px) {
+  .areas-grid { grid-template-columns: 1fr; }
+}
+.area-folder-wrap {
+  position: relative;
+  padding-top: 12px;
+}
+.area-folder-wrap::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 14px;
+  width: 74px;
+  height: 16px;
+  border-radius: 9px 9px 0 0;
+  background: linear-gradient(180deg, #5A1423 0%, #4E101E 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 245, 240, 0.22);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), background 0.24s ease;
+}
+.area-folder-wrap:hover::before {
+  transform: translateY(-4px);
+  background: linear-gradient(180deg, #6E1A2C 0%, #5B1424 100%);
 }
 .area-card {
   position: relative;
+  z-index: 1;
+  width: 100%;
   overflow: hidden;
   background:
-    radial-gradient(circle at 92% 10%, rgba(255, 224, 230, 0.16) 0%, transparent 52%),
-    linear-gradient(145deg, #76192C 0%, #5E1222 58%, #490C19 100%) !important;
+    radial-gradient(circle at 88% 12%, rgba(255, 232, 236, 0.12) 0%, transparent 56%),
+    linear-gradient(155deg, #6D1B2C 0%, #5A1423 58%, #4A0F1C 100%) !important;
   color: #FFFBF5 !important;
-  border: 1px solid rgba(255, 235, 230, 0.16) !important;
-  border-top: 1px solid rgba(255, 242, 238, 0.24) !important;
-  border-radius: 22px !important;
-  padding: 22px 24px 21px !important;
-  min-height: 178px;
+  border: 1px solid rgba(255, 240, 235, 0.14) !important;
+  border-top: 1px solid rgba(255, 245, 240, 0.22) !important;
+  border-radius: 16px !important;
+  padding: 20px 20px 18px !important;
+  min-height: 164px;
   box-shadow:
-    inset 0 1px 0 rgba(255, 248, 244, 0.22),
-    0 6px 18px rgba(64, 12, 24, 0.16),
-    0 18px 36px rgba(64, 12, 24, 0.14) !important;
-  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, filter 0.24s ease !important;
+    inset 0 1px 0 rgba(255, 248, 244, 0.18),
+    0 6px 18px rgba(64, 14, 24, 0.12),
+    0 14px 28px rgba(64, 14, 24, 0.08) !important;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, background 0.24s ease !important;
 }
-.area-card:hover {
-  transform: translateY(-5px) !important;
+.area-folder-wrap:hover .area-card {
+  transform: translateY(-4px) !important;
   background:
-    radial-gradient(circle at 90% 8%, rgba(255, 230, 235, 0.22) 0%, transparent 54%),
-    linear-gradient(145deg, #861D33 0%, #6A1527 56%, #530E1D 100%) !important;
-  border-color: rgba(255, 240, 235, 0.28) !important;
-  border-top-color: rgba(255, 248, 244, 0.34) !important;
+    radial-gradient(circle at 88% 10%, rgba(255, 238, 240, 0.18) 0%, transparent 56%),
+    linear-gradient(155deg, #7C2034 0%, #661728 58%, #521120 100%) !important;
   box-shadow:
-    inset 0 1px 0 rgba(255, 250, 246, 0.28),
-    0 14px 30px rgba(68, 12, 24, 0.24),
-    0 24px 48px rgba(68, 12, 24, 0.18) !important;
+    inset 0 1px 0 rgba(255, 250, 246, 0.24),
+    0 12px 26px rgba(64, 14, 24, 0.18),
+    0 20px 38px rgba(64, 14, 24, 0.12) !important;
 }
-.area-card:active {
-  transform: translateY(-2px) scale(0.99) !important;
+.area-card-top {
+  margin-bottom: 12px;
 }
 .area-roman {
-  background: rgba(255, 250, 245, 0.14) !important;
-  border: 1px solid rgba(255, 245, 240, 0.22);
+  background: rgba(255, 250, 245, 0.13) !important;
+  border: 1px solid rgba(255, 245, 240, 0.2);
   color: #FFF7F2 !important;
   opacity: 1 !important;
-  padding: 3px 11px !important;
-  font-size: 13.5px !important;
+  padding: 2px 10px !important;
+  font-size: 13px !important;
   letter-spacing: 0.1em !important;
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
 }
 .area-arrow {
-  width: 30px;
-  height: 30px;
+  width: 26px;
+  height: 26px;
   border-radius: 50%;
-  background: rgba(255, 250, 245, 0.12);
+  background: rgba(255, 250, 245, 0.11);
   color: #FFFBF5 !important;
-  opacity: 0.9 !important;
+  opacity: 0.88 !important;
   display: grid;
   place-items: center;
-  font-size: 14px;
+  font-size: 13px;
   transition: transform 0.2s ease, background 0.2s ease !important;
 }
-.area-card:hover .area-arrow {
-  background: rgba(255, 250, 245, 0.22);
+.area-folder-wrap:hover .area-arrow {
+  background: rgba(255, 250, 245, 0.2);
   transform: translateX(3px) !important;
 }
 .area-card-title {
   color: #FFFDF9 !important;
-  font-size: 31px !important;
-  letter-spacing: -0.015em !important;
-  margin-bottom: 7px !important;
+  font-size: 27px !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.01em !important;
+  margin-bottom: 6px !important;
 }
 .area-card-sub {
-  color: rgba(255, 244, 240, 0.8) !important;
+  color: rgba(255, 244, 240, 0.78) !important;
   opacity: 1 !important;
-  font-size: 13px !important;
+  font-size: 12.5px !important;
+  line-height: 1.45 !important;
 }
 .area-card-foot {
-  border-top: 1px solid rgba(255, 245, 240, 0.16) !important;
-  color: rgba(255, 242, 236, 0.84) !important;
+  border-top: 1px solid rgba(255, 245, 240, 0.15) !important;
+  color: rgba(255, 242, 236, 0.82) !important;
   opacity: 1 !important;
-  letter-spacing: 0.06em !important;
+  font-size: 10.5px !important;
+  letter-spacing: 0.08em !important;
 }
 
-/* 3. Unterrechtsgebiete (.subject-card) — ebenfalls einheitliches Burgunderrot, ohne Seitenbalken */
+/* 6. Ruhige Cremeweiß-Panels (Kalender & To-Do) */
+.panel {
+  background: #FFFDF9 !important;
+  border: 1px solid #EAE1D8 !important;
+  border-radius: 18px;
+  box-shadow: 0 4px 18px rgba(42, 20, 25, 0.04) !important;
+}
+.panel-head {
+  border-bottom-color: #EFE8E0;
+}
+.cal-day {
+  background: #FAF7F0;
+  border-color: #EFE8E0;
+}
+.cal-day.today {
+  background: #F4E6E9;
+  border-color: #7A1C2E;
+}
+
+/* 7. Unterrechtsgebiete (.subject-card) — unverändert burgunderrot beibehalten */
 .subjects-grid {
   gap: 20px;
 }
@@ -2707,11 +2933,7 @@ html, body {
   color: rgba(255, 244, 240, 0.78) !important;
 }
 
-/* 4. Hero-Banner & Notizbuch-Kopfzeile harmonisiert */
-.editorial-hero {
-  background: linear-gradient(135deg, #4A0E1B 0%, #7A1C2E 58%, #96273C 100%) !important;
-  box-shadow: 0 16px 38px rgba(74, 14, 27, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
-}
+/* 8. Notizbuch-Kopfzeile harmonisiert */
 .nb-topbar {
   background: linear-gradient(90deg, #4A0E1B 0%, #631526 100%) !important;
 }

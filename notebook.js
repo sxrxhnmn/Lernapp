@@ -230,8 +230,7 @@ window.RLNotebook = (function () {
   }
 
   function needsCrispOverlay() {
-    const dpr = getDpr();
-    return zoom > 1.02 || (zoom * dpr > backingScale * 0.92);
+    return true;
   }
 
   function scheduleCrispOverlay(delay = 50) {
@@ -1091,6 +1090,10 @@ window.RLNotebook = (function () {
         panX = (midX - rect.left) - touchPinch.wx * zoom;
         panY = (midY - rect.top) - touchPinch.wy * zoom;
         requestCameraRender();
+        clearTimeout(crispTimer);
+        crispTimer = setTimeout(() => {
+          if (!momentumRaf && !isDrawing) renderCrispOverlayNow();
+        }, 140);
         return;
       }
 
@@ -1120,7 +1123,10 @@ window.RLNotebook = (function () {
         touchPan = null; // Kein Sprung beim Loslassen eines von 2 Fingern!
         if (fingers.length === 0) {
           isTouchGesturing = false;
-          scheduleCrispOverlay(45);
+          requestAnimationFrame(() => {
+            if (!touchPinch && !touchPan && !momentumRaf) renderCrispOverlayNow();
+          });
+          scheduleCrispOverlay(50);
         }
         return;
       }
@@ -1143,6 +1149,10 @@ window.RLNotebook = (function () {
         }
       } else if (fingers.length === 0) {
         isTouchGesturing = false;
+        requestAnimationFrame(() => {
+          if (!touchPinch && !touchPan && !momentumRaf) renderCrispOverlayNow();
+        });
+        scheduleCrispOverlay(50);
       }
     };
     viewport.addEventListener('touchend', onTouchEnd, { passive: true });
@@ -1211,6 +1221,9 @@ window.RLNotebook = (function () {
       holdSnapped = false;
       if (liveRaf) { cancelAnimationFrame(liveRaf); liveRaf = null; }
       redrawLiveCanvas();
+      if (!crispVisible && !touchPinch && !touchPan && !momentumRaf) {
+        scheduleCrispOverlay(30);
+      }
     }
 
     function armHoldToShape() {

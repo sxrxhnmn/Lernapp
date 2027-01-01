@@ -5657,32 +5657,47 @@
     const roman = ['I', 'II', 'III', 'IV', 'V', 'VI'];
 
     main.innerHTML = `
+      <div class="home-top-whisper">
+        <span class="home-whisper-date">${esc(todayPretty)}</span>
+        <span class="home-whisper-quote">Ius est ars boni et aequi.</span>
+      </div>
+
       <figure class="home-photo-banner">
         <img src="${HERO_IMG_DATA}" alt="Bibliothek" class="home-photo-img">
-        <figcaption class="home-photo-meta">
-          <span>${esc(todayPretty)}</span>
+        <figcaption class="home-photo-overlay">
+          <div class="home-banner-title">RATIO LEGIS</div>
+          <div class="home-banner-star">✦</div>
+          <div class="home-banner-sub">Klarheit im System · Ruhe im Denken</div>
         </figcaption>
       </figure>
 
       ${renderCountdownHtml()}
 
-      <div class="section-label">Rechtsgebiete</div>
+      <div class="editorial-script-head">
+        <h2 class="editorial-script-title">Rechtsgebiete</h2>
+        <div class="editorial-script-rule"><span>✦</span></div>
+      </div>
       <div class="areas-grid">
         ${areas.map((a, idx) => {
           const cnt = allSubjects().filter((s) => s.areaId === a.id).length;
-          return `<button class="area-card" data-area="${esc(a.id)}" style="--card-bg:${a.bg};--card-ink:${a.text};--card-border:${a.border}">
-            <div class="area-card-top">
-              <span class="area-roman">${roman[idx] || idx + 1}</span>
-              <span class="area-arrow">→</span>
-            </div>
-            <div class="area-card-title">${esc(a.title)}</div>
-            <div class="area-card-sub">${esc(a.subtitle)}</div>
-            <div class="area-card-foot">${cnt} Teilgebiete</div>
-          </button>`;
+          return `<div class="area-folder-wrap">
+            <button class="area-card" data-area="${esc(a.id)}" style="--card-bg:${a.bg};--card-ink:${a.text};--card-border:${a.border}">
+              <div class="area-card-top">
+                <span class="area-roman">${roman[idx] || idx + 1}</span>
+                <span class="area-arrow">→</span>
+              </div>
+              <div class="area-card-title">${esc(a.title)}</div>
+              <div class="area-card-sub">${esc(a.subtitle)}</div>
+              <div class="area-card-foot">${cnt} Teilgebiete</div>
+            </button>
+          </div>`;
         }).join('')}
       </div>
 
-      <div class="section-label">Planung & Tagesfokus</div>
+      <div class="editorial-script-head editorial-script-head-sm">
+        <h2 class="editorial-script-title">Planung &amp; Tagesfokus</h2>
+        <div class="editorial-script-rule"><span>✦</span></div>
+      </div>
       <div class="dash-grid">
         <section class="panel">
           <div class="panel-head">
