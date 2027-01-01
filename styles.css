@@ -2608,10 +2608,9 @@ html, body {
 /* 2. Zarte Editorial-Leiste über dem Bild (Datum & Motto) */
 .home-top-whisper {
   display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 12px;
-  margin-bottom: 12px;
+  justify-content: center;
+  align-items: center;
+  margin: 0 0 10px 0;
   padding: 0 2px;
 }
 .home-whisper-date {
@@ -2940,4 +2939,98 @@ html, body {
 .nb-top-chip.active {
   background: #8C2337 !important;
   border-color: #C97A8A !important;
+}
+
+/* 9. Veredelte Kopfzeilen-Buttons („Lokal“-Status & „Sichern“-Button) */
+.app-header .header-right {
+  gap: 9px;
+}
+.app-header .hdr-btn-ico {
+  flex-shrink: 0;
+  opacity: 0.88;
+  transition: transform 0.18s ease, opacity 0.18s ease;
+}
+
+/* „Lokal“ / Sync-Status-Pill */
+.app-header .sync-pill {
+  background: #FFFDF9 !important;
+  border: 1px solid rgba(104, 26, 43, 0.18) !important;
+  color: #4E242E !important;
+  padding: 7px 14px 7px 12px !important;
+  gap: 7px;
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.015em !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 1px 3px rgba(42, 16, 22, 0.05) !important;
+  transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+.app-header .sync-pill:hover {
+  background: #F9F1F3 !important;
+  border-color: rgba(104, 26, 43, 0.34) !important;
+  color: #440E1A !important;
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 4px 12px rgba(68, 14, 26, 0.08) !important;
+}
+.app-header .sync-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #B08E95;
+  box-shadow: 0 0 0 2.5px rgba(176, 142, 149, 0.22);
+  flex-shrink: 0;
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+.app-header .sync-pill.ok {
+  background: #F7F3EE !important;
+  border-color: rgba(63, 125, 88, 0.3) !important;
+  color: #2B4F39 !important;
+}
+.app-header .sync-pill.ok .sync-dot {
+  background: #3F7D58;
+  box-shadow: 0 0 0 3px rgba(63, 125, 88, 0.2);
+}
+.app-header .sync-pill.err {
+  background: #FBF0EE !important;
+  border-color: rgba(176, 58, 46, 0.34) !important;
+  color: #8A2E28 !important;
+}
+.app-header .sync-pill.err .sync-dot {
+  background: #C0392B;
+  box-shadow: 0 0 0 3px rgba(192, 57, 43, 0.2);
+}
+
+/* „Sichern“-Button (edles Burgunderrot mit feinem Glanz) */
+.app-header .export-pill {
+  background: linear-gradient(180deg, #7A1E31 0%, #5B1323 100%) !important;
+  border: 1px solid #4E0F1D !important;
+  color: #FFFDF9 !important;
+  padding: 7px 16px 7px 14px !important;
+  gap: 7px;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.02em !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 250, 245, 0.22),
+    0 2px 8px rgba(91, 19, 35, 0.24) !important;
+  transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+.app-header .export-pill:hover {
+  background: linear-gradient(180deg, #8B2338 0%, #681728 100%) !important;
+  border-color: #561221 !important;
+  color: #FFFFFF !important;
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 250, 245, 0.28),
+    0 6px 16px rgba(91, 19, 35, 0.3) !important;
+}
+.app-header .export-pill:hover .hdr-btn-ico {
+  transform: translateY(1px);
+  opacity: 1;
+}
+.app-header .export-pill:active {
+  transform: scale(0.975);
 }
