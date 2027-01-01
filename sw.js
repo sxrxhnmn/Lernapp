@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ratio-legis-v38';
+const CACHE_NAME = 'ratio-legis-v40';
 const ASSETS = [
   './',
   './index.html',
@@ -7,7 +7,10 @@ const ASSETS = [
   './sync.js',
   './notebook.js',
   './app.js',
-  './manifest.json'
+  './manifest.json',
+  './apple-touch-icon.png',
+  './icon-192.png',
+  './icon-512.png'
 ];
 
 self.addEventListener('install', (event) => {
