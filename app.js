@@ -5592,39 +5592,33 @@
   }
 
   /* --- Countdown (only visible when at least one upcoming event exists) --- */
-  function renderCountdownHtml() {
-    const now = Date.now();
-    const upcoming = (state.events || [])
-      .filter((ev) => new Date(`${ev.date}T00:00:00`).getTime() + 86400000 > now)
-      .sort((a, b) => a.date.localeCompare(b.date))
-      .slice(0, 4);
-    if (!upcoming.length) return '';
-    return `<div class="countdown-strip" id="countdownStrip">${upcoming.map((ev) => {
-      const target = new Date(`${ev.date}T00:00:00`).getTime();
-      const ref = ev.scopeType === 'subject' ? getSubject(ev.scopeId)?.title : getArea(ev.scopeId)?.title;
-      return `<div class="countdown-card">
-        <span class="cd-badge">${esc(ev.type || 'Klausur')}</span>
-        <div class="cd-title">${esc(ev.title)}</div>
-        <div class="cd-meta">${esc(ev.date)}${ref ? ' · ' + esc(ref) : ''}</div>
-        <div class="cd-timer" data-target="${target}">${formatRemaining(target - now)}</div>
-      </div>`;
-    }).join('')}</div>`;
+  function getDaysDiff(dateStr) {
+    if (!dateStr) return null;
+    const parts = String(dateStr).split('-').map(Number);
+    if (parts.length !== 3 || parts.some(Number.isNaN)) return null;
+    const target = new Date(parts[0], parts[1] - 1, parts[2]);
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    return Math.round((target - today) / 86400000);
   }
-  function formatRemaining(ms) {
-    const s = Math.max(0, Math.floor(ms / 1000));
-    const d = Math.floor(s / 86400);
-    const h = Math.floor((s % 86400) / 3600);
-    const m = Math.floor((s % 3600) / 60);
-    const sec = s % 60;
-    return `${d}T ${String(h).padStart(2, '0')}h ${String(m).padStart(2, '0')}m ${String(sec).padStart(2, '0')}s`;
+  function formatDaysUntil(dateStr) {
+    const diff = getDaysDiff(dateStr);
+    if (diff === null) return '';
+    if (diff === 0) return 'Heute';
+    if (diff === 1) return 'in 1 Tag';
+    if (diff > 1) return `in ${diff} Tagen`;
+    if (diff === -1) return 'vor 1 Tag';
+    return `vor ${Math.abs(diff)} Tagen`;
+  }
+  function renderDaysBadge(dateStr) {
+    const diff = getDaysDiff(dateStr);
+    if (diff === null) return '';
+    const txt = formatDaysUntil(dateStr);
+    const cls = diff < 0 ? 'cal-days-pill past' : (diff <= 7 ? 'cal-days-pill soon' : 'cal-days-pill');
+    return `<span class="${cls}">${esc(txt)}</span>`;
   }
   function startCountdownTick() {
     clearInterval(cdInterval);
-    cdInterval = setInterval(() => {
-      document.querySelectorAll('.cd-timer[data-target]').forEach((el) => {
-        el.textContent = formatRemaining(Number(el.dataset.target) - Date.now());
-      });
-    }, 1000);
   }
 
   /* --- Home View --- */
@@ -5652,6 +5646,12 @@
     }
 
     const dayEvents = filteredEvents.filter((e) => e.date === selectedDateStr);
+    const upcomingEvents = filteredEvents
+      .filter((e) => {
+        const diff = getDaysDiff(e.date);
+        return diff !== null && diff >= 0;
+      })
+      .sort((a, b) => a.date.localeCompare(b.date));
     const openTodos = (state.todos || []).filter((t) => !t.done).length;
     const roman = ['I', 'II', 'III', 'IV', 'V', 'VI'];
 
@@ -5660,7 +5660,6 @@
         <span class="home-whisper-date">${esc(todayPretty)}</span>
       </div>
 
-      ${renderCountdownHtml()}
 
       <div class="editorial-script-head">
         <h2 class="editorial-script-title">Rechtsgebiete</h2>
@@ -5710,9 +5709,37 @@
             <div class="cal-detail-head">Termine am ${esc(selectedDateStr)}</div>
             ${dayEvents.length ? dayEvents.map((e) => `
               <div class="event-row">
-                <div><strong>${esc(e.title)}</strong> <span class="cd-badge" style="margin:0 0 0 6px">${esc(e.type)}</span></div>
-                <button class="ghost-btn" data-del-ev="${esc(e.id)}">Löschen</button>
+                <div class="event-row-main">
+                  <strong>${esc(e.title)}</strong>
+                  <span class="cd-badge" style="margin:0">${esc(e.type)}</span>
+                </div>
+                <div class="event-row-right">
+                  ${renderDaysBadge(e.date)}
+                  <button class="ghost-btn btn-xs" data-del-ev="${esc(e.id)}">Löschen</button>
+                </div>
               </div>`).join('') : '<div class="empty-note">Keine Termine an diesem Tag.</div>'}
+
+            ${upcomingEvents.length ? `
+              <div class="cal-upcoming-wrap">
+                <div class="cal-detail-head">Anstehende Termine</div>
+                ${upcomingEvents.map((e) => {
+                  const ref = e.scopeType === 'subject' ? getSubject(e.scopeId)?.title : getArea(e.scopeId)?.title;
+                  return `<div class="event-row event-row-upcoming" data-jump-date="${esc(e.date)}">
+                    <div class="event-row-main">
+                      <div>
+                        <strong>${esc(e.title)}</strong>
+                        <span class="cd-badge" style="margin:0 0 0 6px">${esc(e.type || 'Termin')}</span>
+                        <div class="event-row-sub">${esc(e.date)}${ref ? ' · ' + esc(ref) : ''}</div>
+                      </div>
+                    </div>
+                    <div class="event-row-right">
+                      ${renderDaysBadge(e.date)}
+                      <button class="icon-del-btn" data-del-ev="${esc(e.id)}" aria-label="Termin löschen" title="Löschen">×</button>
+                    </div>
+                  </div>`;
+                }).join('')}
+              </div>
+            ` : ''}
           </div>
         </section>
 
@@ -5751,7 +5778,17 @@
     document.getElementById('eventFilterSel').onchange = (e) => { eventTypeFilter = e.target.value; render(); };
     document.getElementById('addEventBtn').onclick = () => openEventModal(selectedDateStr);
     main.querySelectorAll('[data-del-ev]').forEach((b) => {
-      b.onclick = () => { state.events = state.events.filter((e) => e.id !== b.dataset.delEv); save(); render(); };
+      b.onclick = (ev) => { ev.stopPropagation(); state.events = state.events.filter((e) => e.id !== b.dataset.delEv); save(); render(); };
+    });
+    main.querySelectorAll('[data-jump-date]').forEach((row) => {
+      row.onclick = () => {
+        const dt = row.dataset.jumpDate;
+        if (!dt) return;
+        selectedDateStr = dt;
+        const [y, m] = dt.split('-').map(Number);
+        if (y && m) calDate = new Date(y, m - 1, 1);
+        render();
+      };
     });
     document.getElementById('todoForm').onsubmit = (e) => {
       e.preventDefault();
@@ -5790,13 +5827,15 @@
       </div>
       <div class="subjects-grid">
         ${subs.map((s, idx) => `
-          <div class="subject-card" data-sub="${esc(s.id)}">
-            <div class="subject-card-top">
-              <span class="subject-index">${String(idx + 1).padStart(2, '0')}</span>
-              <span class="subject-arrow">→</span>
+          <div class="subject-folder-wrap">
+            <div class="subject-card" data-sub="${esc(s.id)}">
+              <div class="subject-card-top">
+                <span class="subject-index">${String(idx + 1).padStart(2, '0')}</span>
+                <span class="subject-arrow">→</span>
+              </div>
+              <h3>${esc(s.title)}</h3>
+              <div class="subject-desc">${esc(s.desc)}</div>
             </div>
-            <h3>${esc(s.title)}</h3>
-            <div class="subject-desc">${esc(s.desc)}</div>
           </div>
         `).join('')}
       </div>

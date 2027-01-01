@@ -2544,15 +2544,15 @@ html, body {
   text-shadow: none;
 }
 .app-header .brand-badge {
-  width: 31px;
-  height: 31px;
-  border-radius: 50%;
-  background: transparent !important;
-  color: #681A2B !important;
-  border: 1.25px solid rgba(104, 26, 43, 0.42);
-  font-size: 17px;
-  font-weight: 600;
-  box-shadow: none !important;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: linear-gradient(155deg, #7E1E32 0%, #52101E 100%) !important;
+  color: #FFFDF9 !important;
+  border: 1px solid rgba(255, 245, 240, 0.24) !important;
+  font-size: 20px;
+  font-weight: 700;
+  box-shadow: 0 3px 10px rgba(82, 16, 30, 0.28), inset 0 1px 0 rgba(255, 250, 245, 0.22) !important;
 }
 .app-header .back-btn,
 .app-header .pill-btn {
@@ -2870,66 +2870,98 @@ html, body {
   border-color: #7A1C2E;
 }
 
-/* 7. Unterrechtsgebiete (.subject-card) — unverändert burgunderrot beibehalten */
+/* 7. Unterrechtsgebiete (.subject-card) — Ordner-Stil im Zebra-Muster mit burgunderroter Schrift */
 .subjects-grid {
-  gap: 20px;
+  gap: 22px 20px;
+}
+.subject-folder-wrap {
+  position: relative;
+  padding-top: 12px;
+}
+.subject-folder-wrap::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 14px;
+  width: 74px;
+  height: 16px;
+  border-radius: 9px 9px 0 0;
+  background-color: #FFFDF9;
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22240%22%20height%3D%22180%22%20viewBox%3D%220%200%20240%20180%22%3E%3Crect%20width%3D%22240%22%20height%3D%22180%22%20fill%3D%22%23FFFDF9%22/%3E%3Cg%20fill%3D%22%232B1A1E%22%20fill-opacity%3D%220.16%22%3E%3Cpath%20d%3D%22M-10%2C14%20C35%2C4%2072%2C34%20118%2C22%20C164%2C10%20202%2C30%20250%2C14%20L250%2C31%20C200%2C45%20162%2C27%20116%2C38%20C70%2C49%2034%2C22%20-10%2C30%20Z%22/%3E%3Cpath%20d%3D%22M-10%2C56%20C40%2C70%2076%2C42%20128%2C58%20C176%2C72%20208%2C46%20250%2C56%20L250%2C74%20C205%2C64%20174%2C88%20124%2C74%20C76%2C60%2038%2C85%20-10%2C72%20Z%22/%3E%3Cpath%20d%3D%22M-10%2C104%20C28%2C90%2064%2C118%20106%2C104%20C150%2C89%20194%2C116%20250%2C100%20L250%2C117%20C192%2C132%20148%2C107%20104%2C121%20C62%2C134%2026%2C108%20-10%2C120%20Z%22/%3E%3Cpath%20d%3D%22M-10%2C148%20C44%2C162%2086%2C134%20136%2C150%20C184%2C165%20212%2C140%20250%2C150%20L250%2C167%20C210%2C158%20180%2C180%20132%2C166%20C84%2C152%2042%2C176%20-10%2C164%20Z%22/%3E%3Cpath%20d%3D%22M52%2C32%20C74%2C40%2086%2C52%2094%2C64%20C78%2C56%2064%2C46%2046%2C38%20Z%22/%3E%3Cpath%20d%3D%22M168%2C78%20C192%2C86%20206%2C98%20214%2C112%20C196%2C102%20182%2C92%20162%2C84%20Z%22/%3E%3Cpath%20d%3D%22M24%2C118%20C46%2C126%2058%2C138%2066%2C150%20C50%2C142%2036%2C132%2018%2C124%20Z%22/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 160px 120px;
+  border: 1px solid rgba(104, 26, 43, 0.28);
+  border-bottom: none;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease;
+}
+.subject-folder-wrap:hover::before {
+  transform: translateY(-4px);
+  border-color: rgba(104, 26, 43, 0.52);
 }
 .subject-card {
   position: relative;
+  z-index: 1;
   overflow: hidden;
-  background:
-    radial-gradient(circle at 92% 10%, rgba(255, 224, 230, 0.14) 0%, transparent 52%),
-    linear-gradient(150deg, #74182B 0%, #5B1120 62%, #480C18 100%) !important;
-  color: #FFFBF5 !important;
-  border: 1px solid rgba(255, 235, 230, 0.16) !important;
-  border-left: 1px solid rgba(255, 235, 230, 0.16) !important;
-  border-radius: 20px !important;
-  padding: 21px 23px 22px !important;
+  background-color: #FFFDF9 !important;
+  background-image:
+    radial-gradient(ellipse 88% 82% at 50% 56%, rgba(255, 253, 249, 0.72) 0%, rgba(255, 253, 249, 0.28) 72%, rgba(255, 253, 249, 0.08) 100%),
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22240%22%20height%3D%22180%22%20viewBox%3D%220%200%20240%20180%22%3E%3Crect%20width%3D%22240%22%20height%3D%22180%22%20fill%3D%22%23FFFDF9%22/%3E%3Cg%20fill%3D%22%232B1A1E%22%20fill-opacity%3D%220.16%22%3E%3Cpath%20d%3D%22M-10%2C14%20C35%2C4%2072%2C34%20118%2C22%20C164%2C10%20202%2C30%20250%2C14%20L250%2C31%20C200%2C45%20162%2C27%20116%2C38%20C70%2C49%2034%2C22%20-10%2C30%20Z%22/%3E%3Cpath%20d%3D%22M-10%2C56%20C40%2C70%2076%2C42%20128%2C58%20C176%2C72%20208%2C46%20250%2C56%20L250%2C74%20C205%2C64%20174%2C88%20124%2C74%20C76%2C60%2038%2C85%20-10%2C72%20Z%22/%3E%3Cpath%20d%3D%22M-10%2C104%20C28%2C90%2064%2C118%20106%2C104%20C150%2C89%20194%2C116%20250%2C100%20L250%2C117%20C192%2C132%20148%2C107%20104%2C121%20C62%2C134%2026%2C108%20-10%2C120%20Z%22/%3E%3Cpath%20d%3D%22M-10%2C148%20C44%2C162%2086%2C134%20136%2C150%20C184%2C165%20212%2C140%20250%2C150%20L250%2C167%20C210%2C158%20180%2C180%20132%2C166%20C84%2C152%2042%2C176%20-10%2C164%20Z%22/%3E%3Cpath%20d%3D%22M52%2C32%20C74%2C40%2086%2C52%2094%2C64%20C78%2C56%2064%2C46%2046%2C38%20Z%22/%3E%3Cpath%20d%3D%22M168%2C78%20C192%2C86%20206%2C98%20214%2C112%20C196%2C102%20182%2C92%20162%2C84%20Z%22/%3E%3Cpath%20d%3D%22M24%2C118%20C46%2C126%2058%2C138%2066%2C150%20C50%2C142%2036%2C132%2018%2C124%20Z%22/%3E%3C/g%3E%3C/svg%3E") !important;
+  background-size: 100% 100%, 220px 165px !important;
+  color: #5C1222 !important;
+  border: 1px solid rgba(104, 26, 43, 0.26) !important;
+  border-top: 1.5px solid rgba(104, 26, 43, 0.34) !important;
+  border-radius: 16px !important;
+  padding: 20px 22px 20px !important;
+  min-height: 154px;
   box-shadow:
-    inset 0 1px 0 rgba(255, 248, 244, 0.2),
-    0 5px 16px rgba(64, 12, 24, 0.15),
-    0 14px 28px rgba(64, 12, 24, 0.12) !important;
-  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, background 0.22s ease !important;
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 5px 16px rgba(64, 14, 24, 0.08),
+    0 12px 24px rgba(64, 14, 24, 0.05) !important;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease !important;
 }
-.subject-card:hover {
+.subject-folder-wrap:hover .subject-card {
   transform: translateY(-4px) !important;
-  background:
-    radial-gradient(circle at 90% 8%, rgba(255, 232, 236, 0.2) 0%, transparent 54%),
-    linear-gradient(150deg, #861D33 0%, #6B1527 60%, #540F1E 100%) !important;
-  border-color: rgba(255, 242, 238, 0.28) !important;
+  border-color: #681A2B !important;
   box-shadow:
-    inset 0 1px 0 rgba(255, 250, 246, 0.26),
-    0 12px 26px rgba(68, 12, 24, 0.22),
-    0 20px 40px rgba(68, 12, 24, 0.16) !important;
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    0 12px 26px rgba(68, 14, 26, 0.14),
+    0 20px 38px rgba(68, 14, 26, 0.09) !important;
 }
 .subject-index {
-  background: rgba(255, 250, 245, 0.14) !important;
-  border: 1px solid rgba(255, 245, 240, 0.22);
-  color: #FFF7F2 !important;
+  background: rgba(255, 253, 249, 0.9) !important;
+  border: 1px solid rgba(104, 26, 43, 0.28);
+  color: #681A2B !important;
   padding: 3px 10px !important;
+  font-weight: 700 !important;
 }
 .subject-arrow {
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  background: rgba(255, 250, 245, 0.12);
-  color: #FFFBF5 !important;
+  background: rgba(255, 253, 249, 0.9);
+  border: 1px solid rgba(104, 26, 43, 0.24);
+  color: #681A2B !important;
   display: grid;
   place-items: center;
   font-size: 14px;
-  transition: transform 0.2s ease, background 0.2s ease !important;
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease !important;
 }
-.subject-card:hover .subject-arrow {
-  background: rgba(255, 250, 245, 0.22);
-  color: #FFFFFF !important;
+.subject-folder-wrap:hover .subject-arrow {
+  background: #681A2B;
+  border-color: #681A2B;
+  color: #FFFDF9 !important;
   transform: translateX(3px) !important;
 }
 .subject-card h3 {
-  color: #FFFDF9 !important;
+  color: #540F1E !important;
   font-size: 26px !important;
+  font-weight: 700 !important;
+  text-shadow: 0 1px 10px rgba(255, 253, 249, 0.95);
 }
 .subject-desc {
-  color: rgba(255, 244, 240, 0.78) !important;
+  color: #6E1D2F !important;
+  font-weight: 500 !important;
+  text-shadow: 0 1px 8px rgba(255, 253, 249, 0.95);
 }
 
 /* 8. Notizbuch-Kopfzeile harmonisiert */
@@ -3033,4 +3065,62 @@ html, body {
 }
 .app-header .export-pill:active {
   transform: scale(0.975);
+}
+
+/* 10. Kalender-Tagezähler & Anstehende Termine unter dem Kalender */
+.cal-upcoming-wrap {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid #EFE8E0;
+}
+.event-row-main {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+  flex: 1;
+}
+.event-row-sub {
+  font-size: 11.5px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.event-row-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.event-row-upcoming {
+  cursor: pointer;
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+.event-row-upcoming:hover {
+  background: #F6EEF0;
+  border-color: rgba(104, 26, 43, 0.25);
+}
+.cal-days-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-family: var(--font-ui);
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  background: #F4E6E9;
+  color: #5E1525;
+  border: 1px solid rgba(104, 26, 43, 0.2);
+}
+.cal-days-pill.soon {
+  background: linear-gradient(180deg, #7A1E31 0%, #5B1323 100%);
+  color: #FFFDF9;
+  border-color: #52101E;
+}
+.cal-days-pill.past {
+  background: #F2ECE6;
+  color: #826E72;
+  border-color: #E3D9D0;
 }
