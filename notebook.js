@@ -87,6 +87,8 @@ window.RLNotebook = (function () {
   let loadedFontNames = new Set();
   let selectedTextId = null;
   let editingTextId = null;
+  let activeTextDrag = null;
+  let lastTextTap = { id: null, time: 0 };
 
   // Kamera (eine einzige Wahrheitsquelle — live per rAF gezeichnet, kein Abschneiden!)
   let zoom = 1, panX = 0, panY = 0;
@@ -206,7 +208,7 @@ window.RLNotebook = (function () {
   function ensureMainBackingSize() {
     if (!stage || !mainCanvas) return false;
     const dim = pageDim();
-    backingScale = clamp(2200 / Math.max(dim.w, dim.h), 1.5, 2.5);
+    backingScale = clamp(2600 / Math.max(dim.w, dim.h), 2.0, 3.0);
     const bw = Math.round(dim.w * backingScale);
     const bh = Math.round(dim.h * backingScale);
 
@@ -227,9 +229,14 @@ window.RLNotebook = (function () {
     }
   }
 
-  function scheduleCrispOverlay(delay = 110) {
+  function needsCrispOverlay() {
+    const dpr = getDpr();
+    return zoom > 1.02 || (zoom * dpr > backingScale * 0.92);
+  }
+
+  function scheduleCrispOverlay(delay = 50) {
     clearTimeout(crispTimer);
-    if (zoom <= 1.8) {
+    if (!needsCrispOverlay()) {
       hideCrispOverlay();
       return;
     }
@@ -241,7 +248,7 @@ window.RLNotebook = (function () {
 
   function renderCrispOverlayNow() {
     if (!crispCtx || !crispCanvas || !ensureViewportCanvases()) return;
-    if (zoom <= 1.8) {
+    if (!needsCrispOverlay()) {
       hideCrispOverlay();
       return;
     }
@@ -314,7 +321,7 @@ window.RLNotebook = (function () {
     ensureMainBackingSize();
     ensureViewportCanvases();
     applyGpuCameraNow();
-    if (zoom > 1.8 && !touchPinch && !touchPan && !momentumRaf) {
+    if (needsCrispOverlay() && !touchPinch && !touchPan && !momentumRaf) {
       renderCrispOverlayNow();
     } else {
       hideCrispOverlay();
@@ -332,7 +339,7 @@ window.RLNotebook = (function () {
     panX = sx - wx * zoom;
     panY = sy - wy * zoom;
     requestCameraRender();
-    scheduleCrispOverlay(120);
+    scheduleCrispOverlay(50);
   }
 
   function fitPageToViewport() {
@@ -347,7 +354,8 @@ window.RLNotebook = (function () {
     clampCamera();
     redrawMainCanvas();
     applyGpuCameraNow();
-    hideCrispOverlay();
+    if (needsCrispOverlay()) renderCrispOverlayNow();
+    else hideCrispOverlay();
   }
 
   function screenToWorld(clientX, clientY) {
@@ -367,7 +375,7 @@ window.RLNotebook = (function () {
     const step = () => {
       if (Math.hypot(velX, velY) < 0.3) {
         momentumRaf = null;
-        scheduleCrispOverlay(60);
+        scheduleCrispOverlay(40);
         return;
       }
       const prevX = panX, prevY = panY;
@@ -381,7 +389,7 @@ window.RLNotebook = (function () {
       applyGpuCameraNow();
       if (Math.hypot(velX, velY) < 0.3) {
         momentumRaf = null;
-        scheduleCrispOverlay(60);
+        scheduleCrispOverlay(40);
         return;
       }
       momentumRaf = requestAnimationFrame(step);
@@ -891,6 +899,8 @@ window.RLNotebook = (function () {
       if (isSelected) {
         const mini = document.createElement('div');
         mini.className = 'nb-textbox-mini';
+        mini.onpointerdown = (ev) => ev.stopPropagation();
+        mini.addEventListener('touchstart', (ev) => ev.stopPropagation(), { passive: true });
 
         const btnSmaller = document.createElement('button');
         btnSmaller.textContent = 'A−';
@@ -936,39 +946,46 @@ window.RLNotebook = (function () {
       content.oninput = () => { t.text = content.textContent; scheduleSave(300); };
       box.appendChild(content);
 
-      let dragState = null;
-      box.addEventListener('touchstart', (ev) => { ev.stopPropagation(); }, { passive: true });
+      box.addEventListener('touchstart', (ev) => {
+        if (editingTextId === t.id) {
+          ev.stopPropagation();
+          return;
+        }
+        // Bei 2 Fingern Pinch-Zoom an den Viewport durchreichen
+        if (ev.touches && ev.touches.length >= 2) return;
+        ev.stopPropagation();
+        if (ev.cancelable) ev.preventDefault();
+      }, { passive: false });
+
       box.onpointerdown = (ev) => {
         if (editingTextId === t.id) {
           ev.stopPropagation();
           return;
         }
         ev.stopPropagation();
-        if (selectedTextId === t.id && ev.detail === 2) {
-          editingTextId = t.id;
-          renderTextLayer();
-          focusText(t.id);
-          return;
-        }
+        if (ev.cancelable) ev.preventDefault();
+        hideAllPopovers();
         selectedTextId = t.id;
         editingTextId = null;
-        dragState = { x: ev.clientX, y: ev.clientY, ox: t.x, oy: t.y };
+        // WICHTIG: Nicht renderTextLayer() aufrufen, damit `box` im DOM bleibt und sofort verschoben werden kann!
+        textLayer.querySelectorAll('.nb-textbox').forEach((el) => {
+          el.classList.toggle('selected', el.dataset.boxId === t.id);
+        });
+        activeTextDrag = {
+          id: t.id,
+          pointerId: ev.pointerId,
+          boxEl: box,
+          startX: ev.clientX,
+          startY: ev.clientY,
+          ox: t.x,
+          oy: t.y,
+          moved: false
+        };
         try { box.setPointerCapture(ev.pointerId); } catch {}
-        renderTextLayer();
-      };
-      box.onpointermove = (ev) => {
-        if (!dragState) return;
-        const dim = pageDim();
-        t.x = clamp(dragState.ox + (ev.clientX - dragState.x) / zoom, 0, dim.w - 40);
-        t.y = clamp(dragState.oy + (ev.clientY - dragState.y) / zoom, 0, dim.h - 24);
-        box.style.left = `${t.x * zoom}px`;
-        box.style.top = `${t.y * zoom}px`;
-      };
-      box.onpointerup = () => {
-        if (dragState) { dragState = null; scheduleSave(200); }
       };
       box.ondblclick = (ev) => {
         ev.stopPropagation();
+        activeTextDrag = null;
         selectedTextId = t.id;
         editingTextId = t.id;
         renderTextLayer();
@@ -1019,7 +1036,7 @@ window.RLNotebook = (function () {
 
     // --- 2-Finger-Pinch-Zoom & 1-Finger-Scroll direkt über TouchEvents (100 % stabil auf iPadOS) ---
     viewport.addEventListener('touchstart', (e) => {
-      if (e.target && e.target.closest && (e.target.closest('.nb-textbox') || e.target.closest('.nb-floating-bar'))) return;
+      if (e.target && e.target.closest && (e.target.closest('.nb-floating-bar') || (e.target.closest('.nb-textbox') && (!e.touches || e.touches.length < 2)))) return;
       const nonStylus = [...e.touches].filter((t) => t.touchType !== 'stylus');
       // Bei 2+ Fingern keinen Finger wegen radiusX verwerfen (verhindert Hängen beim Pinch-Zoom!)
       const fingers = nonStylus.length >= 2 ? nonStylus : nonStylus.filter((t) => !isPalmTouch(t));
@@ -1058,7 +1075,7 @@ window.RLNotebook = (function () {
     }, { passive: false });
 
     viewport.addEventListener('touchmove', (e) => {
-      if (e.target && e.target.closest && (e.target.closest('.nb-textbox') || e.target.closest('.nb-floating-bar'))) return;
+      if (e.target && e.target.closest && (e.target.closest('.nb-floating-bar') || (e.target.closest('.nb-textbox') && (!e.touches || e.touches.length < 2)))) return;
       const nonStylus = [...e.touches].filter((t) => t.touchType !== 'stylus');
       // Bei 2+ Fingern keinen Finger wegen radiusX verwerfen (verhindert Hängen beim Pinch-Zoom!)
       const fingers = nonStylus.length >= 2 ? nonStylus : nonStylus.filter((t) => !isPalmTouch(t));
@@ -1103,7 +1120,7 @@ window.RLNotebook = (function () {
         touchPan = null; // Kein Sprung beim Loslassen eines von 2 Fingern!
         if (fingers.length === 0) {
           isTouchGesturing = false;
-          scheduleCrispOverlay(80);
+          scheduleCrispOverlay(45);
         }
         return;
       }
@@ -1140,7 +1157,7 @@ window.RLNotebook = (function () {
         panX -= e.deltaX;
         panY -= e.deltaY;
         requestCameraRender();
-        scheduleCrispOverlay(120);
+        scheduleCrispOverlay(50);
       }
     }, { passive: false });
 
@@ -2242,6 +2259,47 @@ window.RLNotebook = (function () {
       redrawMainCanvas(); scheduleSave(150);
     };
 
+    window.addEventListener('pointermove', (ev) => {
+      if (!activeTextDrag || ev.pointerId !== activeTextDrag.pointerId) return;
+      const dx = ev.clientX - activeTextDrag.startX;
+      const dy = ev.clientY - activeTextDrag.startY;
+      if (Math.hypot(dx, dy) > 3) activeTextDrag.moved = true;
+      const t = curPage().texts.find((x) => x.id === activeTextDrag.id);
+      if (!t) return;
+      const dim = pageDim();
+      t.x = clamp(activeTextDrag.ox + dx / zoom, 0, Math.max(0, dim.w - 40));
+      t.y = clamp(activeTextDrag.oy + dy / zoom, 0, Math.max(0, dim.h - 24));
+      if (activeTextDrag.boxEl) {
+        activeTextDrag.boxEl.style.left = `${t.x * zoom}px`;
+        activeTextDrag.boxEl.style.top = `${t.y * zoom}px`;
+      }
+    });
+
+    const finishTextDrag = (ev) => {
+      if (!activeTextDrag || ev.pointerId !== activeTextDrag.pointerId) return;
+      const drag = activeTextDrag;
+      activeTextDrag = null;
+      if (drag.moved) {
+        lastTextTap = { id: null, time: 0 };
+        renderTextLayer();
+        scheduleSave(150);
+      } else {
+        const now = performance.now();
+        if (lastTextTap.id === drag.id && now - lastTextTap.time < 360) {
+          lastTextTap = { id: null, time: 0 };
+          selectedTextId = drag.id;
+          editingTextId = drag.id;
+          renderTextLayer();
+          focusText(drag.id);
+        } else {
+          lastTextTap = { id: drag.id, time: now };
+          renderTextLayer();
+        }
+      }
+    };
+    window.addEventListener('pointerup', finishTextDrag);
+    window.addEventListener('pointercancel', finishTextDrag);
+
     window.addEventListener('resize', () => {
       if (!document.getElementById('nbOverlay').classList.contains('hidden')) renderCameraNow();
     });
@@ -2255,6 +2313,7 @@ window.RLNotebook = (function () {
     selectedIds.clear();
     selectedTextId = null;
     editingTextId = null;
+    activeTextDrag = null;
     touchPinch = null;
     touchPan = null;
     isTouchGesturing = false;

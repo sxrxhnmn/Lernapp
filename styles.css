@@ -1544,15 +1544,20 @@ input[type="checkbox"] {
   padding: 4px 6px;
   min-width: 60px;
   min-height: 28px;
-  cursor: move;
+  cursor: grab;
   user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
 }
+.nb-textbox:active { cursor: grabbing; }
 .nb-textbox.selected { border-color: #7A1C2E; }
 .nb-textbox.editing {
   border-style: solid;
   border-color: #7A1C2E;
   cursor: text;
   user-select: text;
+  -webkit-user-select: text;
+  touch-action: auto;
 }
 .nb-textbox-content {
   outline: none;
@@ -2485,50 +2490,227 @@ html, body {
   .sc-l6 { padding-left: 58px; }
 }
 
-
 /* =====================================================================
- * Einheitliches Burgunderrot & Cremeweiß Theme-Finish
- * (überschreibt ältere Inline-Kartenfarben aus data-rechtsgebiete.js)
+ * Ausdrucksstarkes Burgunderrot & Cremeweiß — Karten, Untergebiete & Header
  * ===================================================================== */
+
+/* 1. Edle Burgunderrot-Kopfzeile */
+.app-header {
+  background: linear-gradient(100deg, #470D19 0%, #6A1527 52%, #520F1D 100%) !important;
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  border-bottom: 1px solid rgba(255, 240, 232, 0.16) !important;
+  box-shadow: 0 8px 28px rgba(56, 10, 20, 0.22), inset 0 -1px 0 rgba(255, 245, 240, 0.08) !important;
+  padding: 14px 32px;
+}
+.app-header .brand-btn {
+  color: #FFFBF5;
+}
+.app-header .brand-title {
+  color: #FFFBF5;
+  letter-spacing: -0.015em;
+  text-shadow: 0 1px 10px rgba(32, 4, 10, 0.25);
+}
+.app-header .brand-badge {
+  background: linear-gradient(155deg, #FFFDF9 0%, #F4E6DC 100%) !important;
+  color: #5E1222 !important;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 4px 12px rgba(32, 4, 10, 0.28), inset 0 1px 0 #FFFFFF !important;
+}
+.app-header .back-btn,
+.app-header .pill-btn {
+  background: rgba(255, 250, 245, 0.12);
+  border: 1px solid rgba(255, 245, 240, 0.22);
+  color: #FFFBF5;
+  box-shadow: none;
+}
+.app-header .back-btn:hover,
+.app-header .pill-btn:hover {
+  background: rgba(255, 250, 245, 0.22);
+  border-color: rgba(255, 245, 240, 0.4);
+  color: #FFFFFF;
+}
+.app-header .storage-pill {
+  background: rgba(255, 250, 245, 0.1);
+  border: 1px solid rgba(255, 245, 240, 0.18);
+  color: rgba(255, 246, 240, 0.9);
+}
+.app-header .sync-pill.ok {
+  background: rgba(255, 250, 245, 0.2);
+  border-color: rgba(255, 245, 240, 0.38);
+  color: #FFFDF9;
+}
+.app-header .sync-pill.err {
+  background: rgba(255, 195, 190, 0.22);
+  border-color: rgba(255, 195, 190, 0.45);
+  color: #FFE6E3;
+}
+.app-header .search-input {
+  background: rgba(255, 250, 245, 0.13);
+  border: 1px solid rgba(255, 245, 240, 0.24);
+  color: #FFFBF5;
+}
+.app-header .search-input::placeholder {
+  color: rgba(255, 242, 236, 0.68);
+}
+.app-header .search-input:focus {
+  background: #FFFDF9;
+  border-color: #FFFDF9;
+  color: #241518;
+  box-shadow: 0 0 0 3.5px rgba(255, 245, 240, 0.24), 0 8px 22px rgba(32, 4, 10, 0.22);
+}
+.app-header .search-input:focus::placeholder {
+  color: #8E767C;
+}
+
+/* 2. Hauptrechtsgebiete (.area-card) — sattes Burgunderrot, ohne Buchrücken oben, weiche ästhetische Form */
+.areas-grid {
+  gap: 20px;
+}
 .area-card {
-  background: linear-gradient(180deg, #FFFDF9 0%, #FBF5F1 100%) !important;
-  color: #3D0E18 !important;
-  border: 1px solid #E5CFD3 !important;
-  border-top: 4px solid #7A1C2E !important;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 92% 10%, rgba(255, 224, 230, 0.16) 0%, transparent 52%),
+    linear-gradient(145deg, #76192C 0%, #5E1222 58%, #490C19 100%) !important;
+  color: #FFFBF5 !important;
+  border: 1px solid rgba(255, 235, 230, 0.16) !important;
+  border-top: 1px solid rgba(255, 242, 238, 0.24) !important;
+  border-radius: 22px !important;
+  padding: 22px 24px 21px !important;
+  min-height: 178px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 244, 0.22),
+    0 6px 18px rgba(64, 12, 24, 0.16),
+    0 18px 36px rgba(64, 12, 24, 0.14) !important;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, filter 0.24s ease !important;
 }
 .area-card:hover {
-  background: linear-gradient(180deg, #FFFDF9 0%, #F8EBEF 100%) !important;
-  border-color: #C99AA4 !important;
-  border-top-color: #5C1120 !important;
-  box-shadow: 0 14px 32px rgba(122, 28, 46, 0.14) !important;
+  transform: translateY(-5px) !important;
+  background:
+    radial-gradient(circle at 90% 8%, rgba(255, 230, 235, 0.22) 0%, transparent 54%),
+    linear-gradient(145deg, #861D33 0%, #6A1527 56%, #530E1D 100%) !important;
+  border-color: rgba(255, 240, 235, 0.28) !important;
+  border-top-color: rgba(255, 248, 244, 0.34) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 250, 246, 0.28),
+    0 14px 30px rgba(68, 12, 24, 0.24),
+    0 24px 48px rgba(68, 12, 24, 0.18) !important;
+}
+.area-card:active {
+  transform: translateY(-2px) scale(0.99) !important;
 }
 .area-roman {
-  background: #F4E3E7 !important;
-  color: #7A1C2E !important;
+  background: rgba(255, 250, 245, 0.14) !important;
+  border: 1px solid rgba(255, 245, 240, 0.22);
+  color: #FFF7F2 !important;
   opacity: 1 !important;
+  padding: 3px 11px !important;
+  font-size: 13.5px !important;
+  letter-spacing: 0.1em !important;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
 }
 .area-arrow {
-  color: #7A1C2E !important;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(255, 250, 245, 0.12);
+  color: #FFFBF5 !important;
+  opacity: 0.9 !important;
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  transition: transform 0.2s ease, background 0.2s ease !important;
+}
+.area-card:hover .area-arrow {
+  background: rgba(255, 250, 245, 0.22);
+  transform: translateX(3px) !important;
 }
 .area-card-title {
-  color: #4A0E1B !important;
+  color: #FFFDF9 !important;
+  font-size: 31px !important;
+  letter-spacing: -0.015em !important;
+  margin-bottom: 7px !important;
 }
 .area-card-sub {
-  color: #5E4348 !important;
-  opacity: 0.92 !important;
+  color: rgba(255, 244, 240, 0.8) !important;
+  opacity: 1 !important;
+  font-size: 13px !important;
 }
 .area-card-foot {
-  border-top-color: rgba(122, 28, 46, 0.14) !important;
-  color: #7A1C2E !important;
-  opacity: 0.85 !important;
+  border-top: 1px solid rgba(255, 245, 240, 0.16) !important;
+  color: rgba(255, 242, 236, 0.84) !important;
+  opacity: 1 !important;
+  letter-spacing: 0.06em !important;
 }
+
+/* 3. Unterrechtsgebiete (.subject-card) — ebenfalls einheitliches Burgunderrot, ohne Seitenbalken */
+.subjects-grid {
+  gap: 20px;
+}
+.subject-card {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 92% 10%, rgba(255, 224, 230, 0.14) 0%, transparent 52%),
+    linear-gradient(150deg, #74182B 0%, #5B1120 62%, #480C18 100%) !important;
+  color: #FFFBF5 !important;
+  border: 1px solid rgba(255, 235, 230, 0.16) !important;
+  border-left: 1px solid rgba(255, 235, 230, 0.16) !important;
+  border-radius: 20px !important;
+  padding: 21px 23px 22px !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 244, 0.2),
+    0 5px 16px rgba(64, 12, 24, 0.15),
+    0 14px 28px rgba(64, 12, 24, 0.12) !important;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, background 0.22s ease !important;
+}
+.subject-card:hover {
+  transform: translateY(-4px) !important;
+  background:
+    radial-gradient(circle at 90% 8%, rgba(255, 232, 236, 0.2) 0%, transparent 54%),
+    linear-gradient(150deg, #861D33 0%, #6B1527 60%, #540F1E 100%) !important;
+  border-color: rgba(255, 242, 238, 0.28) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 250, 246, 0.26),
+    0 12px 26px rgba(68, 12, 24, 0.22),
+    0 20px 40px rgba(68, 12, 24, 0.16) !important;
+}
+.subject-index {
+  background: rgba(255, 250, 245, 0.14) !important;
+  border: 1px solid rgba(255, 245, 240, 0.22);
+  color: #FFF7F2 !important;
+  padding: 3px 10px !important;
+}
+.subject-arrow {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(255, 250, 245, 0.12);
+  color: #FFFBF5 !important;
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  transition: transform 0.2s ease, background 0.2s ease !important;
+}
+.subject-card:hover .subject-arrow {
+  background: rgba(255, 250, 245, 0.22);
+  color: #FFFFFF !important;
+  transform: translateX(3px) !important;
+}
+.subject-card h3 {
+  color: #FFFDF9 !important;
+  font-size: 26px !important;
+}
+.subject-desc {
+  color: rgba(255, 244, 240, 0.78) !important;
+}
+
+/* 4. Hero-Banner & Notizbuch-Kopfzeile harmonisiert */
 .editorial-hero {
   background: linear-gradient(135deg, #4A0E1B 0%, #7A1C2E 58%, #96273C 100%) !important;
   box-shadow: 0 16px 38px rgba(74, 14, 27, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
-}
-.brand-badge {
-  background: linear-gradient(155deg, #8F2438 0%, #561120 100%) !important;
-  box-shadow: 0 3px 10px rgba(86, 17, 32, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
 }
 .nb-topbar {
   background: linear-gradient(90deg, #4A0E1B 0%, #631526 100%) !important;
